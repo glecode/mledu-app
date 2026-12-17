@@ -1,0 +1,229 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 9A Drag and Drop Quiz 1</title>
+    <script type="text/x-mathjax-config">
+        MathJax = {
+            tex: {
+                inlineMath: [['$$', '$$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .quiz-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .draggables {
+            width: 45%;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .dropzones {
+            width: 45%;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .draggable {
+            padding: 10px;
+            margin: 5px;
+            background-color: #e0e0e0;
+            cursor: grab;
+            border: 1px solid #bbb;
+            user-select: none;
+        }
+        .dropzone {
+            padding: 10px;
+            margin: 5px;
+            min-height: 50px;
+            background-color: #f0f0f0;
+            border: 2px dashed #aaa;
+        }
+        .correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        #feedback {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lecture 9A Drag and Drop Quiz 1</h1>
+    <p>Instructions: Drag the terms from the left to their correct explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
+
+    <div class="quiz-container">
+        <div class="draggables">
+            <h2>Terms</h2>
+            <div class="draggable" draggable="true" id="batch_gd">Gradient Descent (original version - sometimes called Batch Gradient Descent)</div>
+            <div class="draggable" draggable="true" id="mini_batch_gd">Mini-Batch Gradient Descent</div>
+            <div class="draggable" draggable="true" id="sgd">Stochastic Gradient Descent (SGD)</div>
+            <div class="draggable" draggable="true" id="epoch">Epoch</div>
+            <div class="draggable" draggable="true" id="learning_schedule">Learning Schedule</div>
+            <div class="draggable" draggable="true" id="learning_rate">Learning Rate</div>
+            <div class="draggable" draggable="true" id="gradient_update">Gradient Descent weight updating</div>
+            <div class="draggable" draggable="true" id="noisy_benefit">Benefit of Noisy Updates</div>
+        </div>
+
+        <div class="dropzones" id="dropzones-container">
+            <h2>Definitions</h2>
+            <!-- Dropzones inserted dynamically by JavaScript -->
+        </div>
+    </div>
+
+    <button id="checkBtn">Check Answers</button>
+    <div id="feedback"></div>
+
+    <script>
+        const dropzoneData = [
+            { 
+                id: 'batch_gd-def', 
+                correct: 'batch_gd', 
+                content: 'Computes the gradient using <strong>all</strong> training observations before making a single parameter update.' 
+            },
+            { 
+                id: 'mini_batch_gd-def', 
+                correct: 'mini_batch_gd', 
+                content: 'Computes the gradient and updates parameters using a small random subset of the training data at each step.' 
+            },
+            { 
+                id: 'sgd-def', 
+                correct: 'sgd', 
+                content: 'Special case of mini-batch gradient descent where the batch size is 1 (each update uses a single training observation).' 
+            },
+            { 
+                id: 'epoch-def', 
+                correct: 'epoch', 
+                content: 'One complete pass through the entire training dataset, during which every mini-batch has been used exactly once.' 
+            },
+            { 
+                id: 'learning_schedule-def', 
+                correct: 'learning_schedule', 
+                content: 'A strategy in which the learning rate is reduced over epochs (or iterations) to help the algorithm converge more effectively.' 
+            },
+            { 
+                id: 'learning_rate-def', 
+                correct: 'learning_rate', 
+                content: 'The hyperparameter that controls the size of the step taken when moving parameters in the opposite direction of the gradient.' 
+            },
+            { 
+                id: 'gradient_update-def', 
+                correct: 'gradient_update', 
+                content: '$$\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)$$' 
+            },
+            { 
+                id: 'noisy_benefit-def', 
+                correct: 'noisy_benefit', 
+                content: 'The randomness in mini-batch/SGD updates can help the optimisation process escape poor local minima and flat plateaus.' 
+            }
+        ];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        window.addEventListener('load', () => {
+            const container = document.getElementById('dropzones-container');
+            const shuffledData = shuffleArray([...dropzoneData]);
+
+            shuffledData.forEach(data => {
+                const dropzone = document.createElement('div');
+                dropzone.classList.add('dropzone');
+                dropzone.setAttribute('data-correct', data.correct);
+                dropzone.innerHTML = data.content;
+                container.appendChild(dropzone);
+            });
+
+            MathJax.typesetPromise().then(() => {
+                const dropzones = document.querySelectorAll('.dropzone');
+                dropzones.forEach(dropzone => {
+                    dropzone.addEventListener('dragover', e => {
+                        e.preventDefault();
+                    });
+
+                    dropzone.addEventListener('drop', e => {
+                        e.preventDefault();
+                        const id = e.dataTransfer.getData('text/plain');
+                        const draggable = document.getElementById(id);
+                        if (dropzone.querySelectorAll('.draggable').length === 0) {
+                            dropzone.appendChild(draggable);
+                        }
+                    });
+                });
+            });
+        });
+
+        const draggables = document.querySelectorAll('.draggable');
+        draggables.forEach(draggable => {
+            draggable.addEventListener('dragstart', e => {
+                e.dataTransfer.setData('text/plain', draggable.id);
+            });
+        });
+
+        document.getElementById('checkBtn').addEventListener('click', () => {
+            const dropzones = document.querySelectorAll('.dropzone');
+            let correctCount = 0;
+
+            dropzones.forEach(dropzone => {
+                const draggable = dropzone.querySelector('.draggable');
+                if (draggable) {
+                    const droppedId = draggable.id;
+                    if (droppedId === dropzone.getAttribute('data-correct')) {
+                        dropzone.classList.add('correct');
+                        dropzone.classList.remove('incorrect');
+                        correctCount++;
+                    } else {
+                        dropzone.classList.add('incorrect');
+                        dropzone.classList.remove('correct');
+                    }
+                }
+            });
+
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = `You got ${correctCount} out of 8 correct! Review the Lecture 9A notes if any answers were incorrect.`;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regression-trees-dragmatch-01",
+  "title": "Trees and ensembles: match the terms",
+  "concept": "c-regression-trees",
+  "concepts": [
+    "c-regression-trees",
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-regression-trees-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Each definition matches exactly one term, and every term is used once. Look for key words in the definition (e.g. 'replacement', 'average', 'random sample of m').",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example bagging vs random forest, or ccp_alpha vs min_samples_leaf).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture4A_quiz1.html",
+  "source_lecture": "4A",
+  "source_variant": "A",
+  "status": "draft",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Terms and definitions are the exact dropzoneData content of Lecture4A_quiz1 (JS escapes decoded). Answer-key correction applied in this data only: the ' (Scikit-learn option)' suffix removed from the two `correct` values (min_samples_leaf, ccp_alpha). Hints, feedback and concept tags are new. Original file untouched.",
+    "lecturer_review_flags": [
+      "Quiz wording for min_samples_leaf ('stops further splitting once a leaf has fewer than this number of observations') is used as supplied; please confirm it is the wording you want students to see."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "trees",
+    "ensembles",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "corrected-copy-wrapper",
+      "source_quiz": "source/quizzes/Lecture4A_quiz1.html",
+      "corrections": [
+        {
+          "field": "correct",
+          "term_id": "min_samples_leaf",
+          "from": "min_samples_leaf (Scikit-learn option)",
+          "to": "min_samples_leaf"
+        },
+        {
+          "field": "correct",
+          "term_id": "ccp_alpha",
+          "from": "ccp_alpha (Scikit-learn option)",
+          "to": "ccp_alpha"
+        }
+      ],
+      "note": "Educoder makes the corrected copy (originals stay untouched). This data supplies concept tags, hints and feedback; the quiz's own MathJax and drag code is reused as-is. Item key = term id (the quiz stores it in each drop-zone's data-correct)."
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "regression_tree",
+        "label": "Regression Tree",
+        "is_distractor": false
+      },
+      {
+        "id": "pruning",
+        "label": "Pruning",
+        "is_distractor": false
+      },
+      {
+        "id": "bagging",
+        "label": "Bagging",
+        "is_distractor": false
+      },
+      {
+        "id": "random_forest",
+        "label": "Random Forest",
+        "is_distractor": false
+      },
+      {
+        "id": "decorrelating",
+        "label": "Decorrelating",
+        "is_distractor": false
+      },
+      {
+        "id": "bootstrap",
+        "label": "Bootstrap",
+        "is_distractor": false
+      },
+      {
+        "id": "min_samples_leaf",
+        "label": "min_samples_leaf (Scikit-learn option)",
+        "is_distractor": false
+      },
+      {
+        "id": "ccp_alpha",
+        "label": "ccp_alpha (Scikit-learn option)",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-regression_tree",
+        "term_id": "regression_tree",
+        "concept": "c-regression-trees",
+        "definition": "A model that recursively partitions the predictor space into rectangles and predicts the average \\(y\\) value within each rectangle.",
+        "hints": [
+          "Look for the definition that talks about splitting the predictor space into regions.",
+          "Which definition predicts an average \\(y\\) value inside each rectangle?",
+          "Answer: Regression Tree. It recursively partitions the predictor space into rectangles and predicts the average \\(y\\) in each one."
+        ],
+        "feedback": {
+          "why": "A regression tree is the single-tree model: it cuts the predictor space into rectangles and predicts the average \\(y\\) of the training data in the rectangle an observation falls in.",
+          "confusions": {
+            "random_forest": "A random forest is made of many trees; this definition describes one tree."
+          }
+        }
+      },
+      {
+        "id": "i-pruning",
+        "term_id": "pruning",
+        "concept": "c-regression-trees",
+        "definition": "The process of simplifying a fully grown tree by removing branches to reduce variance and prevent overfitting.",
+        "hints": [
+          "Look for the definition about simplifying something that has already been grown.",
+          "Which definition talks about removing branches to reduce variance?",
+          "Answer: Pruning. Removing branches from a fully grown tree reduces variance and helps prevent overfitting."
+        ],
+        "feedback": {
+          "why": "Pruning is the process of cutting back a fully grown tree. Fewer branches means a simpler tree, which lowers variance and guards against overfitting.",
+          "confusions": {
+            "ccp_alpha": "ccp_alpha is the parameter that controls how much pruning happens; pruning is the process itself."
+          }
+        }
+      },
+      {
+        "id": "i-bagging",
+        "term_id": "bagging",
+        "concept": "c-bagging",
+        "definition": "Bootstrap Aggregating: train \\(B\\) trees on bootstrap samples of the training data and average their predictions.",
+        "hints": [
+          "Look for the definition that trains several trees rather than one.",
+          "Which definition trains \\(B\\) trees on bootstrap samples and averages their predictions?",
+          "Answer: Bagging (Bootstrap Aggregating): train \\(B\\) trees on bootstrap samples and average the predictions."
+        ],
+        "feedback": {
+          "why": "Bagging is the whole procedure: draw bootstrap samples, train one tree on each, and average the trees' predictions.",
+          "confusions": {
+            "bootstrap": "A bootstrap sample is just one input to bagging; bagging is the procedure of training on many of them and averaging.",
+            "random_forest": "A random forest adds a random choice of \\(m\\) predictors at each split. Plain bagging does not."
+          }
+        }
+      },
+      {
+        "id": "i-random_forest",
+        "term_id": "random_forest",
+        "concept": "c-random-forests",
+        "definition": "An ensemble that uses bagging but uses a random sample of \\(m\\) predictors at each split to improve performance.",
+        "hints": [
+          "Look for the ensemble method that builds on bagging.",
+          "Which definition adds a random sample of \\(m\\) predictors at each split?",
+          "Answer: Random Forest. It uses bagging, but only a random sample of \\(m\\) predictors is considered at each split."
+        ],
+        "feedback": {
+          "why": "A random forest is bagging plus one extra idea: each split looks at only a random sample of \\(m\\) predictors, which improves performance.",
+          "confusions": {
+            "bagging": "Bagging uses all predictors at each split; the random subset of \\(m\\) predictors is what makes it a random forest.",
+            "decorrelating": "Decorrelating is the effect the random predictor subset has; the random forest is the method."
+          }
+        }
+      },
+      {
+        "id": "i-decorrelating",
+        "term_id": "decorrelating",
+        "concept": "c-random-forests",
+        "definition": "The key improvement in random forests: making the individual trees less correlated by restricting splits to a random subset of predictors.",
+        "hints": [
+          "Look for the definition that describes an effect on the individual trees.",
+          "Which definition is about making the trees less correlated by restricting each split's predictors?",
+          "Answer: Decorrelating. It is the key improvement in random forests: restricting splits to a random subset of predictors makes the trees less correlated."
+        ],
+        "feedback": {
+          "why": "Decorrelating names what the random predictor subset achieves: trees that are less correlated with one another.",
+          "confusions": {
+            "random_forest": "The random forest is the method as a whole; decorrelating is the key improvement inside it."
+          }
+        }
+      },
+      {
+        "id": "i-bootstrap",
+        "term_id": "bootstrap",
+        "concept": "c-bagging",
+        "definition": "A random sample of the training data drawn with replacement (same size as the original training set) used in bagging.",
+        "hints": [
+          "Look for the definition about how a training sample is drawn.",
+          "Which definition mentions drawing with replacement, at the same size as the training set?",
+          "Answer: Bootstrap. A random sample of the training data drawn with replacement, the same size as the original, used in bagging."
+        ],
+        "feedback": {
+          "why": "A bootstrap sample is drawn with replacement and has the same size as the original training set, so some observations repeat and others are left out.",
+          "confusions": {
+            "bagging": "Bagging is the procedure; the bootstrap is the sampling step inside it."
+          }
+        }
+      },
+      {
+        "id": "i-min_samples_leaf",
+        "term_id": "min_samples_leaf",
+        "concept": "c-regression-trees",
+        "definition": "A tuning parameter that stops further splitting once a leaf has fewer than this number of observations (controls tree depth).",
+        "hints": [
+          "Look for the tuning parameter that decides when to stop splitting.",
+          "Which definition stops splitting based on the number of observations in a leaf?",
+          "Answer: min_samples_leaf. A tuning parameter that stops further splitting once a leaf has fewer than this number of observations, controlling tree depth."
+        ],
+        "feedback": {
+          "why": "min_samples_leaf limits how deep the tree grows by using the number of observations in a leaf.",
+          "confusions": {
+            "ccp_alpha": "ccp_alpha penalises complexity to prune a tree after growing; min_samples_leaf limits growth using leaf size.",
+            "pruning": "Pruning is a process; min_samples_leaf is a specific tuning parameter."
+          }
+        }
+      },
+      {
+        "id": "i-ccp_alpha",
+        "term_id": "ccp_alpha",
+        "concept": "c-regression-trees",
+        "definition": "The cost-complexity pruning parameter \\(\\alpha\\); higher values produce simpler (smaller) trees by penalising complexity.",
+        "hints": [
+          "Look for the parameter that is written with the Greek letter \\(\\alpha\\).",
+          "Which definition says higher values give simpler (smaller) trees by penalising complexity?",
+          "Answer: ccp_alpha. The cost-complexity pruning parameter \\(\\alpha\\); higher values produce simpler, smaller trees."
+        ],
+        "feedback": {
+          "why": "ccp_alpha is the cost-complexity pruning parameter \\(\\alpha\\). The larger it is, the more complexity is penalised and the smaller the tree.",
+          "confusions": {
+            "min_samples_leaf": "min_samples_leaf stops splitting by leaf size; ccp_alpha prunes using a complexity penalty.",
+            "pruning": "Pruning is the process; ccp_alpha is the parameter that sets how strongly it prunes."
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "id": "u-random-forests-notebook-01",
+  "title": "Notebook: trees, bagging and random forests (placeholder)",
+  "concept": "c-random-forests",
+  "concepts": [
+    "c-regression-trees",
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "type": "notebook",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-regression-trees",
+    "c-bagging"
+  ],
+  "prerequisite_units": [
+    "u-random-forests-workedexample-01"
+  ],
+  "hints": [],
+  "feedback": {
+    "summary": "Placeholder: no notebook has been supplied."
+  },
+  "source_file": null,
+  "source_lecture": null,
+  "source_variant": null,
+  "status": "needs-source-material",
+  "provenance": {
+    "derivation": "placeholder",
+    "notes": "No notebook supplied. Exists to test that the app hides unbuilt steps instead of showing them broken (acceptance item 11)."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "notebook",
+    "placeholder"
+  ],
+  "content": {
+    "placeholder": true,
+    "link": null,
+    "title": null,
+    "required_from_lecturer": [
+      "The Jupyter notebook (or a link to it) for the trees and ensembles week.",
+      "Which dataset the notebook uses.",
+      "A short 'interpret the result for the decision-maker' prompt for the end (plan principle 1.12)."
+    ],
+    "suggested_datasets": [
+      {
+        "name": "Ames housing",
+        "where": "datasets_shortlist.md section 4.1 (students download themselves)"
+      },
+      {
+        "name": "UCI Default of Credit Card Clients",
+        "where": "datasets_shortlist.md section 4.2 (CC BY 4.0)"
+      }
+    ]
+  }
+}

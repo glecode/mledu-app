@@ -1,0 +1,127 @@
+{
+  "index_version": "1.0",
+  "catalogue_version": "1.0",
+  "owner": "Edu",
+  "path_base": "Paths are relative to the content root (/workspace/Education/content), so they resolve under a GitHub Pages /<repo>/ subpath.",
+  "entries": [
+    {
+      "id": "u-bagging-jumbledcode-01",
+      "type": "unit",
+      "path": "units/u-bagging-jumbledcode-01.json",
+      "title": "Put the bagging procedure in order",
+      "concepts": [
+        "c-bagging",
+        "c-regression-trees"
+      ],
+      "status": "draft",
+      "primary_concept": "c-bagging",
+      "unit_type": "jumbledcode",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-random-forests-notebook-01",
+      "type": "unit",
+      "path": "units/u-random-forests-notebook-01.json",
+      "title": "Notebook: trees, bagging and random forests (placeholder)",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "needs-source-material",
+      "primary_concept": "c-random-forests",
+      "unit_type": "notebook",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-random-forests-workedexample-01",
+      "type": "unit",
+      "path": "units/u-random-forests-workedexample-01.json",
+      "title": "Worked example: from one tree to a random forest",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "draft",
+      "primary_concept": "c-random-forests",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-regression-trees-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-regression-trees-dragmatch-01.json",
+      "title": "Trees and ensembles: match the terms",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "draft",
+      "primary_concept": "c-regression-trees",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-regression-trees-primer-01",
+      "type": "unit",
+      "path": "units/u-regression-trees-primer-01.json",
+      "title": "Trees and ensembles: a short primer",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "draft",
+      "primary_concept": "c-regression-trees",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "mp-sample-week",
+      "type": "path",
+      "path": "paths/mp-sample-week.json",
+      "title": "Sample week (proof of concept): trees and ensembles",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "draft-poc",
+      "units": [
+        "u-regression-trees-primer-01",
+        "u-random-forests-workedexample-01",
+        "u-regression-trees-dragmatch-01",
+        "u-bagging-jumbledcode-01",
+        "u-random-forests-notebook-01"
+      ],
+      "diagnostic": "diagnostics/dg-trees-ensembles-poc.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "dg-trees-ensembles-poc",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-trees-ensembles-poc.json",
+      "title": "Trees and ensembles: 2-item concept check (proof of concept)",
+      "concepts": [
+        "c-regression-trees",
+        "c-random-forests"
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "sv-session-v1",
+      "type": "survey",
+      "path": "surveys/sv-session-v1.json",
+      "title": "End-of-session micro-survey",
+      "concepts": [],
+      "status": "draft"
+    }
+  ]
+}

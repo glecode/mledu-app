@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regression-trees-primer-01",
+  "title": "Trees and ensembles: a short primer",
+  "concept": "c-regression-trees",
+  "concepts": [
+    "c-regression-trees",
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about what a tree does to the space of predictors.",
+    "The prediction for a new observation is a number computed from training values in one region.",
+    "Answer: it is the average \\(y\\) of the training observations in the rectangle the new observation falls in."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then four short sections: a tree, pruning, bagging, random forests.",
+    "on_complete": "Next: the worked example follows one prediction through all four ideas."
+  },
+  "source_file": "source/quizzes/Lecture4A_quiz1.html",
+  "source_lecture": "4A (also 4A quiz 2)",
+  "source_variant": "A",
+  "status": "draft",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in Lecture4A_quiz1 and Lecture4A_quiz2. No new subject matter. Lecture content beyond the quizzes (e.g. variance formulae, out-of-bag error) deliberately not included.",
+    "lecturer_review_flags": [
+      "Primer is built only from the two 4A quizzes; please add anything from the lecture notes you want students to read first."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "trees",
+    "ensembles",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: in your own words, how does a single regression tree make a prediction? How might averaging many trees help?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-regression-trees",
+        "heading": "A regression tree",
+        "body": "A regression tree repeatedly splits the predictor space into rectangles. To predict for a new observation, find the rectangle (the leaf) it falls in and predict the average \\(y\\) of the training observations in that rectangle.",
+        "key_terms": [
+          "regression tree",
+          "leaf"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-regression-trees",
+        "heading": "Too many branches: pruning",
+        "body": "A fully grown tree can fit noise (overfit). Pruning removes branches from it to reduce variance and guard against overfitting.\n\nIn scikit-learn, two options control tree size. ccp_alpha is the cost-complexity pruning parameter \\(\\alpha\\): higher values give simpler, smaller trees. min_samples_leaf stops further splitting once a leaf has fewer than that number of observations, which controls tree depth.",
+        "key_terms": [
+          "pruning",
+          "ccp_alpha",
+          "min_samples_leaf"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-bagging",
+        "heading": "Averaging many trees: bagging",
+        "body": "A bootstrap sample is a sample of size \\(n\\) drawn with replacement from a training set of size \\(n\\). Bagging (Bootstrap Aggregating) trains \\(B\\) trees, one on each bootstrap sample, and combines their predictions: by averaging for regression, by voting for classification.\n\nThe trees in bagging are often grown to maximum depth with no pruning. Using bootstrap samples rather than the original sample is what controls the overfitting.",
+        "key_terms": [
+          "bootstrap sample",
+          "bagging"
+        ]
+      },
+      {
+        "id": "s4",
+        "concept": "c-random-forests",
+        "heading": "Random forests: decorrelating the trees",
+        "body": "A random forest extends bagging. At each split in each tree, only a random sample of \\(m\\) predictors is considered as split candidates (often \\(m = \\sqrt{p}\\), where \\(p\\) is the number of predictors).\n\nThis makes the individual trees less correlated with one another, which is called decorrelating. The variance of the combined prediction then falls more effectively than with plain bagging. A smaller \\(m\\) means more decorrelation.",
+        "key_terms": [
+          "random forest",
+          "decorrelating",
+          "m"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "catalogue_version": "1.0",
+  "status": "approved",
+  "approval": "APPROVED 11 Dec 2026 (version 1)",
+  "source": "proposal_topics_and_tags.md",
+  "source_note": "Built from the approved topic and tagging scheme. The draft catalogue block in section 4 of the proposal still says \"catalogue_version\": \"0.2-draft\"; this file is version 1.0 of that approved scheme. Difficulties are provisional (approval record, 11 Dec 2026).",
+  "owner": "Edu",
+  "difficulty_scale": {
+    "1": "introductory",
+    "2": "intermediate",
+    "3": "advanced",
+    "null": "not recorded in the approved scheme (difficulty is recorded per unit)"
+  },
+  "difficulty_provisional": true,
+  "areas": [
+    {
+      "id": "area-dim-reduction",
+      "title": "Dimensionality reduction",
+      "status": "approved",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr"
+      ]
+    },
+    {
+      "id": "area-regularisation",
+      "title": "Regularisation and shrinkage",
+      "status": "approved",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso"
+      ]
+    },
+    {
+      "id": "area-trees-ensembles",
+      "title": "Tree-based methods and ensembles",
+      "status": "approved",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ]
+    },
+    {
+      "id": "area-model-assessment",
+      "title": "Model assessment and bias–variance",
+      "status": "approved",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation",
+        "c-model-selection-cv",
+        "c-knn"
+      ]
+    },
+    {
+      "id": "area-causal-ml",
+      "title": "Causal / inference-oriented ML",
+      "status": "approved",
+      "concepts": [
+        "c-post-double-lasso"
+      ]
+    },
+    {
+      "id": "area-optimisation",
+      "title": "Optimisation",
+      "status": "approved",
+      "concepts": [
+        "c-gradient-descent",
+        "c-sgd-variants"
+      ]
+    },
+    {
+      "id": "area-neural-networks",
+      "title": "Neural networks",
+      "status": "approved",
+      "concepts": [
+        "c-backpropagation",
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-nn-regularisation"
+      ]
+    },
+    {
+      "id": "area-keras-model-building",
+      "title": "Keras model building",
+      "status": "placeholder",
+      "concepts": []
+    },
+    {
+      "id": "area-keras-training-callbacks",
+      "title": "Keras training and callbacks",
+      "status": "placeholder",
+      "concepts": []
+    },
+    {
+      "id": "area-cnns",
+      "title": "Convolutional neural networks (CNNs)",
+      "status": "placeholder",
+      "concepts": []
+    },
+    {
+      "id": "area-sequence-models",
+      "title": "Sequence models",
+      "status": "partly-populated",
+      "concepts": [
+        "c-rnn",
+        "c-lstm"
+      ]
+    },
+    {
+      "id": "area-applied-ai-other",
+      "title": "Other applied AI topics (to be named by the user)",
+      "status": "placeholder",
+      "concepts": []
+    }
+  ],
+  "concepts": [
+    {
+      "id": "c-high-dimensionality",
+      "title": "High dimensionality (p large, p vs n)",
+      "area": "area-dim-reduction",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "2A-Q1",
+        "2A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-pca",
+      "title": "Principal components: definition, orthogonality, loadings, PVE",
+      "area": "area-dim-reduction",
+      "difficulty": null,
+      "prerequisites": [
+        "c-high-dimensionality"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "2A-Q1",
+        "2A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-pcr",
+      "title": "Principal component regression: derived predictors, PCR coefficients, choosing M",
+      "area": "area-dim-reduction",
+      "difficulty": null,
+      "prerequisites": [
+        "c-pca"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "2A-Q1",
+        "2A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-regularisation",
+      "title": "Regularisation and shrinkage in general; penalty strength α / λ",
+      "area": "area-regularisation",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "3A-Q1",
+        "3A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-ridge",
+      "title": "Ridge regression, L2 penalty",
+      "area": "area-regularisation",
+      "difficulty": null,
+      "prerequisites": [
+        "c-regularisation",
+        "c-bias-variance"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "3A-Q1",
+        "3A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-lasso",
+      "title": "Lasso regression, L1 penalty, variable selection",
+      "area": "area-regularisation",
+      "difficulty": null,
+      "prerequisites": [
+        "c-regularisation",
+        "c-bias-variance"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "3A-Q1",
+        "3A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-regression-trees",
+      "title": "Regression trees, pruning, ccp_alpha, min_samples_leaf",
+      "area": "area-trees-ensembles",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "4A-Q1",
+        "4A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-bagging",
+      "title": "Bootstrap sampling, bagging, no pruning in bagging",
+      "area": "area-trees-ensembles",
+      "difficulty": null,
+      "prerequisites": [
+        "c-regression-trees"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "4A-Q1",
+        "4A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-random-forests",
+      "title": "Random forests, m predictors per split, decorrelation",
+      "area": "area-trees-ensembles",
+      "difficulty": null,
+      "prerequisites": [
+        "c-bagging"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "4A-Q1",
+        "4A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-bias-variance",
+      "title": "Bias², variance, irreducible error, overfitting / underfitting",
+      "area": "area-model-assessment",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "5A-Q1",
+        "5A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-error-estimation",
+      "title": "Training, in-sample and generalisation error; optimism; MSPE",
+      "area": "area-model-assessment",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "5A-Q1",
+        "5A-Q2",
+        "3A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-model-selection-cv",
+      "title": "Cross-validation; choosing M in PCR",
+      "area": "area-model-assessment",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "3A-Q2",
+        "2A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-knn",
+      "title": "k-nearest neighbours and the role of k",
+      "area": "area-model-assessment",
+      "difficulty": null,
+      "prerequisites": [
+        "c-bias-variance"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "5A-Q2"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-post-double-lasso",
+      "title": "Post-double Lasso (BCH partially linear model)",
+      "area": "area-causal-ml",
+      "difficulty": null,
+      "prerequisites": [
+        "c-lasso"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "6A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-gradient-descent",
+      "title": "Gradient, learning rate, GD update rule",
+      "area": "area-optimisation",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "7A-Q1",
+        "9A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-sgd-variants",
+      "title": "Batch, mini-batch and stochastic GD; epochs; learning schedules; noisy updates",
+      "area": "area-optimisation",
+      "difficulty": null,
+      "prerequisites": [
+        "c-gradient-descent"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "9A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-backpropagation",
+      "title": "Backpropagation, chain rule, error term",
+      "area": "area-neural-networks",
+      "difficulty": null,
+      "prerequisites": [
+        "c-gradient-descent",
+        "c-nn-layers"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "7A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-nn-layers",
+      "title": "Hidden layers, activation functions, hidden-unit input z_ik, weight matrix W₁",
+      "area": "area-neural-networks",
+      "difficulty": null,
+      "prerequisites": [],
+      "tags": [],
+      "source_quizzes": [
+        "7A-Q1",
+        "8A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-nn-losses",
+      "title": "Softmax output, cross-entropy loss",
+      "area": "area-neural-networks",
+      "difficulty": null,
+      "prerequisites": [
+        "c-nn-layers"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "8A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-nn-regularisation",
+      "title": "Early stopping, weight decay, dropout",
+      "area": "area-neural-networks",
+      "difficulty": null,
+      "prerequisites": [
+        "c-nn-layers"
+      ],
+      "tags": [],
+      "source_quizzes": [
+        "8A-Q1"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "c-rnn",
+      "title": "Recurrent neural networks (RNNs)",
+      "area": "area-sequence-models",
+      "difficulty": 2,
+      "prerequisites": [
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-gradient-descent",
+        "c-backpropagation"
+      ],
+      "tags": [],
+      "description": "A recurrent neural network processes a sequence one time step at a time, passing a hidden state forward so that earlier inputs can influence later outputs. In finance, sequences are time series such as daily yields, returns or volatility.",
+      "application": "finance time series",
+      "cross_reference": "datasets/datasets_shortlist.md §9 RNN / LSTM on finance data",
+      "source_quizzes": [],
+      "status": "approved",
+      "added": "2026-12-11 (lecturer go-ahead)"
+    },
+    {
+      "id": "c-lstm",
+      "title": "Long short-term memory networks (LSTMs)",
+      "area": "area-sequence-models",
+      "difficulty": 3,
+      "prerequisites": [
+        "c-rnn",
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-gradient-descent",
+        "c-backpropagation"
+      ],
+      "tags": [],
+      "description": "An LSTM is a recurrent network with gated memory cells that control what information is kept, updated or forgotten, which helps it learn longer-range dependencies than a simple RNN. It is widely used for forecasting finance time series.",
+      "application": "finance time series",
+      "cross_reference": "datasets/datasets_shortlist.md §9 RNN / LSTM on finance data",
+      "source_quizzes": [],
+      "status": "approved",
+      "added": "2026-12-11 (lecturer go-ahead)"
+    }
+  ],
+  "example_units": [
+    {
+      "id": "u-pca-dragmatch-02",
+      "title": "Principal components and PCR – matching quiz 2",
+      "area": "area-dim-reduction",
+      "primary_concept": "c-pca",
+      "concepts": [
+        "c-pca",
+        "c-high-dimensionality",
+        "c-pcr",
+        "c-bias-variance",
+        "c-model-selection-cv"
+      ],
+      "unit_type": "dragmatch",
+      "difficulty": 2,
+      "prerequisites": [
+        "c-high-dimensionality"
+      ],
+      "source_file": "source/quizzes/Lecture2A_quiz2.html",
+      "status": "draft",
+      "note": "Example entry from proposal section 4 (draft catalogue entries, example only). Not a content file; see index.json for actual unit files."
+    },
+    {
+      "id": "u-regression-trees-dragmatch-01",
+      "title": "Regression trees, bagging and random forests – matching quiz 1",
+      "area": "area-trees-ensembles",
+      "primary_concept": "c-regression-trees",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "unit_type": "dragmatch",
+      "difficulty": 2,
+      "prerequisites": [],
+      "source_file": "source/quizzes/Lecture4A_quiz1.html",
+      "status": "issue",
+      "note": "Example entry from proposal section 4 (draft catalogue entries, example only). Not a content file; see index.json for actual unit files."
+    },
+    {
+      "id": "u-gradient-descent-dragmatch-01",
+      "title": "Gradient descent and backpropagation – matching quiz",
+      "area": "area-optimisation",
+      "primary_concept": "c-gradient-descent",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "unit_type": "dragmatch",
+      "difficulty": 2,
+      "prerequisites": [],
+      "source_file": "source/quizzes/Lecture7A_quiz1.html",
+      "status": "draft",
+      "note": "Example entry from proposal section 4 (draft catalogue entries, example only). Not a content file; see index.json for actual unit files."
+    }
+  ],
+  "example_module_paths": [
+    {
+      "id": "mp-example-ml-foundations",
+      "title": "EXAMPLE ONLY – ML foundations (existing quizzes)",
+      "status": "example - not approved",
+      "units": [
+        "u-bias-variance-dragmatch-01",
+        "u-knn-dragmatch-01",
+        "u-pca-dragmatch-01",
+        "u-pca-dragmatch-02",
+        "u-regularisation-dragmatch-01",
+        "u-regularisation-dragmatch-02",
+        "u-regression-trees-dragmatch-01",
+        "u-random-forests-dragmatch-01",
+        "u-post-double-lasso-dragmatch-01",
+        "u-gradient-descent-dragmatch-01",
+        "u-sgd-variants-dragmatch-01",
+        "u-nn-layers-dragmatch-01"
+      ],
+      "note": "Example only (proposal section 3). Not a proposed course order and not a content file."
+    }
+  ]
+}

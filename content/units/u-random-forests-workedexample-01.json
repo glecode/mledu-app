@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "u-random-forests-workedexample-01",
+  "title": "Worked example: from one tree to a random forest",
+  "concept": "c-random-forests",
+  "concepts": [
+    "c-regression-trees",
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-regression-trees",
+    "c-bagging"
+  ],
+  "prerequisite_units": [
+    "u-regression-trees-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself before opening the working: what is the prediction from one leaf?",
+    "In each step, ask which definition from the primer is being applied.",
+    "Open the working for that step; it shows the calculation next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture4A_quiz2.html",
+  "source_lecture": "4A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "draft",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "illustrative_numbers": true,
+    "notes": "Steps follow the definitions in the two 4A quizzes. The small numbers (three leaf values, eight observations, B = 3 predictions, p = 9) are invented only to illustrate those definitions; they are not data. The bagging formula is a symbolic rendering of the quiz wording 'average their predictions'.",
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep, or replace with values from your notebook.",
+      "Check the bagging notation (\\hat f^{*b}) matches your lecture notation."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "trees",
+    "ensembles",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: a new observation lands in a leaf holding three training observations. How would the tree predict for it?",
+    "scenario": "Follow one prediction from a single tree up to a random forest. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-regression-trees",
+        "heading": "One tree, one prediction",
+        "explanation": "Suppose a new observation falls in a leaf that contains three training observations. The tree predicts the average \\(y\\) of those three.",
+        "working": "\\[ y = 4,\\; 6,\\; 8 \\quad\\Rightarrow\\quad \\text{prediction} = \\frac{4 + 6 + 8}{3} = 6 \\]",
+        "source_ref": "4A quiz 1: regression_tree"
+      },
+      {
+        "id": "st2",
+        "concept": "c-regression-trees",
+        "heading": "Controlling tree size",
+        "explanation": "A fully grown tree can overfit. Raising ccp_alpha (the pruning parameter \\(\\alpha\\)) penalises complexity more, so the pruned tree is smaller and simpler.",
+        "working": "\\[ \\text{larger } \\alpha \\;\\Rightarrow\\; \\text{simpler (smaller) tree} \\]",
+        "source_ref": "4A quiz 1: ccp_alpha, pruning"
+      },
+      {
+        "id": "st3",
+        "concept": "c-bagging",
+        "heading": "A bootstrap sample",
+        "explanation": "Take a training set of \\(n = 8\\) observations, numbered 1 to 8. A bootstrap sample draws 8 times with replacement, so some observations appear more than once and others not at all.",
+        "working": "\\[ \\text{one possible sample: } 3,\\,1,\\,3,\\,7,\\,2,\\,2,\\,8,\\,5 \\]\nSize 8, as in the original. Observations 3 and 2 appear twice; 4 and 6 are missing.",
+        "source_ref": "4A quiz 1: bootstrap; quiz 2: bootstrap_sample"
+      },
+      {
+        "id": "st4",
+        "concept": "c-bagging",
+        "heading": "Bagging: average the trees",
+        "explanation": "Grow one tree on each of \\(B = 3\\) bootstrap samples. For a new point \\(x_0\\), the three trees predict 5, 7 and 9. Bagging averages them.",
+        "working": "\\[ \\hat f_{\\text{bag}}(x_0) = \\frac{1}{B} \\sum_{b=1}^{B} \\hat f^{*b}(x_0) = \\frac{5 + 7 + 9}{3} = 7 \\]",
+        "source_ref": "4A quiz 1: bagging; quiz 2: bagging"
+      },
+      {
+        "id": "st5",
+        "concept": "c-random-forests",
+        "heading": "Random forest: restrict each split",
+        "explanation": "A random forest changes how each tree is grown. With \\(p = 9\\) predictors and the common choice \\(m = \\sqrt{p}\\), only 3 randomly chosen predictors are allowed as split candidates at each split.",
+        "working": "\\[ m = \\sqrt{p} = \\sqrt{9} = 3 \\]",
+        "source_ref": "4A quiz 2: random_forest, m_predictors, decorrelate_trees"
+      },
+      {
+        "id": "st6",
+        "concept": "c-random-forests",
+        "heading": "Why the restriction helps",
+        "explanation": "Restricting the predictors makes the trees less correlated with each other (decorrelating). This is what allows the variance of the average to fall more effectively than with plain bagging. A smaller \\(m\\) gives more decorrelation.",
+        "working": "",
+        "source_ref": "4A quiz 2: decorrelate_trees, m_predictors"
+      }
+    ]
+  }
+}

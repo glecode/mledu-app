@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "id": "u-bagging-jumbledcode-01",
+  "title": "Put the bagging procedure in order",
+  "concept": "c-bagging",
+  "concepts": [
+    "c-bagging",
+    "c-regression-trees"
+  ],
+  "type": "jumbledcode",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [
+    "c-regression-trees"
+  ],
+  "prerequisite_units": [
+    "u-regression-trees-primer-01"
+  ],
+  "hints": [
+    "The same steps are repeated for each of the \\(B\\) trees; combining happens once, after the loop.",
+    "Inside the loop, first get a sample, then grow a tree on it.",
+    "Answer order: loop header, draw the bootstrap sample, grow the tree, then (after the loop) average the predictions."
+  ],
+  "feedback": {
+    "summary": "Each line carries a reason for its position.",
+    "on_complete": "A Python version of this exercise needs a code cell from your notebook."
+  },
+  "source_file": "source/quizzes/Lecture4A_quiz2.html",
+  "source_lecture": "4A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "draft",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "PSEUDOCODE, not Python. The quizzes contain no code, so this orders the steps of bagging exactly as the quiz definitions describe them (bootstrap sample of size n with replacement; trees grown to maximum depth with no pruning; predictions averaged). Distractor lines are error injections from the same definitions. The Python version is a separate placeholder awaiting a notebook cell.",
+    "lecturer_review_flags": [
+      "Pseudocode only. Please supply a real scikit-learn/Python cell for a code version."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "bagging",
+    "jumbled-lines",
+    "pseudocode"
+  ],
+  "content": {
+    "language": "pseudocode",
+    "instructions": "Drag the lines into the right order (or tap a line, then tap its position). The first line is given.",
+    "fixed_lines": [
+      {
+        "text": "Input: a training set of size \\(n\\) and a number of trees \\(B\\)",
+        "indent": 0,
+        "position": "first"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "text": "for \\(b = 1, \\dots, B\\):",
+        "indent": 0,
+        "concept": "c-bagging",
+        "why_here": "One pass of the loop for each of the \\(B\\) trees."
+      },
+      {
+        "id": "l2",
+        "text": "draw a bootstrap sample of size \\(n\\) from the training set, with replacement",
+        "indent": 1,
+        "concept": "c-bagging",
+        "why_here": "Each tree needs its own bootstrap sample before it can be grown."
+      },
+      {
+        "id": "l3",
+        "text": "grow a regression tree on this sample, to maximum depth, with no pruning",
+        "indent": 1,
+        "concept": "c-regression-trees",
+        "why_here": "The tree is grown on the sample just drawn."
+      },
+      {
+        "id": "l4",
+        "text": "predict for a new point by averaging the predictions of the \\(B\\) trees",
+        "indent": 0,
+        "concept": "c-bagging",
+        "why_here": "Combining happens once, after all \\(B\\) trees exist, so it sits outside the loop."
+      }
+    ],
+    "distractor_lines": [
+      {
+        "id": "x1",
+        "text": "draw the sample without replacement",
+        "indent": 1,
+        "why_wrong": "A bootstrap sample is drawn with replacement.",
+        "used_in_tiers": [
+          "stretch",
+          "challenge"
+        ]
+      },
+      {
+        "id": "x2",
+        "text": "prune each tree back using ccp_alpha",
+        "indent": 1,
+        "why_wrong": "Trees in bagging are often grown to maximum depth with no pruning; bootstrap samples control the overfitting.",
+        "used_in_tiers": [
+          "stretch",
+          "challenge"
+        ]
+      },
+      {
+        "id": "x3",
+        "text": "combine the trees by majority vote",
+        "indent": 0,
+        "why_wrong": "Voting is for classification; for regression the predictions are averaged.",
+        "used_in_tiers": [
+          "challenge"
+        ]
+      }
+    ],
+    "solution": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "explanation": "Bagging repeats 'sample, then grow' for each of the \\(B\\) trees, then averages. Sampling is with replacement and the trees are not pruned."
+  }
+}

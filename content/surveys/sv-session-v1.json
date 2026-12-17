@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "id": "sv-session-v1",
+  "title": "End-of-session micro-survey",
+  "status": "draft",
+  "skippable": true,
+  "intro": "Two quick taps and an optional comment about this session. You can skip.",
+  "privacy_notice": "If you send this, only the session name and your answers are shared, anonymously. No name, ID or device details are sent.",
+  "items": [
+    {
+      "id": "clarity",
+      "kind": "single-choice",
+      "prompt": "How clear was this session?",
+      "required": false,
+      "evaluation_theme": "well taught",
+      "options": [
+        {
+          "id": "very-clear",
+          "label": "Very clear"
+        },
+        {
+          "id": "mostly-clear",
+          "label": "Mostly clear"
+        },
+        {
+          "id": "partly-clear",
+          "label": "Partly clear"
+        },
+        {
+          "id": "unclear",
+          "label": "Unclear"
+        }
+      ]
+    },
+    {
+      "id": "difficulty",
+      "kind": "single-choice",
+      "prompt": "How difficult was this session?",
+      "required": false,
+      "evaluation_theme": "suited my level",
+      "options": [
+        {
+          "id": "too-easy",
+          "label": "Too easy"
+        },
+        {
+          "id": "about-right",
+          "label": "About right"
+        },
+        {
+          "id": "too-hard",
+          "label": "Too hard"
+        }
+      ]
+    },
+    {
+      "id": "most-helpful",
+      "kind": "single-choice",
+      "prompt": "Which activity helped you most?",
+      "required": false,
+      "evaluation_theme": "learning resources",
+      "helper": "Show only the activities that exist in this session, plus 'None in particular'.",
+      "options": [
+        {
+          "id": "primer",
+          "label": "Primer",
+          "step_type": "primer"
+        },
+        {
+          "id": "worked-example",
+          "label": "Worked example",
+          "step_type": "workedexample"
+        },
+        {
+          "id": "drag-match",
+          "label": "Drag-match",
+          "step_type": "dragmatch"
+        },
+        {
+          "id": "jumbled-code",
+          "label": "Jumbled code",
+          "step_type": "jumbledcode"
+        },
+        {
+          "id": "error-drill",
+          "label": "Error drill",
+          "step_type": "errordrill"
+        },
+        {
+          "id": "notebook",
+          "label": "Notebook",
+          "step_type": "notebook"
+        },
+        {
+          "id": "none",
+          "label": "None in particular"
+        }
+      ]
+    },
+    {
+      "id": "comment",
+      "kind": "free-text",
+      "prompt": "Anything else you would like to tell us? (optional)",
+      "required": false,
+      "evaluation_theme": "feedback and improvement",
+      "maxLength": 500,
+      "helper": "Please do not include names or other identifying details."
+    }
+  ],
+  "delivery": {
+    "method": "prefilled-url-new-tab",
+    "form_url": null,
+    "field_ids": {
+      "session_id": null,
+      "clarity": null,
+      "difficulty": null,
+      "most-helpful": null,
+      "comment": null
+    },
+    "sent_fields": [
+      "session_id",
+      "clarity",
+      "difficulty",
+      "most-helpful",
+      "comment"
+    ],
+    "never_sent": [
+      "student id",
+      "random id",
+      "device information",
+      "timestamp from the app",
+      "mastery or progress data"
+    ],
+    "offline": "Queue answers on the device; offer to send when back online; send only when the student taps; allow discard.",
+    "min_n_for_reporting": 5
+  },
+  "you_said_i_changed": {
+    "entries": []
+  }
+}

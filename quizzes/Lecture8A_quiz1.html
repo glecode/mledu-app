@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 8A Drag and Drop Quiz 1</title>
+    
+    <!-- MathJax v3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script src="../vendor/mathjax-3.2.2/es5/tex-mml-chtml.js" async></script>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 { text-align: center; }
+        .quiz-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .draggables, .dropzones {
+            width: 45%;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .draggable {
+            padding: 10px;
+            margin: 5px;
+            background-color: #e0e0e0;
+            cursor: grab;
+            border: 1px solid #bbb;
+            user-select: none;
+        }
+        .dropzone {
+            padding: 10px;
+            margin: 5px;
+            min-height: 60px;
+            background-color: #f0f0f0;
+            border: 2px dashed #aaa;
+        }
+        .correct { background-color: #d4edda; border-color: #c3e6cb; }
+        .incorrect { background-color: #f8d7da; border-color: #f5c6cb; }
+        #feedback {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>Lecture 8A Drag and Drop Quiz 1</h1>
+    <p>Instructions: Drag the terms from the left to their correct explanations on the right. Click "Check Answers" when finished.</p>
+
+    <div class="quiz-container">
+        <!-- Terms -->
+        <div class="draggables">
+            <h2>Terms</h2>
+            <div class="draggable" draggable="true" id="first-hidden">First Hidden Layer</div>
+            <div class="draggable" draggable="true" id="second-hidden">Second Hidden Layer</div>
+            <div class="draggable" draggable="true" id="softmax">Softmax Function</div>
+            <div class="draggable" draggable="true" id="cross-entropy">Cross-Entropy Loss</div>
+            <div class="draggable" draggable="true" id="early-stopping">Early Stopping</div>
+            <div class="draggable" draggable="true" id="weight-decay">Weight Decay</div>
+            <div class="draggable" draggable="true" id="dropout">Dropout Learning</div>
+            <div class="draggable" draggable="true" id="w1-matrix">Matrix \( W_1 \)</div>
+        </div>
+
+        <!-- Dropzones -->
+        <div class="dropzones" id="dropzones-container">
+            <h2>Definitions</h2>
+        </div>
+    </div>
+
+    <button id="checkBtn">Check Answers</button>
+    <div id="feedback"></div>
+
+    <script>
+        const dropzoneData = [
+            {
+                id: 'first-hidden-def',
+                correct: 'first-hidden',
+                content: 'Computes \\( K_1 \\) nonlinear activations \\( A_k^{(1)} = g(w_{k0}^{(1)} + \\sum_{j=1}^p w_{kj}^{(1)} X_j) \\) from the input features.'
+            },
+            {
+                id: 'second-hidden-def',
+                correct: 'second-hidden',
+                content: 'Takes activations from the first hidden layer as inputs to compute further nonlinear transformations \\( A_l^{(2)} \\).'
+            },
+            {
+                id: 'softmax-def',
+                correct: 'softmax',
+                content: 'Converts output scores \\( Z_m \\) into probabilities: \\( P(Y = m | X) = \\frac{e^{Z_m}}{\\sum_l e^{Z_l}} \\).'
+            },
+            {
+                id: 'cross-entropy-def',
+                correct: 'cross-entropy',
+                content: 'Loss function used for training: \\( R(\\theta) = -\\sum_i \\sum_m y_{im} \\log(f_m(x_i)) \\). Also called negative multinomial log-likelihood.'
+            },
+            {
+                id: 'early-stopping-def',
+                correct: 'early-stopping',
+                content: 'Stops training early when validation error starts to increase, helping to prevent overfitting.'
+            },
+            {
+                id: 'weight-decay-def',
+                correct: 'weight-decay',
+                content: 'Regularisation technique that adds a penalty term \\( \\lambda \\sum_j \\theta_j^2 \\) to the loss function.'
+            },
+            {
+                id: 'dropout-def',
+                correct: 'dropout',
+                content: 'Randomly drops (sets to zero) a fraction \\( \\psi \\) of units during training (typically \\( \\psi = 0.5 \\) for hidden layers).'
+            },
+            {
+                id: 'w1-matrix-def',
+                correct: 'w1-matrix',
+                content: 'Weight matrix from input layer to first hidden layer. Dimensions: \\( (p+1) \\times K_1 \\).'
+            }
+        ];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Create dropzones
+        function createDropzones() {
+            const container = document.getElementById('dropzones-container');
+            const shuffled = shuffleArray([...dropzoneData]);
+
+            shuffled.forEach(data => {
+                const dropzone = document.createElement('div');
+                dropzone.className = 'dropzone';
+                dropzone.setAttribute('data-correct', data.correct);
+                dropzone.innerHTML = data.content;
+                container.appendChild(dropzone);
+            });
+
+            // Typeset math after content is added
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch(err => console.log(err));
+            }
+        }
+
+        // Drag and drop logic
+        function setupDragAndDrop() {
+            const draggables = document.querySelectorAll('.draggable');
+            const dropzones = document.querySelectorAll('.dropzone');
+
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', draggable.id);
+                });
+            });
+
+            dropzones.forEach(dropzone => {
+                dropzone.addEventListener('dragover', e => e.preventDefault());
+                
+                dropzone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    const id = e.dataTransfer.getData('text/plain');
+                    const draggable = document.getElementById(id);
+                    if (draggable && dropzone.querySelectorAll('.draggable').length === 0) {
+                        dropzone.appendChild(draggable);
+                    }
+                });
+            });
+        }
+
+        // Check answers
+        document.getElementById('checkBtn').addEventListener('click', () => {
+            const dropzones = document.querySelectorAll('.dropzone');
+            let correctCount = 0;
+
+            dropzones.forEach(dropzone => {
+                const draggable = dropzone.querySelector('.draggable');
+                if (draggable) {
+                    if (draggable.id === dropzone.getAttribute('data-correct')) {
+                        dropzone.classList.add('correct');
+                        dropzone.classList.remove('incorrect');
+                        correctCount++;
+                    } else {
+                        dropzone.classList.add('incorrect');
+                        dropzone.classList.remove('correct');
+                    }
+                }
+            });
+
+            document.getElementById('feedback').textContent = 
+                `You got ${correctCount} out of 8 correct!`;
+        });
+
+        // Initialise everything
+        window.onload = function() {
+            createDropzones();
+            setupDragAndDrop();
+        };
+    </script>
+</body>
+</html>

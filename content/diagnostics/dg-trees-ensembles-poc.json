@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-trees-ensembles-poc",
+  "title": "Trees and ensembles: 2-item concept check (proof of concept)",
+  "status": "draft",
+  "version": "poc-0.1",
+  "notes": "Two matched pairs (pre/post) for the proof of concept. Module concepts only, no prerequisite questions. Ungraded; never a gate. Post items test the same concept with different wording and different distractors so the gain is not just memory of the pre items. Full cluster set would add c-bagging items.",
+  "concepts": [
+    "c-regression-trees",
+    "c-random-forests"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 0,
+        "tier": "core"
+      },
+      {
+        "min_correct": 1,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "stretch"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-rt-prediction-pre",
+      "pair_id": "dgp-rt-prediction",
+      "form": "pre",
+      "concept": "c-regression-trees",
+      "difficulty": 1,
+      "stem": "A regression tree has split the predictor space into rectangles. A new observation falls in one of them. What does the tree predict for it?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The average \\(y\\) of the training observations in that rectangle",
+          "rationale": "This is how a regression tree predicts."
+        },
+        {
+          "id": "b",
+          "text": "The \\(y\\) of the single closest training observation",
+          "rationale": "That describes one nearest neighbour, not a tree."
+        },
+        {
+          "id": "c",
+          "text": "The most common class among the training observations in that rectangle",
+          "rationale": "A class vote is for classification trees; a regression tree predicts a number."
+        },
+        {
+          "id": "d",
+          "text": "The average \\(y\\) of all the training observations, whichever rectangle it is in",
+          "rationale": "That ignores the splits; the prediction depends on the rectangle."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "A regression tree predicts the average \\(y\\) of the training observations in the rectangle (leaf) the new observation falls in."
+      },
+      "source_file": "source/quizzes/Lecture4A_quiz1.html",
+      "source_lecture": "4A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-rt-prediction-post",
+      "pair_id": "dgp-rt-prediction",
+      "form": "post",
+      "concept": "c-regression-trees",
+      "difficulty": 1,
+      "stem": "A fitted regression tree ends in leaf nodes. A new observation reaches one leaf. What is its prediction?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The mean of the target values of the training observations in that leaf",
+          "rationale": "Each leaf makes a constant prediction equal to the mean target value."
+        },
+        {
+          "id": "b",
+          "text": "The target value of the last training observation that reached that leaf",
+          "rationale": "One observation's value is not the leaf's prediction."
+        },
+        {
+          "id": "c",
+          "text": "The majority vote of the observations in that leaf",
+          "rationale": "Majority vote is for classification."
+        },
+        {
+          "id": "d",
+          "text": "The mean of the target over the whole training set",
+          "rationale": "The leaf's own observations determine the prediction, not the whole set."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Each leaf makes a constant prediction: the mean of the target values of the training observations in that leaf."
+      },
+      "source_file": "source/quizzes/Lecture4A_quiz2.html",
+      "source_lecture": "4A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-rf-candidates-pre",
+      "pair_id": "dgp-rf-candidates",
+      "form": "pre",
+      "concept": "c-random-forests",
+      "difficulty": 2,
+      "stem": "In a random forest, which predictors are considered as split candidates at each split?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A random sample of \\(m\\) of the \\(p\\) predictors",
+          "rationale": "This is the extra randomness a random forest adds to bagging."
+        },
+        {
+          "id": "b",
+          "text": "All \\(p\\) predictors",
+          "rationale": "Using all predictors is plain bagging."
+        },
+        {
+          "id": "c",
+          "text": "The same \\(m\\) predictors for every split of every tree",
+          "rationale": "The subset is sampled at random, not fixed."
+        },
+        {
+          "id": "d",
+          "text": "Only the predictors with the largest variance",
+          "rationale": "Predictors are chosen at random, not by variance."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "At each split only a random sample of \\(m\\) predictors is considered; using all \\(p\\) predictors would be plain bagging."
+      },
+      "source_file": "source/quizzes/Lecture4A_quiz2.html",
+      "source_lecture": "4A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-rf-candidates-post",
+      "pair_id": "dgp-rf-candidates",
+      "form": "post",
+      "concept": "c-random-forests",
+      "difficulty": 2,
+      "stem": "When a tree in a random forest makes a split, which description of the allowed split candidates is correct?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\(m\\) predictors, sampled at random for that split",
+          "rationale": "The random subset is what decorrelates the trees."
+        },
+        {
+          "id": "b",
+          "text": "Every predictor, as in bagging",
+          "rationale": "Every predictor is allowed in plain bagging, not in a random forest."
+        },
+        {
+          "id": "c",
+          "text": "One predictor, chosen once for the whole tree",
+          "rationale": "A single fixed predictor would not describe a random forest."
+        },
+        {
+          "id": "d",
+          "text": "The \\(m\\) predictors with the most splits so far",
+          "rationale": "Candidates are sampled at random, not ranked."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Each split considers a fresh random sample of \\(m\\) predictors; that is what reduces the correlation between trees."
+      },
+      "source_file": "source/quizzes/Lecture4A_quiz1.html",
+      "source_lecture": "4A",
+      "status": "draft"
+    }
+  ]
+}

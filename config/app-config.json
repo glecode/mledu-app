@@ -1,0 +1,10 @@
+{
+  "app_name": "Learning app",
+  "module_label": "Module XXXX",
+  "app_version": "0.1.0",
+  "default_path": "mp-sample-week",
+  "quiz_files": {
+    "source/quizzes/Lecture4A_quiz1.html": "quizzes/Lecture4A_quiz1.corrected.html"
+  },
+  "survey": { "mock_mode": true, "form_url": null }
+}

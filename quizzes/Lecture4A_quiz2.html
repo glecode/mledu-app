@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 4A Drag and Drop Quiz 2</title>
+    <script type="text/x-mathjax-config">
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="../vendor/mathjax-3.2.2/es5/tex-svg.js" id="MathJax-script" async></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 20px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .quiz-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        .draggables {
+            width: 45%;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .dropzones {
+            width: 45%;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #fff;
+        }
+        .draggable {
+            padding: 10px;
+            margin: 5px;
+            background-color: #e0e0e0;
+            cursor: grab;
+            border: 1px solid #bbb;
+            user-select: none;
+        }
+        .dropzone {
+            padding: 10px;
+            margin: 5px;
+            min-height: 50px;
+            background-color: #f0f0f0;
+            border: 2px dashed #aaa;
+        }
+        .correct {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+        }
+        #feedback {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lecture 4A Drag and Drop Quiz 2</h1>
+    <p>Instructions: drag the terms from the left to their simple explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
+
+    <div class="quiz-container">
+        <div class="draggables">
+            <h2>Terms</h2>
+            <div class="draggable" draggable="true" id="regression_tree">Regression Tree</div>
+            <div class="draggable" draggable="true" id="ccp_alpha">ccp_alpha</div>
+            <div class="draggable" draggable="true" id="bagging">Bagging</div>
+            <div class="draggable" draggable="true" id="random_forest">Random Forest</div>
+            <div class="draggable" draggable="true" id="m_predictors">m</div>
+            <div class="draggable" draggable="true" id="decorrelate_trees">Decorrelating Trees</div>
+            <div class="draggable" draggable="true" id="bootstrap_sample">Bootstrap Sample</div>
+            <div class="draggable" draggable="true" id="no_pruning">No Pruning in Bagging?</div>
+            <div class="draggable" draggable="true" id="classification_tree">Classification Tree</div>
+            <div class="draggable" draggable="true" id="majority_vote">Majority Vote</div>
+        </div>
+
+        <div class="dropzones" id="dropzones-container">
+            <h2>Definitions</h2>
+            <!-- Dropzones will be inserted here dynamically -->
+        </div>
+    </div>
+
+    <button id="checkBtn">Check Answers</button>
+    <div id="feedback"></div>
+
+    <script>
+        // Array of dropzone definitions (fixed content, based on Lecture 4A)
+        const dropzoneData = [
+            { id: 'regression_tree-def', correct: 'regression_tree', content: 'A non-parametric model that recursively partitions the feature space into rectangles and makes a constant prediction (the mean of the target values) in each resulting leaf node.' },
+            { id: 'ccp_alpha-def', correct: 'ccp_alpha', content: 'The regularisation parameter in cost-complexity pruning; it is added with a tree size term to select a subtree optimally, often by cross validation.' },
+            { id: 'bagging-def', correct: 'bagging', content: 'A technique in which multiple decision trees are trained independently on bootstrap samples and their predictions are combined by averaging (regression) or voting (classification).' },
+            { id: 'random_forest-def', correct: 'random_forest', content: 'A popular (ensemble) method that extends bagging by introducing additional randomness: at each split in each tree, only a random subset of \\(m\\) predictors is considered as split candidates.' },
+            { id: 'm_predictors-def', correct: 'm_predictors', content: 'The hyperparameter controlling how many predictors are randomly sampled without replacement at every node when growing a tree in a random forest; smaller \\(m\\) increases decorrelation between trees.' },
+            { id: 'decorrelate_trees-def', correct: 'decorrelate_trees', content: 'The deliberate reduction in correlation between trees achieved in a random forest by restricting each step of the recursive binary splitting to random subsets (often of size \\( m = \\sqrt{p} \\)) of predictors.  This is what allows the variance to decrease more effectively than via plain bagging.' },
+            { id: 'bootstrap_sample-def', correct: 'bootstrap_sample', content: 'A sample of size \\(n\\) drawn with replacement from the original training set of size \\(n\\).' },
+            { id: 'no_pruning-def', correct: 'no_pruning', content: 'A characteristic of bagging and random forests: the constituent trees are often grown to maximum depth (or until the minimum leaf size is reached) without any pruning step. The individual trees are each grown using bootstrap samples rather than the original sample of training data, which controls the overfitting.' }
+        ];
+
+        // Function to shuffle an array (Fisher-Yates shuffle)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // On page load, shuffle and create dropzones
+        window.addEventListener('load', () => {
+            const container = document.getElementById('dropzones-container');
+            const shuffledData = shuffleArray([...dropzoneData]);
+
+            shuffledData.forEach(data => {
+                const dropzone = document.createElement('div');
+                dropzone.classList.add('dropzone');
+                dropzone.setAttribute('data-correct', data.correct);
+                dropzone.innerHTML = data.content;
+                container.appendChild(dropzone);
+            });
+
+            // Trigger MathJax typesetting after adding content
+            MathJax.typesetPromise().then(() => {
+                const dropzones = document.querySelectorAll('.dropzone');
+                dropzones.forEach(dropzone => {
+                    dropzone.addEventListener('dragover', e => {
+                        e.preventDefault();
+                    });
+                    dropzone.addEventListener('drop', e => {
+                        e.preventDefault();
+                        const id = e.dataTransfer.getData('text/plain');
+                        const draggable = document.getElementById(id);
+                        if (dropzone.querySelectorAll('.draggable').length === 0) {
+                            dropzone.appendChild(draggable);
+                        }
+                    });
+                });
+            });
+
+            // Make draggables draggable
+            const draggables = document.querySelectorAll('.draggable');
+            draggables.forEach(draggable => {
+                draggable.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', draggable.id);
+                });
+            });
+
+            // Check Answers button
+            document.getElementById('checkBtn').addEventListener('click', () => {
+                const dropzones = document.querySelectorAll('.dropzone');
+                let correctCount = 0;
+
+                dropzones.forEach(dropzone => {
+                    const draggable = dropzone.querySelector('.draggable');
+                    if (draggable) {
+                        const droppedId = draggable.id;
+                        if (droppedId === dropzone.getAttribute('data-correct')) {
+                            dropzone.classList.add('correct');
+                            dropzone.classList.remove('incorrect');
+                            correctCount++;
+                        } else {
+                            dropzone.classList.add('incorrect');
+                            dropzone.classList.remove('correct');
+                        }
+                    }
+                });
+
+                const feedback = document.getElementById('feedback');
+                feedback.textContent = `You got ${correctCount} out of 8 correct! If incorrect, review the Lecture 4A notes for clarification.`;
+            });
+        });
+    </script>
+</body>
+</html>
