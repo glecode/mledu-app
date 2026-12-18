@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-dimensionality-reduction",
+  "title": "Dimensionality reduction: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-high-dimensionality",
+    "c-pca",
+    "c-pcr"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-dr-firstpc-pre",
+      "pair_id": "dgp-dr-firstpc",
+      "form": "pre",
+      "concept": "c-pca",
+      "difficulty": 1,
+      "stem": "What does the first principal component maximise?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The variance of \\(\\phi' X\\), with \\(\\|\\phi\\| = 1\\)",
+          "rationale": "This is the definition of the first principal component."
+        },
+        {
+          "id": "b",
+          "text": "The correlation between \\(Y\\) and \\(\\phi' X\\)",
+          "rationale": "Principal components are built from the predictors \\(X\\) alone, not from \\(Y\\)."
+        },
+        {
+          "id": "c",
+          "text": "The number of predictors used",
+          "rationale": "A component uses all predictors, with weights."
+        },
+        {
+          "id": "d",
+          "text": "The variance of \\(Y\\)",
+          "rationale": "The component is chosen from the predictors, not from \\(Y\\)."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The first principal component chooses weights of length 1 that maximise the variance of \\(\\phi' X\\)."
+      },
+      "source_file": "source/quizzes/Lecture2A_quiz1.html",
+      "source_lecture": "2A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-dr-firstpc-post",
+      "pair_id": "dgp-dr-firstpc",
+      "form": "post",
+      "concept": "c-pca",
+      "difficulty": 1,
+      "stem": "Among weighted sums of the predictors with weights of length 1, the first principal component is the one with...",
+      "options": [
+        {
+          "id": "a",
+          "text": "the largest variance",
+          "rationale": "It maximises \\(\\text{Var}(\\phi' X)\\)."
+        },
+        {
+          "id": "b",
+          "text": "the smallest variance",
+          "rationale": "It maximises, not minimises, the variance."
+        },
+        {
+          "id": "c",
+          "text": "the largest correlation with \\(Y\\)",
+          "rationale": "\\(Y\\) is not used to build principal components."
+        },
+        {
+          "id": "d",
+          "text": "weights that are all equal",
+          "rationale": "The weights are chosen to maximise variance, not set equal."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The first principal component is the weighted sum, with weights of length 1, that has the largest variance."
+      },
+      "source_file": "source/quizzes/Lecture2A_quiz1.html",
+      "source_lecture": "2A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-dr-pcr-pre",
+      "pair_id": "dgp-dr-pcr",
+      "form": "pre",
+      "concept": "c-pcr",
+      "difficulty": 2,
+      "stem": "In principal component regression, what is \\(Y\\) regressed on?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The first \\(M\\) principal components",
+          "rationale": "PCR is a regression of \\(Y\\) on the first \\(M\\) principal components."
+        },
+        {
+          "id": "b",
+          "text": "All \\(p\\) original predictors",
+          "rationale": "PCR replaces the original predictors with derived ones."
+        },
+        {
+          "id": "c",
+          "text": "The loadings of the first component",
+          "rationale": "Loadings are weights that build a component; they are not the predictors in PCR."
+        },
+        {
+          "id": "d",
+          "text": "The last \\(M\\) principal components",
+          "rationale": "PCR uses the first \\(M\\) components."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "PCR regresses \\(Y\\) on the first \\(M\\) principal components, which are the derived predictors."
+      },
+      "source_file": "source/quizzes/Lecture2A_quiz1.html",
+      "source_lecture": "2A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-dr-pcr-post",
+      "pair_id": "dgp-dr-pcr",
+      "form": "post",
+      "concept": "c-pcr",
+      "difficulty": 2,
+      "stem": "Which predictors does PCR use instead of the original variables?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The principal components \\(Z_1, \\dots, Z_M\\)",
+          "rationale": "These are the derived predictors in PCR."
+        },
+        {
+          "id": "b",
+          "text": "A subset of the original variables chosen by size",
+          "rationale": "PCR uses derived predictors, not a subset of the originals."
+        },
+        {
+          "id": "c",
+          "text": "The response \\(Y\\) lagged once",
+          "rationale": "The response is not a predictor here."
+        },
+        {
+          "id": "d",
+          "text": "The sample size \\(n\\)",
+          "rationale": "\\(n\\) is the number of observations, not a predictor."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The principal components \\(Z_1, \\dots, Z_M\\) are the derived predictors used in PCR instead of the original variables."
+      },
+      "source_file": "source/quizzes/Lecture2A_quiz2.html",
+      "source_lecture": "2A",
+      "status": "draft"
+    }
+  ]
+}

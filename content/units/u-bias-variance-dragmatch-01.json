@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "id": "u-bias-variance-dragmatch-01",
+  "title": "Bias, variance and prediction error: match the terms",
+  "concept": "c-bias-variance",
+  "concepts": [
+    "c-bias-variance",
+    "c-error-estimation"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-bias-variance-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'squared difference', 'too complex', 'too simple', 'underestimate'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example bias vs variance, overfitting vs underfitting).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture5A_quiz1.html",
+  "source_lecture": "5A (quiz 1)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "bias-variance",
+    "error-estimation",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture5A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "bias",
+        "label": "Bias²",
+        "is_distractor": false
+      },
+      {
+        "id": "variance",
+        "label": "Variance",
+        "is_distractor": false
+      },
+      {
+        "id": "irreducible",
+        "label": "Irreducible Error",
+        "is_distractor": false
+      },
+      {
+        "id": "overfitting",
+        "label": "Overfitting",
+        "is_distractor": false
+      },
+      {
+        "id": "underfitting",
+        "label": "Underfitting",
+        "is_distractor": false
+      },
+      {
+        "id": "generalisation_error",
+        "label": "Generalisation Error",
+        "is_distractor": false
+      },
+      {
+        "id": "training_error",
+        "label": "Training Error",
+        "is_distractor": false
+      },
+      {
+        "id": "optimism",
+        "label": "Optimism",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-bias",
+        "term_id": "bias",
+        "concept": "c-bias-variance",
+        "definition": "The squared difference between the expected value of the estimated function \\( E[\\hat{f}(x_0)] \\) and the true function \\( f(x_0) \\).",
+        "hints": [
+          "Look for the term comparing an expected estimate with the truth.",
+          "Which definition is the squared difference between \\(E[\\hat f(x_0)]\\) and \\(f(x_0)\\)?",
+          "Answer: Bias²."
+        ],
+        "feedback": {
+          "why": "Bias² measures how far the average estimate is from the true function.",
+          "confusions": {
+            "variance": "Variance measures how much the estimate varies around its own expected value, not around the truth."
+          }
+        }
+      },
+      {
+        "id": "i-variance",
+        "term_id": "variance",
+        "concept": "c-bias-variance",
+        "definition": "The expected squared deviation of the estimated function \\( \\hat{f}(x_0) \\) from its expected value \\( E[\\hat{f}(x_0)] \\).",
+        "hints": [
+          "Look for the deviation from the expected value of the estimate.",
+          "Which definition is the expected squared deviation of \\(\\hat f(x_0)\\) from \\(E[\\hat f(x_0)]\\)?",
+          "Answer: Variance."
+        ],
+        "feedback": {
+          "why": "Variance measures how much the estimated function varies from one training sample to another, around its expected value.",
+          "confusions": {
+            "bias": "Bias² compares the expected estimate with the true function."
+          }
+        }
+      },
+      {
+        "id": "i-irreducible",
+        "term_id": "irreducible",
+        "concept": "c-bias-variance",
+        "definition": "The variance of the error term \\( \\sigma_{\\varepsilon}^2 \\), representing inherent noise that cannot be reduced.",
+        "hints": [
+          "Look for the noise that cannot be reduced.",
+          "Which definition is the variance of the error term \\(\\sigma_\\varepsilon^2\\)?",
+          "Answer: Irreducible Error."
+        ],
+        "feedback": {
+          "why": "The irreducible error is inherent noise, \\(\\sigma_\\varepsilon^2\\), that no model can remove."
+        }
+      },
+      {
+        "id": "i-overfitting",
+        "term_id": "overfitting",
+        "concept": "c-bias-variance",
+        "definition": "Occurs when a model is too complex, leading to low training error but high generalisation error due to capturing noise.",
+        "hints": [
+          "Look for a model that is too complex.",
+          "Which definition has low training error but high generalisation error?",
+          "Answer: Overfitting."
+        ],
+        "feedback": {
+          "why": "An overfitted model is too complex: it fits noise, so it does well on training data but badly on new data.",
+          "confusions": {
+            "underfitting": "Underfitting comes from a model that is too simple, with high errors on both."
+          }
+        }
+      },
+      {
+        "id": "i-underfitting",
+        "term_id": "underfitting",
+        "concept": "c-bias-variance",
+        "definition": "Occurs when a model is too simple, leading to high training and generalisation errors due to missing underlying patterns.",
+        "hints": [
+          "Look for a model that is too simple.",
+          "Which definition has high training and generalisation errors?",
+          "Answer: Underfitting."
+        ],
+        "feedback": {
+          "why": "An underfitted model is too simple and misses underlying patterns, so both errors are high.",
+          "confusions": {
+            "overfitting": "Overfitting has low training error."
+          }
+        }
+      },
+      {
+        "id": "i-generalisation_error",
+        "term_id": "generalisation_error",
+        "concept": "c-error-estimation",
+        "definition": "\\( Err_{\\mathcal{T}} = E_{X^0,Y^0}[(Y^0-\\hat{f}(X^0))^2|\\mathcal{T}] \\)",
+        "hints": [
+          "Look for the formula with a new \\(X^0, Y^0\\).",
+          "Which definition is \\(Err_{\\mathcal T} = E_{X^0,Y^0}[(Y^0 - \\hat f(X^0))^2 \\mid \\mathcal T]\\)?",
+          "Answer: Generalisation Error."
+        ],
+        "feedback": {
+          "why": "Generalisation error is the expected squared prediction error on a new observation, given the training set.",
+          "confusions": {
+            "training_error": "Training error is the average loss on the training sample."
+          }
+        }
+      },
+      {
+        "id": "i-training_error",
+        "term_id": "training_error",
+        "concept": "c-error-estimation",
+        "definition": "The average loss \\( \\bar{err} \\) over the training sample, which is often an underestimate of the generalisation error.",
+        "hints": [
+          "Look for the average loss over the training sample.",
+          "Which definition is \\(\\bar{err}\\), often an underestimate of the generalisation error?",
+          "Answer: Training Error."
+        ],
+        "feedback": {
+          "why": "Training error averages the loss over the training sample, and is often optimistic about performance on new data.",
+          "confusions": {
+            "optimism": "Optimism is the gap between errors, not the training error itself."
+          }
+        }
+      },
+      {
+        "id": "i-optimism",
+        "term_id": "optimism",
+        "concept": "c-error-estimation",
+        "definition": "The difference \\( op = Err_{in} - \\bar{err} \\), where the training error is optimistic about the model's performance.",
+        "hints": [
+          "Look for a difference.",
+          "Which definition is \\(op = Err_{in} - \\bar{err}\\)?",
+          "Answer: Optimism."
+        ],
+        "feedback": {
+          "why": "Optimism is how much the training error underestimates the error, \\(Err_{in} - \\bar{err}\\).",
+          "confusions": {
+            "training_error": "Training error is \\(\\bar{err}\\) itself."
+          }
+        }
+      }
+    ]
+  }
+}

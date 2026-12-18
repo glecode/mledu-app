@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "id": "u-random-forests-jumbledcode-01",
+  "title": "Put the random forest procedure in order",
+  "concept": "c-random-forests",
+  "concepts": [
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "type": "jumbledcode",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-bagging"
+  ],
+  "prerequisite_units": [
+    "u-random-forests-workedexample-01"
+  ],
+  "hints": [
+    "Think about what has to happen before a tree can be grown.",
+    "The random choice of \\(m\\) predictors happens at each split, while the tree is being grown. Combining predictions happens after all trees exist.",
+    "Answer: for each tree, draw a bootstrap sample, then grow the tree to maximum depth without pruning, sampling \\(m\\) predictors at each split. After all \\(B\\) trees, average their predictions."
+  ],
+  "feedback": {
+    "summary": "The order shows where a random forest differs from bagging: inside the growing of each tree.",
+    "on_complete": "Compare this with the bagging jumbled lines: the only new line is the random sample of \\(m\\) predictors at each split."
+  },
+  "source_file": "source/quizzes/Lecture4A_quiz2.html",
+  "source_lecture": "4A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Further practice. The procedure is assembled from statements in the two 4A quizzes: bootstrap sample of size n with replacement; trees grown to maximum depth without pruning; at each split only a random subset of m predictors considered; predictions combined by averaging for regression. Lines are pseudocode written from those statements; the loop structure follows the existing bagging jumbled-lines unit.",
+    "lecturer_review_flags": [
+      "Please check the order of 'grow to maximum depth' and 'at each split sample m predictors' reads naturally; both happen while the tree is grown.",
+      "Distractor lines are for Stretch/Challenge only, as in the bagging unit."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "trees",
+    "ensembles",
+    "random-forests",
+    "more-practice"
+  ],
+  "content": {
+    "language": "pseudocode",
+    "instructions": "Drag the lines into the right order (or tap a line, then tap its position). The first line is given.",
+    "lines": [
+      {
+        "id": "l1",
+        "text": "for \\(b = 1, \\dots, B\\):",
+        "indent": 0,
+        "concept": "c-bagging",
+        "why_here": "One pass of the loop for each of the \\(B\\) trees."
+      },
+      {
+        "id": "l2",
+        "text": "draw a bootstrap sample of size \\(n\\) from the training set, with replacement",
+        "indent": 1,
+        "concept": "c-bagging",
+        "why_here": "Each tree needs its own bootstrap sample before it can be grown."
+      },
+      {
+        "id": "l3",
+        "text": "grow a tree on this sample to maximum depth, without pruning",
+        "indent": 1,
+        "concept": "c-random-forests",
+        "why_here": "The tree is grown on the sample just drawn."
+      },
+      {
+        "id": "l4",
+        "text": "at each split, consider only a random subset of \\(m\\) predictors as split candidates",
+        "indent": 2,
+        "concept": "c-random-forests",
+        "why_here": "This happens while the tree is being grown, at each of its splits; it is what decorrelates the trees."
+      },
+      {
+        "id": "l5",
+        "text": "predict for a new point by averaging the predictions of the \\(B\\) trees",
+        "indent": 0,
+        "concept": "c-bagging",
+        "why_here": "Combining happens once, after all \\(B\\) trees exist, so it sits outside the loop."
+      }
+    ],
+    "solution": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "explanation": "A random forest follows bagging: sample, grow, then average. The difference is inside the growing step: at each split only a random subset of \\(m\\) predictors is considered, which decorrelates the trees. The trees are grown without pruning.",
+    "fixed_lines": [
+      {
+        "text": "Input: a training set of size \\(n\\), a number of trees \\(B\\), and \\(p\\) predictors",
+        "indent": 0,
+        "position": "first"
+      }
+    ],
+    "distractor_lines": [
+      {
+        "id": "x1",
+        "text": "at each split, consider all \\(p\\) predictors",
+        "indent": 2,
+        "why_wrong": "Using all predictors at each split is plain bagging; a random forest considers a random subset of \\(m\\).",
+        "used_in_tiers": [
+          "stretch",
+          "challenge"
+        ]
+      },
+      {
+        "id": "x2",
+        "text": "prune each tree using ccp_alpha",
+        "indent": 1,
+        "why_wrong": "Trees in bagging and random forests are often grown to maximum depth without pruning.",
+        "used_in_tiers": [
+          "stretch",
+          "challenge"
+        ]
+      },
+      {
+        "id": "x3",
+        "text": "draw the sample without replacement",
+        "indent": 1,
+        "why_wrong": "A bootstrap sample is drawn with replacement.",
+        "used_in_tiers": [
+          "challenge"
+        ]
+      }
+    ]
+  }
+}

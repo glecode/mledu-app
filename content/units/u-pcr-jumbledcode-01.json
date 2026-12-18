@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "id": "u-pcr-jumbledcode-01",
+  "title": "Put the principal component regression steps in order",
+  "concept": "c-pcr",
+  "concepts": [
+    "c-high-dimensionality",
+    "c-pca",
+    "c-pcr",
+    "c-bias-variance",
+    "c-model-selection-cv"
+  ],
+  "type": "jumbledcode",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-pca"
+  ],
+  "prerequisite_units": [
+    "u-pca-workedexample-01"
+  ],
+  "hints": [
+    "Start from the original predictors and ask what must exist before \\(Y\\) can be regressed.",
+    "The first component comes before the later ones, and \\(M\\) decides how many derived predictors are used.",
+    "Answer: find the first component, find the later components orthogonal to the earlier ones, choose \\(M\\), use the first \\(M\\) components as derived predictors, then regress \\(Y\\) on them."
+  ],
+  "feedback": {
+    "summary": "The order follows the definitions: components first, then the choice of \\(M\\), then the regression.",
+    "on_complete": "Check any line you placed wrongly against the primer."
+  },
+  "source_file": "source/quizzes/Lecture2A_quiz1.html",
+  "source_lecture": "2A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Ordering exercise assembled from the definitions in the two 2A quizzes. The quizzes do not state an algorithm; the order follows from the definitions (later components depend on earlier ones; PCR regresses on the first M components). The placement of 'choose M' before building the derived predictors is a reasonable order, not one stated in the source.",
+    "lecturer_review_flags": [
+      "Please confirm the order, especially where 'choose M' sits."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "dimensionality-reduction",
+    "pcr",
+    "ordering"
+  ],
+  "content": {
+    "language": "pseudocode",
+    "instructions": "Drag the lines into the right order (or tap a line, then tap its position). The first line is given.",
+    "lines": [
+      {
+        "id": "l1",
+        "text": "find the first principal component: the weights with length 1 that maximise the variance of \\(\\phi' X\\)",
+        "indent": 0,
+        "concept": "c-pca",
+        "why_here": "The first component is defined without reference to any other component."
+      },
+      {
+        "id": "l2",
+        "text": "find the next components, each maximising variance subject to being orthogonal to the previous components",
+        "indent": 0,
+        "concept": "c-pca",
+        "why_here": "Later components are defined relative to the earlier ones, so they come after the first."
+      },
+      {
+        "id": "l3",
+        "text": "choose \\(M\\), the number of principal components to include",
+        "indent": 0,
+        "concept": "c-model-selection-cv",
+        "why_here": "\\(M\\) decides how many components become derived predictors."
+      },
+      {
+        "id": "l4",
+        "text": "use the first \\(M\\) principal components \\(Z_1, \\dots, Z_M\\) as derived predictors",
+        "indent": 0,
+        "concept": "c-pcr",
+        "why_here": "The derived predictors are the first \\(M\\) components."
+      },
+      {
+        "id": "l5",
+        "text": "regress \\(Y\\) on the derived predictors; the estimates are the PCR coefficients",
+        "indent": 0,
+        "concept": "c-pcr",
+        "why_here": "PCR is the regression of \\(Y\\) on the first \\(M\\) components, so it comes last."
+      }
+    ],
+    "solution": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "explanation": "Principal components are built first: the first maximises variance, and each later one is orthogonal to those before it. Choosing \\(M\\) fixes how many components are used as derived predictors, and PCR then regresses \\(Y\\) on them.",
+    "fixed_lines": [
+      {
+        "text": "Input: predictors \\(X_1, \\dots, X_p\\) and response \\(Y\\)",
+        "indent": 0,
+        "position": "first"
+      }
+    ]
+  }
+}

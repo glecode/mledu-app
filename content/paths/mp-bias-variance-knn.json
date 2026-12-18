@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "id": "mp-bias-variance-knn",
+  "title": "Bias, variance and nearest neighbours",
+  "status": "approved",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Primer, worked example, and two matching sets (quiz 1 on error terms, quiz 2 on KNN with distractors). No jumbled-lines exercise: the quizzes give definitions, not a procedure with an order. Optional concept check.",
+  "session_id": "sess-bias-variance-knn-01",
+  "concepts": [
+    "c-bias-variance",
+    "c-error-estimation",
+    "c-knn"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "type": "primer",
+      "label": "Primer",
+      "units": [
+        {
+          "unit": "u-bias-variance-primer-01",
+          "tier": "core"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "workedexample",
+      "label": "Worked example",
+      "units": [
+        {
+          "unit": "u-knn-workedexample-01",
+          "tier": "core"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "type": "dragmatch",
+      "label": "Drag-match",
+      "units": [
+        {
+          "unit": "u-bias-variance-dragmatch-01",
+          "tier": "core"
+        },
+        {
+          "unit": "u-knn-dragmatch-01",
+          "tier": "core"
+        }
+      ]
+    }
+  ],
+  "diagnostic": "diagnostics/dg-bias-variance-knn.json",
+  "survey": "surveys/sv-session-v1.json",
+  "mastery": {
+    "scale": {
+      "0": "not started",
+      "1": "seen",
+      "2": "practising",
+      "3": "secure",
+      "4": "mastered"
+    },
+    "display": "progress-bar",
+    "notes": "Scale labels are a provisional suggestion. Educoder proposes the update rule (attempts, hints used, confidence) for lecturer sign-off, per acceptance item 24."
+  }
+}

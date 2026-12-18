@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-gradient-descent-backprop",
+  "title": "Gradient descent and backpropagation: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-gradient-descent",
+    "c-backpropagation",
+    "c-nn-layers"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-gd-update-pre",
+      "pair_id": "dgp-gd-update",
+      "form": "pre",
+      "concept": "c-gradient-descent",
+      "difficulty": 1,
+      "stem": "In gradient descent, how are the parameters updated?",
+      "options": [
+        {
+          "id": "a",
+          "text": "By subtracting a fraction of the gradient",
+          "rationale": "\\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\)."
+        },
+        {
+          "id": "b",
+          "text": "By adding a fraction of the gradient",
+          "rationale": "The gradient points towards steepest increase, so it is subtracted."
+        },
+        {
+          "id": "c",
+          "text": "By setting them to the gradient",
+          "rationale": "No."
+        },
+        {
+          "id": "d",
+          "text": "By multiplying them by the learning rate",
+          "rationale": "The learning rate scales the gradient step."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Gradient descent updates parameters by subtracting a fraction of the gradient: \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\)."
+      },
+      "source_file": "source/quizzes/Lecture7A_quiz1.html",
+      "source_lecture": "7A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-gd-update-post",
+      "pair_id": "dgp-gd-update",
+      "form": "post",
+      "concept": "c-gradient-descent",
+      "difficulty": 1,
+      "stem": "What does the learning rate \\(\\rho\\) control?",
+      "options": [
+        {
+          "id": "a",
+          "text": "How large each update is",
+          "rationale": "It is the step-size hyperparameter."
+        },
+        {
+          "id": "b",
+          "text": "The direction of steepest increase",
+          "rationale": "That is the gradient."
+        },
+        {
+          "id": "c",
+          "text": "The number of hidden units",
+          "rationale": "Not the learning rate."
+        },
+        {
+          "id": "d",
+          "text": "The size of the error term",
+          "rationale": "Not the learning rate."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The learning rate is the step-size hyperparameter that controls how large each update is in gradient descent."
+      },
+      "source_file": "source/quizzes/Lecture7A_quiz1.html",
+      "source_lecture": "7A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-gd-backprop-pre",
+      "pair_id": "dgp-gd-backprop",
+      "form": "pre",
+      "concept": "c-backpropagation",
+      "difficulty": 2,
+      "stem": "What does backpropagation use to compute gradients of the loss with respect to all weights?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The chain rule, propagating the prediction error backwards",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "Random search over the weights",
+          "rationale": "Not backpropagation."
+        },
+        {
+          "id": "c",
+          "text": "The learning rate alone",
+          "rationale": "The learning rate scales updates."
+        },
+        {
+          "id": "d",
+          "text": "A forward pass only",
+          "rationale": "Backpropagation goes backwards."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Backpropagation uses the chain rule to efficiently compute gradients of the loss with respect to all weights by propagating the prediction error backwards."
+      },
+      "source_file": "source/quizzes/Lecture7A_quiz1.html",
+      "source_lecture": "7A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-gd-backprop-post",
+      "pair_id": "dgp-gd-backprop",
+      "form": "post",
+      "concept": "c-backpropagation",
+      "difficulty": 2,
+      "stem": "Which quantity is multiplied into every partial derivative and back-propagated through the network?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The error term, the residual",
+          "rationale": "This is the definition of the error term."
+        },
+        {
+          "id": "b",
+          "text": "The learning rate",
+          "rationale": "The learning rate scales the update."
+        },
+        {
+          "id": "c",
+          "text": "The activation function",
+          "rationale": "The activation is applied to hidden-unit inputs."
+        },
+        {
+          "id": "d",
+          "text": "The number of inputs \\(p\\)",
+          "rationale": "\\(p\\) is a count."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The error term is the residual that is multiplied into every partial derivative and back-propagated through the network."
+      },
+      "source_file": "source/quizzes/Lecture7A_quiz1.html",
+      "source_lecture": "7A",
+      "status": "draft"
+    }
+  ]
+}

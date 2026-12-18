@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "id": "u-gradient-descent-workedexample-01",
+  "title": "Worked example: one gradient descent update",
+  "concept": "c-gradient-descent",
+  "concepts": [
+    "c-gradient-descent",
+    "c-backpropagation",
+    "c-nn-layers"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-gradient-descent-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself: if the gradient is positive, does the parameter go up or down?",
+    "Keep track of the signs: the update subtracts \\(\\rho\\) times the gradient.",
+    "Open the working for that step; it shows the calculation next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture7A_quiz1.html",
+  "source_lecture": "7A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the update rule and definitions in the 7A quiz. The numbers (theta = 2, gradient = 4, rho = 0.1, and the hidden-unit inputs) are invented only to illustrate the formulae; they are not data. The hidden-unit step applies the source formula for z_ik directly.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep or replace.",
+      "The update is written for a single parameter; please confirm this is acceptable as a simplification."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "neural-networks",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: the current parameter is 2 and the gradient there is 4. With learning rate 0.1, will the next parameter be larger or smaller than 2?",
+    "scenario": "Carry out one gradient descent update, then compute a hidden-unit input. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-gradient-descent",
+        "heading": "The gradient",
+        "explanation": "The gradient is the vector of partial derivatives at the current parameter guess, pointing in the direction of steepest increase of the loss. Suppose the current value is \\(\\theta^m = 2\\) and the gradient there is \\(\\nabla R(\\theta^m) = 4\\).",
+        "working": "\\[ \\theta^m = 2, \\qquad \\nabla R(\\theta^m) = 4 \\]",
+        "source_ref": "7A quiz 1: gradient"
+      },
+      {
+        "id": "st2",
+        "concept": "c-gradient-descent",
+        "heading": "The learning rate",
+        "explanation": "The learning rate \\(\\rho\\) is the step-size hyperparameter controlling how large each update is. Suppose \\(\\rho = 0.1\\).",
+        "working": "\\[ \\rho = 0.1 \\]",
+        "source_ref": "7A quiz 1: learning_rate"
+      },
+      {
+        "id": "st3",
+        "concept": "c-gradient-descent",
+        "heading": "The update",
+        "explanation": "Gradient descent subtracts a fraction of the gradient. Because the gradient is positive, the parameter moves down.",
+        "working": "\\[ \\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m) = 2 - 0.1 \\times 4 = 1.6 \\]",
+        "source_ref": "7A quiz 1: gradient_descent"
+      },
+      {
+        "id": "st4",
+        "concept": "c-nn-layers",
+        "heading": "A hidden-unit input",
+        "explanation": "For the \\(k\\)-th hidden unit, the input to the activation function is \\(z_{ik} = w_{k0} + \\sum_{j=1}^p w_{kj} x_{ij}\\). With \\(p = 2\\), suppose \\(w_{k0} = 0.5\\), \\(w_{k1} = 1\\), \\(w_{k2} = -2\\), and \\(x_{i1} = 3\\), \\(x_{i2} = 1\\).",
+        "working": "\\[ z_{ik} = 0.5 + 1 \\times 3 + (-2) \\times 1 = 1.5 \\]",
+        "source_ref": "7A quiz 1: z_ik"
+      },
+      {
+        "id": "st5",
+        "concept": "c-nn-layers",
+        "heading": "The activation",
+        "explanation": "The activation function \\(g(\\cdot)\\) is the nonlinear function applied to this hidden-unit input.",
+        "working": "\\[ A_{ik} = g(z_{ik}) = g(1.5) \\]",
+        "source_ref": "7A quiz 1: activation"
+      },
+      {
+        "id": "st6",
+        "concept": "c-backpropagation",
+        "heading": "Backwards through the network",
+        "explanation": "To update the weights, the gradients of the loss with respect to all weights are needed. Backpropagation computes them efficiently using the chain rule, propagating the prediction error backwards: the error term, the residual \\((y_i - f_\\theta(x_i))\\), is multiplied into every partial derivative.",
+        "working": "",
+        "source_ref": "7A quiz 1: backpropagation, chain_rule, error_term"
+      }
+    ]
+  }
+}

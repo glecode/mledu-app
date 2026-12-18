@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "id": "u-gradient-descent-primer-01",
+  "title": "Gradient descent and backpropagation: a short primer",
+  "concept": "c-gradient-descent",
+  "concepts": [
+    "c-gradient-descent",
+    "c-backpropagation",
+    "c-nn-layers"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: the gradient points uphill. Which way should the parameters move to reduce the loss?",
+    "Look at the sign in the update rule.",
+    "Answer: in the opposite direction to the gradient: \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\)."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then three short sections: gradient descent, backpropagation, and hidden units.",
+    "on_complete": "Next: the worked example carries out one gradient descent update."
+  },
+  "source_file": "source/quizzes/Lecture7A_quiz1.html",
+  "source_lecture": "7A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the 7A quiz. No new subject matter. The display maths written with $$ in the source is written with \\[ \\] here.",
+    "lecturer_review_flags": [
+      "The quiz defines the activation as the nonlinear function 'applied to the hidden-unit input to produce the network output'; please confirm this wording for students."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "backpropagation",
+    "neural-networks",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: if you wanted to minimise a loss by small steps, how would you decide which direction to move the parameters?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-gradient-descent",
+        "heading": "Gradient descent",
+        "body": "The gradient \\(\\nabla R(\\theta^m)\\) is the vector of partial derivatives evaluated at the current parameter guess, pointing in the direction of steepest increase of the loss. Gradient descent is iterative optimisation that updates parameters by subtracting a fraction of the gradient: \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\). The learning rate \\(\\rho\\) is the step-size hyperparameter that controls how large each update is.",
+        "key_terms": [
+          "gradient",
+          "gradient descent",
+          "learning rate"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-backpropagation",
+        "heading": "Backpropagation",
+        "body": "Backpropagation uses the chain rule to efficiently compute gradients of the loss with respect to all weights by propagating the prediction error backwards. The chain rule is the differentiation rule that lets us break down the partial derivatives of the loss into a product of simpler derivatives. The error term is the residual that is multiplied into every partial derivative and back-propagated through the network; it is written as \\((y_i - f_\\theta(x_i))\\).",
+        "key_terms": [
+          "backpropagation",
+          "chain rule",
+          "error term"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-nn-layers",
+        "heading": "Hidden units",
+        "body": "The input to the activation function for the \\(k\\)-th hidden unit is \\(z_{ik} = w_{k0} + \\sum_{j=1}^p w_{kj} x_{ij}\\). The activation function \\(g(\\cdot)\\) is the nonlinear function applied to the hidden-unit input to produce the network output.",
+        "key_terms": [
+          "hidden unit",
+          "activation function"
+        ]
+      }
+    ]
+  }
+}

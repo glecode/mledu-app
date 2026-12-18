@@ -73,3 +73,4 @@ label.field{display:block;margin:10px 0}select,textarea{font:inherit;min-height:
 .banner{max-width:1200px;margin:10px auto 0;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 html[data-motion=reduce] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.ind2{margin-left:56px!important;width:calc(100% - 56px)!important}

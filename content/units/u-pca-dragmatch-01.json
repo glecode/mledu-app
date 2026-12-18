@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "id": "u-pca-dragmatch-01",
+  "title": "Dimensionality reduction: match the terms",
+  "concept": "c-pca",
+  "concepts": [
+    "c-high-dimensionality",
+    "c-pca",
+    "c-pcr"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-high-dimensionality"
+  ],
+  "prerequisite_units": [
+    "u-pca-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'overfitting', 'M << p', 'orthogonal', 'coefficients'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example loadings vs PCR coefficients).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture2A_quiz1.html",
+  "source_lecture": "2A (quiz 1)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "dimensionality-reduction",
+    "pca",
+    "pcr",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture2A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "high_dimensionality",
+        "label": "A high dimensionality issue",
+        "is_distractor": false
+      },
+      {
+        "id": "dimension_reduction",
+        "label": "Dimension Reduction",
+        "is_distractor": false
+      },
+      {
+        "id": "first_pc",
+        "label": "First Principal Component",
+        "is_distractor": false
+      },
+      {
+        "id": "subsequent_pc",
+        "label": "2nd, 3rd, 4th,... Principal Components",
+        "is_distractor": false
+      },
+      {
+        "id": "pcr",
+        "label": "Principal Component Regression (PCR)",
+        "is_distractor": false
+      },
+      {
+        "id": "loadings",
+        "label": "Loadings",
+        "is_distractor": false
+      },
+      {
+        "id": "pcr_coefficients",
+        "label": "PCR Coefficients",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 7,
+    "items": [
+      {
+        "id": "i-high_dimensionality",
+        "term_id": "high_dimensionality",
+        "concept": "c-high-dimensionality",
+        "definition": "When p is large, overfitting is a problem.",
+        "hints": [
+          "Look for the definition that names a problem.",
+          "Which definition says overfitting is a problem when \\(p\\) is large?",
+          "Answer: A high dimensionality issue. When \\(p\\) is large, overfitting is a problem."
+        ],
+        "feedback": {
+          "why": "When \\(p\\) is large, there are many predictors relative to the information available, and overfitting becomes a problem."
+        }
+      },
+      {
+        "id": "i-dimension_reduction",
+        "term_id": "dimension_reduction",
+        "concept": "c-high-dimensionality",
+        "definition": "Reducing p predictors to M << p new predictors without much loss of information.",
+        "hints": [
+          "Look for the definition that reduces the number of predictors.",
+          "Which definition replaces \\(p\\) predictors with \\(M \\ll p\\) new predictors?",
+          "Answer: Dimension Reduction. Reducing \\(p\\) predictors to \\(M \\ll p\\) new predictors without much loss of information."
+        ],
+        "feedback": {
+          "why": "Dimension reduction replaces many predictors with far fewer new predictors, keeping most of the information.",
+          "confusions": {
+            "pcr": "PCR is one way to use reduced predictors in a regression; dimension reduction is the general idea."
+          }
+        }
+      },
+      {
+        "id": "i-first_pc",
+        "term_id": "first_pc",
+        "concept": "c-pca",
+        "definition": "\\( \\phi_1 = \\arg \\max_{\\| \\phi \\| = 1} \\text{Var}(\\phi' X) \\)",
+        "hints": [
+          "Look for the definition written as a maximisation with no extra condition.",
+          "Which definition maximises the variance of \\(\\phi' X\\) without mentioning previous components?",
+          "Answer: First Principal Component. \\(\\phi_1\\) maximises \\(\\text{Var}(\\phi' X)\\) subject to \\(\\|\\phi\\| = 1\\)."
+        ],
+        "feedback": {
+          "why": "The first principal component is the direction, with weights of length 1, along which the predictors vary most.",
+          "confusions": {
+            "subsequent_pc": "Later components have the same maximisation but must also be orthogonal to the previous components."
+          }
+        }
+      },
+      {
+        "id": "i-subsequent_pc",
+        "term_id": "subsequent_pc",
+        "concept": "c-pca",
+        "definition": "\\( \\phi_m = \\arg \\max_{\\| \\phi \\| = 1} \\text{Var}(\\phi' X) \\) subject to being orthogonal to previous components.",
+        "hints": [
+          "Look for the maximisation that adds a condition.",
+          "Which definition adds 'subject to being orthogonal to previous components'?",
+          "Answer: 2nd, 3rd, 4th,... Principal Components. They maximise \\(\\text{Var}(\\phi' X)\\) subject to being orthogonal to previous components."
+        ],
+        "feedback": {
+          "why": "Later principal components also maximise variance, but each must be orthogonal to the ones before it, so each captures a new direction.",
+          "confusions": {
+            "first_pc": "The first component has no previous components to be orthogonal to."
+          }
+        }
+      },
+      {
+        "id": "i-pcr",
+        "term_id": "pcr",
+        "concept": "c-pcr",
+        "definition": "Regression of Y on the first M principal components \\( Z_m = \\sum_{j=1}^p \\phi_{jm} X_j \\).",
+        "hints": [
+          "Look for the definition that mentions a regression of \\(Y\\).",
+          "Which definition regresses \\(Y\\) on the first \\(M\\) principal components?",
+          "Answer: Principal Component Regression (PCR). Regression of \\(Y\\) on the first \\(M\\) principal components \\(Z_m = \\sum_j \\phi_{jm} X_j\\)."
+        ],
+        "feedback": {
+          "why": "PCR uses the first \\(M\\) principal components as predictors in a regression of \\(Y\\).",
+          "confusions": {
+            "dimension_reduction": "Dimension reduction creates fewer predictors; PCR is the regression that uses them."
+          }
+        }
+      },
+      {
+        "id": "i-loadings",
+        "term_id": "loadings",
+        "concept": "c-pca",
+        "definition": "Coefficients \\( \\phi_{jm} \\) in \\( Z_m = \\sum_{j=1}^p \\phi_{jm} X_j \\), representing variable contributions to the m-th PC.",
+        "hints": [
+          "Look for the coefficients that build a principal component.",
+          "Which definition calls \\(\\phi_{jm}\\) the variable contributions to the \\(m\\)-th component?",
+          "Answer: Loadings. The coefficients \\(\\phi_{jm}\\) in \\(Z_m = \\sum_j \\phi_{jm} X_j\\), representing variable contributions to the \\(m\\)-th PC."
+        ],
+        "feedback": {
+          "why": "Loadings are the weights on the original variables in a principal component, so they show each variable's contribution to it.",
+          "confusions": {
+            "pcr_coefficients": "PCR coefficients come from regressing \\(Y\\) on the components; loadings are the weights that build the components from the original variables."
+          }
+        }
+      },
+      {
+        "id": "i-pcr_coefficients",
+        "term_id": "pcr_coefficients",
+        "concept": "c-pcr",
+        "definition": "The coefficients in a regression of Y on the principal components.",
+        "hints": [
+          "Look for the coefficients from the regression on the components.",
+          "Which definition says 'coefficients in a regression of \\(Y\\) on the principal components'?",
+          "Answer: PCR Coefficients. The coefficients in a regression of \\(Y\\) on the principal components."
+        ],
+        "feedback": {
+          "why": "PCR coefficients are estimated by regressing \\(Y\\) on the principal components, so they relate \\(Y\\) to the components, not the original variables to a component.",
+          "confusions": {
+            "loadings": "Loadings relate the original variables to a component; PCR coefficients relate \\(Y\\) to the components."
+          }
+        }
+      }
+    ]
+  }
+}

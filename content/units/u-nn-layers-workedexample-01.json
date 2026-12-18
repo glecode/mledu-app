@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "id": "u-nn-layers-workedexample-01",
+  "title": "Worked example: softmax probabilities and regularisation",
+  "concept": "c-nn-losses",
+  "concepts": [
+    "c-nn-layers",
+    "c-nn-losses",
+    "c-nn-regularisation"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-nn-layers"
+  ],
+  "prerequisite_units": [
+    "u-nn-layers-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself: which class gets the highest probability?",
+    "Check that the softmax probabilities add up to 1.",
+    "Open the working for that step; it shows the calculation next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture8A_quiz1.html",
+  "source_lecture": "8A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the definitions and formulae in the 8A quiz. The numbers (p = 5, K1 = 4, scores 2, 1, 0, and the dropout count) are invented only to illustrate the definitions; they are not data. The cross-entropy step writes the loss for one observation with the observed class, which follows from the source formula when y_im is 1 for that class.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep or replace.",
+      "Please check the one-observation cross-entropy step."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "neural-networks",
+    "losses",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: a network gives output scores 2, 1 and 0 for three classes. Which class will get the largest softmax probability?",
+    "scenario": "Follow a small network from its weights to its loss, then look at regularisation. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-nn-layers",
+        "heading": "Weights into the first hidden layer",
+        "explanation": "Suppose there are \\(p = 5\\) input features and \\(K_1 = 4\\) units in the first hidden layer. The weight matrix \\(W_1\\) has dimensions \\((p+1) \\times K_1\\); the extra row is for the intercept.",
+        "working": "\\[ (p + 1) \\times K_1 = 6 \\times 4 \\]",
+        "source_ref": "8A quiz 1: w1-matrix"
+      },
+      {
+        "id": "st2",
+        "concept": "c-nn-layers",
+        "heading": "Hidden layers",
+        "explanation": "The first hidden layer computes \\(K_1\\) nonlinear activations \\(A_k^{(1)} = g(w_{k0}^{(1)} + \\sum_{j=1}^p w_{kj}^{(1)} X_j)\\) from the input features. A second hidden layer takes those activations as inputs to compute further nonlinear transformations \\(A_l^{(2)}\\).",
+        "working": "",
+        "source_ref": "8A quiz 1: first-hidden, second-hidden"
+      },
+      {
+        "id": "st3",
+        "concept": "c-nn-losses",
+        "heading": "Softmax",
+        "explanation": "The output scores are \\(Z = (2, 1, 0)\\). Softmax converts them into probabilities.",
+        "working": "\\[ e^2 \\approx 7.389,\\; e^1 \\approx 2.718,\\; e^0 = 1, \\qquad \\text{sum} \\approx 11.107 \\]",
+        "source_ref": "8A quiz 1: softmax"
+      },
+      {
+        "id": "st4",
+        "concept": "c-nn-losses",
+        "heading": "Softmax probabilities",
+        "explanation": "Divide each \\(e^{Z_m}\\) by the sum. The probabilities add to 1, and the largest score gets the largest probability.",
+        "working": "\\[ P \\approx \\left(\\frac{7.389}{11.107},\\; \\frac{2.718}{11.107},\\; \\frac{1}{11.107}\\right) \\approx (0.665,\\; 0.245,\\; 0.090) \\]",
+        "source_ref": "8A quiz 1: softmax"
+      },
+      {
+        "id": "st5",
+        "concept": "c-nn-losses",
+        "heading": "Cross-entropy loss",
+        "explanation": "The cross-entropy loss is \\(R(\\theta) = -\\sum_i \\sum_m y_{im} \\log(f_m(x_i))\\). If observation \\(i\\) belongs to class 1, only that class counts, and the loss for this observation is \\(-\\log\\) of its predicted probability.",
+        "working": "\\[ -\\log(0.665) \\approx 0.408 \\]",
+        "source_ref": "8A quiz 1: cross-entropy"
+      },
+      {
+        "id": "st6",
+        "concept": "c-nn-regularisation",
+        "heading": "Regularisation",
+        "explanation": "Early stopping stops training when validation error starts to increase. Weight decay adds \\(\\lambda \\sum_j \\theta_j^2\\) to the loss. Dropout randomly sets a fraction \\(\\psi\\) of units to zero during training, typically \\(\\psi = 0.5\\) for hidden layers: in a hidden layer of 4 units, that is typically about 2 units dropped.",
+        "working": "\\[ \\psi = 0.5, \\quad K_1 = 4 \\;\\Rightarrow\\; \\text{about 2 units dropped} \\]",
+        "source_ref": "8A quiz 1: early-stopping, weight-decay, dropout"
+      }
+    ]
+  }
+}

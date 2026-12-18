@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regression-trees-dragmatch-02",
+  "title": "Trees and ensembles: match the terms (second set)",
+  "concept": "c-regression-trees",
+  "concepts": [
+    "c-regression-trees",
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-regression-trees-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'non-parametric', 'cross validation', 'without replacement', 'maximum depth', and the letter \\(m\\).",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits. The wording differs from the first matching set, so this is a fresh retrieval of the same ideas.",
+    "on_complete": "If a term was hard, re-read its section in the primer, then try the jumbled-lines practice on random forests."
+  },
+  "source_file": "source/quizzes/Lecture4A_quiz2.html",
+  "source_lecture": "4A (quiz 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Further practice for a student who has finished the first matching set. Terms and definitions are the exact dropzoneData content of Lecture4A_quiz2 (JS escapes decoded), including its two distractor terms (Classification Tree, Majority Vote), which have no definition. Definitions are worded differently from quiz 1, so no item repeats u-regression-trees-dragmatch-01. Hints, feedback and concept tags are new. Original file untouched.",
+    "lecturer_review_flags": [
+      "The source marks m as sampled 'without replacement' at every node; the first matching set does not mention this. Please confirm students should see it.",
+      "Distractor terms are kept as in the source. Core tier shows them; say if you would rather hide them until Stretch."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "trees",
+    "ensembles",
+    "terminology",
+    "more-practice",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture4A_quiz2.html",
+      "corrections": [],
+      "note": "Definitions are rendered from the source quiz data. The two distractor terms are kept; they have no matching definition. Item key = term id."
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "regression_tree",
+        "label": "Regression Tree",
+        "is_distractor": false
+      },
+      {
+        "id": "ccp_alpha",
+        "label": "ccp_alpha",
+        "is_distractor": false
+      },
+      {
+        "id": "bagging",
+        "label": "Bagging",
+        "is_distractor": false
+      },
+      {
+        "id": "random_forest",
+        "label": "Random Forest",
+        "is_distractor": false
+      },
+      {
+        "id": "m_predictors",
+        "label": "m",
+        "is_distractor": false
+      },
+      {
+        "id": "decorrelate_trees",
+        "label": "Decorrelating Trees",
+        "is_distractor": false
+      },
+      {
+        "id": "bootstrap_sample",
+        "label": "Bootstrap Sample",
+        "is_distractor": false
+      },
+      {
+        "id": "no_pruning",
+        "label": "No Pruning in Bagging?",
+        "is_distractor": false
+      },
+      {
+        "id": "classification_tree",
+        "label": "Classification Tree",
+        "is_distractor": true
+      },
+      {
+        "id": "majority_vote",
+        "label": "Majority Vote",
+        "is_distractor": true
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-regression_tree",
+        "term_id": "regression_tree",
+        "concept": "c-regression-trees",
+        "definition": "A non-parametric model that recursively partitions the feature space into rectangles and makes a constant prediction (the mean of the target values) in each resulting leaf node.",
+        "hints": [
+          "Look for the model described as non-parametric.",
+          "Which definition makes a constant prediction, the mean of the target values, in each leaf?",
+          "Answer: Regression Tree. It recursively partitions the feature space into rectangles and predicts the mean of the target values in each leaf."
+        ],
+        "feedback": {
+          "why": "A regression tree splits the feature space into rectangles and predicts a constant in each leaf: the mean of the target values there.",
+          "confusions": {
+            "random_forest": "A random forest combines many trees; this definition describes one tree.",
+            "classification_tree": "A classification tree predicts a class, not the mean of a numeric target."
+          }
+        }
+      },
+      {
+        "id": "i-ccp_alpha",
+        "term_id": "ccp_alpha",
+        "concept": "c-regression-trees",
+        "definition": "The regularisation parameter in cost-complexity pruning; it is added with a tree size term to select a subtree optimally, often by cross validation.",
+        "hints": [
+          "Look for the parameter used in cost-complexity pruning.",
+          "Which definition mentions a tree size term and choosing a subtree, often by cross validation?",
+          "Answer: ccp_alpha. It is the regularisation parameter in cost-complexity pruning, added with a tree size term to select a subtree, often by cross validation."
+        ],
+        "feedback": {
+          "why": "ccp_alpha is the regularisation parameter in cost-complexity pruning. It is combined with a tree size term to pick a subtree, often by cross validation.",
+          "confusions": {
+            "m_predictors": "m controls how many predictors are sampled at each split in a random forest; it is not a pruning parameter."
+          }
+        }
+      },
+      {
+        "id": "i-bagging",
+        "term_id": "bagging",
+        "concept": "c-bagging",
+        "definition": "A technique in which multiple decision trees are trained independently on bootstrap samples and their predictions are combined by averaging (regression) or voting (classification).",
+        "hints": [
+          "Look for the technique that trains several trees independently on bootstrap samples.",
+          "Which definition combines predictions by averaging for regression or voting for classification?",
+          "Answer: Bagging. Multiple decision trees are trained independently on bootstrap samples and combined by averaging (regression) or voting (classification)."
+        ],
+        "feedback": {
+          "why": "Bagging trains trees independently on bootstrap samples and combines them: by averaging for regression, by voting for classification.",
+          "confusions": {
+            "random_forest": "A random forest extends bagging with extra randomness at each split; this definition describes bagging itself.",
+            "bootstrap_sample": "A bootstrap sample is the sample each tree is trained on; bagging is the whole technique."
+          }
+        }
+      },
+      {
+        "id": "i-random_forest",
+        "term_id": "random_forest",
+        "concept": "c-random-forests",
+        "definition": "A popular (ensemble) method that extends bagging by introducing additional randomness: at each split in each tree, only a random subset of \\(m\\) predictors is considered as split candidates.",
+        "hints": [
+          "Look for the ensemble method that extends bagging.",
+          "Which definition adds randomness by considering only a random subset of \\(m\\) predictors at each split?",
+          "Answer: Random Forest. It extends bagging by considering only a random subset of \\(m\\) predictors as split candidates at each split."
+        ],
+        "feedback": {
+          "why": "A random forest extends bagging with additional randomness: at each split, only a random subset of \\(m\\) predictors can be chosen.",
+          "confusions": {
+            "bagging": "Bagging considers all predictors at each split; the random subset of \\(m\\) is what makes it a random forest.",
+            "m_predictors": "m is the hyperparameter that sets the size of that subset; the random forest is the method."
+          }
+        }
+      },
+      {
+        "id": "i-m_predictors",
+        "term_id": "m_predictors",
+        "concept": "c-random-forests",
+        "definition": "The hyperparameter controlling how many predictors are randomly sampled without replacement at every node when growing a tree in a random forest; smaller \\(m\\) increases decorrelation between trees.",
+        "hints": [
+          "Look for the single-letter hyperparameter.",
+          "Which definition says a smaller value increases decorrelation between trees?",
+          "Answer: m. It controls how many predictors are randomly sampled at every node; smaller \\(m\\) increases decorrelation between trees."
+        ],
+        "feedback": {
+          "why": "m is the number of predictors randomly sampled at every node of a random forest tree. A smaller m increases decorrelation between trees.",
+          "confusions": {
+            "random_forest": "The random forest is the method; m is the hyperparameter inside it.",
+            "ccp_alpha": "ccp_alpha is a pruning parameter for a single tree."
+          }
+        }
+      },
+      {
+        "id": "i-decorrelate_trees",
+        "term_id": "decorrelate_trees",
+        "concept": "c-random-forests",
+        "definition": "The deliberate reduction in correlation between trees achieved in a random forest by restricting each step of the recursive binary splitting to random subsets (often of size \\( m = \\sqrt{p} \\)) of predictors. This is what allows the variance to decrease more effectively than via plain bagging.",
+        "hints": [
+          "Look for the definition that describes a deliberate reduction in correlation.",
+          "Which definition says this is what lets the variance fall more effectively than with plain bagging?",
+          "Answer: Decorrelating Trees. Restricting each split to random subsets of predictors (often \\(m = \\sqrt{p}\\)) reduces correlation between trees, so the variance falls more effectively than with plain bagging."
+        ],
+        "feedback": {
+          "why": "Decorrelating trees means deliberately reducing the correlation between trees by restricting each split to a random subset of predictors, often \\(m = \\sqrt{p}\\). That lets the variance fall more than with plain bagging.",
+          "confusions": {
+            "random_forest": "The random forest is the method; decorrelating trees is the effect it achieves."
+          }
+        }
+      },
+      {
+        "id": "i-bootstrap_sample",
+        "term_id": "bootstrap_sample",
+        "concept": "c-bagging",
+        "definition": "A sample of size \\(n\\) drawn with replacement from the original training set of size \\(n\\).",
+        "hints": [
+          "Look for the definition about how a sample is drawn.",
+          "Which definition draws a sample of size \\(n\\) with replacement from a training set of size \\(n\\)?",
+          "Answer: Bootstrap Sample. A sample of size \\(n\\) drawn with replacement from the original training set of size \\(n\\)."
+        ],
+        "feedback": {
+          "why": "A bootstrap sample has the same size as the training set and is drawn with replacement, so some observations repeat and others are left out.",
+          "confusions": {
+            "bagging": "Bagging is the technique that trains trees on bootstrap samples; the bootstrap sample is one of those samples."
+          }
+        }
+      },
+      {
+        "id": "i-no_pruning",
+        "term_id": "no_pruning",
+        "concept": "c-bagging",
+        "definition": "A characteristic of bagging and random forests: the constituent trees are often grown to maximum depth (or until the minimum leaf size is reached) without any pruning step. The individual trees are each grown using bootstrap samples rather than the original sample of training data, which controls the overfitting.",
+        "hints": [
+          "Look for the question-style term about bagging.",
+          "Which definition says the trees are often grown to maximum depth without any pruning step?",
+          "Answer: No Pruning in Bagging? Yes: the trees in bagging and random forests are often grown to maximum depth without pruning, because training on bootstrap samples controls the overfitting."
+        ],
+        "feedback": {
+          "why": "In bagging and random forests the trees are often grown to maximum depth (or until the minimum leaf size) without pruning. Each tree is grown on a bootstrap sample rather than the original training set, and that controls the overfitting.",
+          "confusions": {
+            "ccp_alpha": "ccp_alpha prunes a single tree; bagging usually does not prune its trees."
+          }
+        }
+      }
+    ]
+  }
+}

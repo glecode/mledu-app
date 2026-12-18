@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "mp-sgd-variants",
+  "title": "Gradient descent variants: batch, mini-batch and stochastic",
+  "status": "approved",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Primer, worked example, and matching set. No jumbled-lines exercise: the quiz gives definitions, not a procedure with an order. Optional concept check. Overlaps with the gradient descent and backpropagation week on the update rule and learning rate.",
+  "session_id": "sess-sgd-variants-01",
+  "concepts": [
+    "c-gradient-descent",
+    "c-sgd-variants"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "type": "primer",
+      "label": "Primer",
+      "units": [
+        {
+          "unit": "u-sgd-variants-primer-01",
+          "tier": "core"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "workedexample",
+      "label": "Worked example",
+      "units": [
+        {
+          "unit": "u-sgd-variants-workedexample-01",
+          "tier": "core"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "type": "dragmatch",
+      "label": "Drag-match",
+      "units": [
+        {
+          "unit": "u-sgd-variants-dragmatch-01",
+          "tier": "core"
+        }
+      ]
+    }
+  ],
+  "diagnostic": "diagnostics/dg-sgd-variants.json",
+  "survey": "surveys/sv-session-v1.json",
+  "mastery": {
+    "scale": {
+      "0": "not started",
+      "1": "seen",
+      "2": "practising",
+      "3": "secure",
+      "4": "mastered"
+    },
+    "display": "progress-bar",
+    "notes": "Scale labels are a provisional suggestion. Educoder proposes the update rule (attempts, hints used, confidence) for lecturer sign-off, per acceptance item 24."
+  }
+}

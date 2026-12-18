@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "u-post-double-lasso-workedexample-01",
+  "title": "Worked example: the post-double lasso procedure",
+  "concept": "c-post-double-lasso",
+  "concepts": [
+    "c-post-double-lasso"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-lasso"
+  ],
+  "prerequisite_units": [
+    "u-post-double-lasso-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself: which variables are collected in \\(x_i\\)?",
+    "Follow the sets: \\(\\hat I_1\\), \\(\\hat I_2\\), then their union with \\(\\hat I_3\\).",
+    "Open the working for that step; it shows the sets next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the sets back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture6A_quiz1.html",
+  "source_lecture": "6A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the definitions in the 6A quiz. The selected sets (\\(\\hat I_1 = \\{1, 4\\}\\), \\(\\hat I_2 = \\{4, 7\\}\\), \\(\\hat I_3 = \\{2\\}\\)) are invented only to illustrate the union of sets; no lasso is run.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative sets: keep or replace."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "post-double-lasso",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: if one lasso selects controls \\(\\{1, 4\\}\\) and the other selects \\(\\{4, 7\\}\\), which controls are in the union?",
+    "scenario": "Follow the post-double lasso procedure from the model to the test. The selected sets are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-post-double-lasso",
+        "heading": "The model",
+        "explanation": "The outcome is \\(y_i = \\alpha_0 d_i + g(z_i) + \\zeta_i\\), and \\(d_i = m(z_i) + v_i\\). The functions \\(g\\) and \\(m\\) are unknown and possibly nonlinear. The target is \\(\\alpha_0\\).",
+        "working": "",
+        "source_ref": "6A quiz 1: structural_model"
+      },
+      {
+        "id": "st2",
+        "concept": "c-post-double-lasso",
+        "heading": "Polynomial approximation",
+        "explanation": "Approximate \\(g\\) and \\(m\\) by linear combinations of polynomial transformations of \\(z_i\\), collected in \\(x_i = P(z_i)\\). These are the candidate controls.",
+        "working": "\\[ x_i = P(z_i) \\]",
+        "source_ref": "6A quiz 1: polynomial_approx"
+      },
+      {
+        "id": "st3",
+        "concept": "c-post-double-lasso",
+        "heading": "Step 1: lasso on \\(d_i\\)",
+        "explanation": "Run a lasso of \\(d_i\\) on \\(x_i\\) to select controls strongly related to \\(d_i\\). Suppose it selects \\(\\hat I_1 = \\{1, 4\\}\\).",
+        "working": "\\[ \\hat I_1 = \\{1, 4\\} \\]",
+        "source_ref": "6A quiz 1: lasso_on_d"
+      },
+      {
+        "id": "st4",
+        "concept": "c-post-double-lasso",
+        "heading": "Step 2: lasso on \\(y_i\\)",
+        "explanation": "Run a lasso of \\(y_i\\) on \\(x_i\\) to select controls strongly related to \\(y_i\\). Suppose it selects \\(\\hat I_2 = \\{4, 7\\}\\).",
+        "working": "\\[ \\hat I_2 = \\{4, 7\\} \\]",
+        "source_ref": "6A quiz 1: lasso_on_y"
+      },
+      {
+        "id": "st5",
+        "concept": "c-post-double-lasso",
+        "heading": "Union and amelioration set",
+        "explanation": "Take the union of the two selected sets, and add the amelioration set \\(\\hat I_3\\) of variables the researcher thinks should be included for robustness. Suppose \\(\\hat I_3 = \\{2\\}\\).",
+        "working": "\\[ \\hat I_1 \\cup \\hat I_2 \\cup \\hat I_3 = \\{1, 2, 4, 7\\} \\]",
+        "source_ref": "6A quiz 1: post_double_lasso, amelioration_set"
+      },
+      {
+        "id": "st6",
+        "concept": "c-post-double-lasso",
+        "heading": "Final OLS",
+        "explanation": "The post-double lasso estimator is OLS of \\(y_i\\) on \\(d_i\\) and the controls indexed by that union.",
+        "working": "\\[ y_i \\text{ on } d_i,\\; x_{i1},\\, x_{i2},\\, x_{i4},\\, x_{i7} \\]",
+        "source_ref": "6A quiz 1: post_double_lasso"
+      },
+      {
+        "id": "st7",
+        "concept": "c-post-double-lasso",
+        "heading": "Testing \\(\\alpha_0\\)",
+        "explanation": "The test statistic is based on the post-double lasso estimator of \\(\\alpha_0\\), and converges to \\(N(0, 1)\\) under the null hypothesis.",
+        "working": "\\[ \\text{test statistic} \\;\\xrightarrow{\\;d\\;}\\; N(0, 1) \\text{ under } H_0 \\]",
+        "source_ref": "6A quiz 1: test_statistic"
+      }
+    ]
+  }
+}

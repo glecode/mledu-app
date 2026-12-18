@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "id": "u-sgd-variants-primer-01",
+  "title": "Gradient descent variants: a short primer",
+  "concept": "c-sgd-variants",
+  "concepts": [
+    "c-gradient-descent",
+    "c-sgd-variants"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [
+    "c-gradient-descent"
+  ],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about how much data an update might use.",
+    "Ask what batch size makes mini-batch gradient descent the same as stochastic gradient descent.",
+    "Answer: a batch size of 1."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then three short sections: the update and learning rate, batch sizes, and epochs, schedules and noise.",
+    "on_complete": "Next: the worked example counts updates per epoch."
+  },
+  "source_file": "source/quizzes/Lecture9A_quiz1.html",
+  "source_lecture": "9A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the 9A quiz. No new subject matter. The display maths written with $$ in the source is written with \\[ \\] here.",
+    "lecturer_review_flags": [
+      "Primer is built only from the 9A quiz."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "sgd",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: if a training set is very large, what might be costly about computing the gradient from all of it before every update?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-gradient-descent",
+        "heading": "The update and the learning rate",
+        "body": "Gradient descent weight updating follows \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\). The learning rate is the hyperparameter that controls the size of the step taken when moving parameters in the opposite direction of the gradient.",
+        "key_terms": [
+          "learning rate",
+          "update"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-sgd-variants",
+        "heading": "Batch, mini-batch and stochastic",
+        "body": "Gradient descent in its original version, sometimes called batch gradient descent, computes the gradient using all training observations before making a single parameter update. Mini-batch gradient descent computes the gradient and updates parameters using a small random subset of the training data at each step. Stochastic gradient descent (SGD) is the special case of mini-batch gradient descent where the batch size is 1, so each update uses a single training observation.",
+        "key_terms": [
+          "batch",
+          "mini-batch",
+          "SGD"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-sgd-variants",
+        "heading": "Epochs, schedules and noisy updates",
+        "body": "An epoch is one complete pass through the entire training dataset, during which every mini-batch has been used exactly once. A learning schedule is a strategy in which the learning rate is reduced over epochs (or iterations) to help the algorithm converge more effectively. The randomness in mini-batch and SGD updates can help the optimisation process escape poor local minima and flat plateaus.",
+        "key_terms": [
+          "epoch",
+          "learning schedule",
+          "noisy updates"
+        ]
+      }
+    ]
+  }
+}

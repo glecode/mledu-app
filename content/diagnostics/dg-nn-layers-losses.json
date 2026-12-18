@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-nn-layers-losses",
+  "title": "Neural network layers, losses and regularisation: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-nn-layers",
+    "c-nn-losses",
+    "c-nn-regularisation"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-nn-softmax-pre",
+      "pair_id": "dgp-nn-softmax",
+      "form": "pre",
+      "concept": "c-nn-losses",
+      "difficulty": 1,
+      "stem": "What does the softmax function do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Converts output scores into probabilities",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "Stops training when validation error rises",
+          "rationale": "That is early stopping."
+        },
+        {
+          "id": "c",
+          "text": "Drops a fraction of units",
+          "rationale": "That is dropout."
+        },
+        {
+          "id": "d",
+          "text": "Adds a penalty to the loss",
+          "rationale": "That is weight decay."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Softmax converts output scores \\(Z_m\\) into probabilities \\(P(Y = m \\mid X) = e^{Z_m} / \\sum_l e^{Z_l}\\)."
+      },
+      "source_file": "source/quizzes/Lecture8A_quiz1.html",
+      "source_lecture": "8A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-nn-softmax-post",
+      "pair_id": "dgp-nn-softmax",
+      "form": "post",
+      "concept": "c-nn-losses",
+      "difficulty": 1,
+      "stem": "Which loss is also called negative multinomial log-likelihood?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Cross-entropy loss",
+          "rationale": "The source gives this other name."
+        },
+        {
+          "id": "b",
+          "text": "Weight decay",
+          "rationale": "Weight decay is a penalty."
+        },
+        {
+          "id": "c",
+          "text": "Softmax",
+          "rationale": "Softmax is an output function."
+        },
+        {
+          "id": "d",
+          "text": "Mean squared error",
+          "rationale": "Not the name given here."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The cross-entropy loss \\(R(\\theta) = -\\sum_i \\sum_m y_{im} \\log(f_m(x_i))\\) is also called negative multinomial log-likelihood."
+      },
+      "source_file": "source/quizzes/Lecture8A_quiz1.html",
+      "source_lecture": "8A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-nn-dropout-pre",
+      "pair_id": "dgp-nn-dropout",
+      "form": "pre",
+      "concept": "c-nn-regularisation",
+      "difficulty": 2,
+      "stem": "Which method randomly sets a fraction \\(\\psi\\) of units to zero during training?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Dropout",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "Early stopping",
+          "rationale": "Early stopping stops training."
+        },
+        {
+          "id": "c",
+          "text": "Weight decay",
+          "rationale": "Weight decay adds a penalty."
+        },
+        {
+          "id": "d",
+          "text": "Softmax",
+          "rationale": "Softmax produces probabilities."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Dropout learning randomly drops (sets to zero) a fraction \\(\\psi\\) of units during training, typically \\(\\psi = 0.5\\) for hidden layers."
+      },
+      "source_file": "source/quizzes/Lecture8A_quiz1.html",
+      "source_lecture": "8A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-nn-dropout-post",
+      "pair_id": "dgp-nn-dropout",
+      "form": "post",
+      "concept": "c-nn-regularisation",
+      "difficulty": 2,
+      "stem": "When does early stopping stop training?",
+      "options": [
+        {
+          "id": "a",
+          "text": "When validation error starts to increase",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "When training error reaches zero",
+          "rationale": "Not the definition."
+        },
+        {
+          "id": "c",
+          "text": "After a fixed number of dropped units",
+          "rationale": "That confuses it with dropout."
+        },
+        {
+          "id": "d",
+          "text": "When the weights become zero",
+          "rationale": "Not the definition."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Early stopping stops training early when validation error starts to increase, helping to prevent overfitting."
+      },
+      "source_file": "source/quizzes/Lecture8A_quiz1.html",
+      "source_lecture": "8A",
+      "status": "draft"
+    }
+  ]
+}

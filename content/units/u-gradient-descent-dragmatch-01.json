@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "id": "u-gradient-descent-dragmatch-01",
+  "title": "Gradient descent and backpropagation: match the terms",
+  "concept": "c-gradient-descent",
+  "concepts": [
+    "c-gradient-descent",
+    "c-backpropagation",
+    "c-nn-layers"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-gradient-descent-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'step-size', 'steepest increase', 'chain rule', 'residual'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example gradient vs gradient descent).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture7A_quiz1.html",
+  "source_lecture": "7A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched. The <br> before display maths in two definitions is replaced by a space, and $$ ... $$ is written as \\[ ... \\].",
+    "lecturer_review_flags": [
+      "Two definitions had display maths ($$) in the source; rendered here with \\[ \\]."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "backpropagation",
+    "neural-networks",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture7A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "gradient_descent",
+        "label": "Gradient Descent",
+        "is_distractor": false
+      },
+      {
+        "id": "learning_rate",
+        "label": "Learning Rate \\( \\rho \\)",
+        "is_distractor": false
+      },
+      {
+        "id": "gradient",
+        "label": "Gradient \\( \\nabla R(\\theta^m) \\)",
+        "is_distractor": false
+      },
+      {
+        "id": "backpropagation",
+        "label": "Backpropagation",
+        "is_distractor": false
+      },
+      {
+        "id": "chain_rule",
+        "label": "Chain Rule",
+        "is_distractor": false
+      },
+      {
+        "id": "activation",
+        "label": "Activation Function \\( g(\\cdot) \\)",
+        "is_distractor": false
+      },
+      {
+        "id": "z_ik",
+        "label": "\\( z_{ik} \\) (input to activation function)",
+        "is_distractor": false
+      },
+      {
+        "id": "error_term",
+        "label": "Error Term \\( (y_i - f_\\theta(x_i)) \\)",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-gradient_descent",
+        "term_id": "gradient_descent",
+        "concept": "c-gradient-descent",
+        "definition": "Iterative optimisation that updates parameters by subtracting a fraction of the gradient: \\[ \\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m) \\]",
+        "hints": [
+          "Look for the definition that gives an update rule.",
+          "Which definition subtracts a fraction of the gradient?",
+          "Answer: Gradient Descent."
+        ],
+        "feedback": {
+          "why": "Gradient descent is the iterative procedure that updates parameters using the gradient.",
+          "confusions": {
+            "gradient": "The gradient is the vector used in the update; gradient descent is the procedure."
+          }
+        }
+      },
+      {
+        "id": "i-learning_rate",
+        "term_id": "learning_rate",
+        "concept": "c-gradient-descent",
+        "definition": "The step-size hyperparameter that controls how large each update is in gradient descent.",
+        "hints": [
+          "Look for step size.",
+          "Which definition controls how large each update is?",
+          "Answer: Learning Rate \\(\\rho\\)."
+        ],
+        "feedback": {
+          "why": "The learning rate \\(\\rho\\) is the step-size hyperparameter."
+        }
+      },
+      {
+        "id": "i-gradient",
+        "term_id": "gradient",
+        "concept": "c-gradient-descent",
+        "definition": "The vector of partial derivatives evaluated at the current parameter guess, pointing in the direction of steepest increase of the loss.",
+        "hints": [
+          "Look for partial derivatives.",
+          "Which definition points in the direction of steepest increase of the loss?",
+          "Answer: Gradient \\(\\nabla R(\\theta^m)\\)."
+        ],
+        "feedback": {
+          "why": "The gradient is the vector of partial derivatives at the current guess, pointing towards steepest increase.",
+          "confusions": {
+            "gradient_descent": "Gradient descent is the procedure that uses the gradient."
+          }
+        }
+      },
+      {
+        "id": "i-backpropagation",
+        "term_id": "backpropagation",
+        "concept": "c-backpropagation",
+        "definition": "The method that uses the chain rule to efficiently compute gradients of the loss with respect to all weights by propagating the prediction error backwards.",
+        "hints": [
+          "Look for propagating error backwards.",
+          "Which method computes gradients of the loss with respect to all weights?",
+          "Answer: Backpropagation."
+        ],
+        "feedback": {
+          "why": "Backpropagation computes the gradients efficiently by propagating the prediction error backwards.",
+          "confusions": {
+            "chain_rule": "The chain rule is the differentiation rule backpropagation uses."
+          }
+        }
+      },
+      {
+        "id": "i-chain_rule",
+        "term_id": "chain_rule",
+        "concept": "c-backpropagation",
+        "definition": "The differentiation rule that allows us to break down the partial derivatives of the loss into a product of simpler derivatives.",
+        "hints": [
+          "Look for a differentiation rule.",
+          "Which definition breaks partial derivatives into a product of simpler derivatives?",
+          "Answer: Chain Rule."
+        ],
+        "feedback": {
+          "why": "The chain rule lets a derivative be broken into a product of simpler derivatives.",
+          "confusions": {
+            "backpropagation": "Backpropagation is the method; the chain rule is the rule it relies on."
+          }
+        }
+      },
+      {
+        "id": "i-activation",
+        "term_id": "activation",
+        "concept": "c-nn-layers",
+        "definition": "The nonlinear function applied to the hidden-unit input to produce the network output.",
+        "hints": [
+          "Look for a nonlinear function.",
+          "Which definition is applied to the hidden-unit input?",
+          "Answer: Activation Function \\(g(\\cdot)\\)."
+        ],
+        "feedback": {
+          "why": "The activation function is the nonlinear function applied to the hidden-unit input.",
+          "confusions": {
+            "z_ik": "\\(z_{ik}\\) is the input to the activation function."
+          }
+        }
+      },
+      {
+        "id": "i-z_ik",
+        "term_id": "z_ik",
+        "concept": "c-nn-layers",
+        "definition": "The input to the activation function for the k-th hidden unit: \\[ w_{k0} + \\sum_{j=1}^p w_{kj} x_{ij} \\]",
+        "hints": [
+          "Look for the weighted sum of inputs.",
+          "Which definition is \\(w_{k0} + \\sum_j w_{kj} x_{ij}\\)?",
+          "Answer: \\(z_{ik}\\)."
+        ],
+        "feedback": {
+          "why": "\\(z_{ik}\\) is the weighted sum of the inputs, plus an intercept, that goes into the activation function for hidden unit \\(k\\).",
+          "confusions": {
+            "activation": "The activation function is applied to \\(z_{ik}\\)."
+          }
+        }
+      },
+      {
+        "id": "i-error_term",
+        "term_id": "error_term",
+        "concept": "c-backpropagation",
+        "definition": "The residual that is multiplied into every partial derivative and back-propagated through the network.",
+        "hints": [
+          "Look for the residual.",
+          "Which definition is multiplied into every partial derivative?",
+          "Answer: Error Term \\((y_i - f_\\theta(x_i))\\)."
+        ],
+        "feedback": {
+          "why": "The error term is the residual that is back-propagated through the network."
+        }
+      }
+    ]
+  }
+}

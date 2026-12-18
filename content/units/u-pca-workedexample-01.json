@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "id": "u-pca-workedexample-01",
+  "title": "Worked example: from many predictors to principal component regression",
+  "concept": "c-pcr",
+  "concepts": [
+    "c-high-dimensionality",
+    "c-pca",
+    "c-pcr",
+    "c-bias-variance",
+    "c-model-selection-cv"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-high-dimensionality",
+    "c-pca"
+  ],
+  "prerequisite_units": [
+    "u-pca-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself before opening the working: which principal component captures the largest share of variance?",
+    "In each step, ask which definition from the primer is being applied.",
+    "Open the working for that step; it shows the numbers next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture2A_quiz2.html",
+  "source_lecture": "2A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the definitions in the two 2A quizzes. The numbers (p = 4 predictors, shares of variance 0.62, 0.23, 0.10, 0.05) are invented only to illustrate those definitions; they are not data and no principal components are computed from data.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep, or replace with values from your own example."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "dimensionality-reduction",
+    "pca",
+    "pcr",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: four principal components capture shares 0.62, 0.23, 0.10 and 0.05 of the total variance in the predictors. Which one captures the most, and why?",
+    "scenario": "Follow a small set of predictors from the risk of overfitting to a PCR model. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-high-dimensionality",
+        "heading": "Why reduce the predictors",
+        "explanation": "There are \\(p = 4\\) predictors. In problems where \\(p\\) is large relative to \\(n\\), overfitting is a risk. Dimension reduction replaces the \\(p\\) predictors with \\(M \\ll p\\) new predictors without much loss of information.",
+        "working": "\\[ p = 4 \\;\\longrightarrow\\; M \\ll 4 \\text{ new predictors} \\]",
+        "source_ref": "2A quiz 1: high_dimensionality, dimension_reduction; quiz 2: high_dimensional"
+      },
+      {
+        "id": "st2",
+        "concept": "c-pca",
+        "heading": "The first principal component",
+        "explanation": "The first principal component is the weighted sum \\(\\phi' X\\) with the largest variance, among weights with \\(\\|\\phi\\| = 1\\). Suppose it captures a share 0.62 of the total variance in the predictors. That share is its proportion of variance explained.",
+        "working": "\\[ \\text{PVE}_1 = 0.62 \\]",
+        "source_ref": "2A quiz 1: first_pc; quiz 2: pve"
+      },
+      {
+        "id": "st3",
+        "concept": "c-pca",
+        "heading": "Later components and loadings",
+        "explanation": "The second component maximises variance too, but must be orthogonal to the first, so it is uncorrelated with it. Suppose it captures 0.23. Its loadings \\(\\phi_{j2}\\) show how much each original variable contributes to it.",
+        "working": "\\[ Z_2 = \\sum_{j=1}^{4} \\phi_{j2} X_j, \\qquad \\text{PVE}_2 = 0.23 \\]",
+        "source_ref": "2A quiz 1: subsequent_pc, loadings; quiz 2: orthogonality"
+      },
+      {
+        "id": "st4",
+        "concept": "c-pca",
+        "heading": "Cumulative variance explained",
+        "explanation": "The cumulative proportion of variance explained by the first \\(M = 2\\) components is the sum of their shares.",
+        "working": "\\[ \\text{cumulative PVE} = 0.62 + 0.23 = 0.85 \\]",
+        "source_ref": "2A quiz 2: cumulative_pve"
+      },
+      {
+        "id": "st5",
+        "concept": "c-pcr",
+        "heading": "Regression on the derived predictors",
+        "explanation": "PCR regresses \\(Y\\) on the first \\(M\\) principal components, \\(Z_1, \\dots, Z_M\\). With \\(M = 2\\), the original 4 predictors are replaced by 2 derived predictors. The PCR coefficients are the coefficients from this regression.",
+        "working": "\\[ Y \\text{ on } Z_1, Z_2 \\]",
+        "source_ref": "2A quiz 1: pcr, pcr_coefficients; quiz 2: derived_predictors"
+      },
+      {
+        "id": "st6",
+        "concept": "c-pcr",
+        "heading": "Choosing M",
+        "explanation": "Choosing how many components to include involves a bias-variance tradeoff. Keeping fewer components means fewer derived predictors; the cumulative PVE shows how much of the variance in the predictors is kept.",
+        "working": "\\[ M = 1: 0.62 \\qquad M = 2: 0.85 \\qquad M = 3: 0.95 \\]",
+        "source_ref": "2A quiz 2: choosing_M, bias_variance"
+      }
+    ]
+  }
+}

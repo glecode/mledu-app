@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "id": "u-post-double-lasso-primer-01",
+  "title": "Post-double lasso: a short primer",
+  "concept": "c-post-double-lasso",
+  "concepts": [
+    "c-post-double-lasso"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-lasso"
+  ],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about why controls might be selected using both the outcome and the variable of interest.",
+    "There are two lasso steps before the final regression. Ask what each one selects.",
+    "Answer: step 1 selects controls strongly related to \\(d_i\\); step 2 selects controls strongly related to \\(y_i\\)."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then four short sections: the model, the polynomial approximation, the two lasso steps, and the final estimator and test.",
+    "on_complete": "Next: the worked example walks through the procedure."
+  },
+  "source_file": "source/quizzes/Lecture6A_quiz1.html",
+  "source_lecture": "6A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the 6A quiz. No new subject matter. Why two selections are needed is not explained in the quiz, so it is not explained here.",
+    "lecturer_review_flags": [
+      "The quiz does not explain why controls are selected on both \\(d_i\\) and \\(y_i\\); please add your own explanation if students need it.",
+      "The quiz says 'Rigorous Lasso' is the heteroskedasticity-robust version of the Lasso (also called Iterated Lasso) used by BCH; please confirm the wording."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "post-double-lasso",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: if there are many possible controls, how might you choose which ones to include when estimating the effect of \\(d\\) on \\(y\\)?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-post-double-lasso",
+        "heading": "The structural model",
+        "body": "The BCH structural model is \\(y_i = \\alpha_0 d_i + g(z_i) + \\zeta_i\\) and \\(d_i = m(z_i) + v_i\\), with unknown (possibly nonlinear) functions \\(g\\) and \\(m\\). The polynomial approximation approximates \\(g(z_i)\\) and \\(m(z_i)\\) by linear combinations of polynomial transformations of \\(z_i\\), collected in \\(x_i = P(z_i)\\).",
+        "key_terms": [
+          "structural model",
+          "polynomial approximation"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-post-double-lasso",
+        "heading": "Two lasso selections",
+        "body": "Step 1 is a lasso of \\(d_i\\) on \\(x_i\\), which selects controls strongly related to \\(d_i\\) (the set \\(\\hat I_1\\)). Step 2 is a lasso of \\(y_i\\) on \\(x_i\\), which selects controls strongly related to \\(y_i\\) (the set \\(\\hat I_2\\)). The rigorous lasso is the heteroskedasticity-robust version of the lasso (also called iterated lasso) used by BCH.",
+        "key_terms": [
+          "lasso selection",
+          "rigorous lasso"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-post-double-lasso",
+        "heading": "The amelioration set",
+        "body": "The amelioration set \\(\\hat I_3\\) holds the indices of variables the researcher thinks should be included for robustness.",
+        "key_terms": [
+          "amelioration set"
+        ]
+      },
+      {
+        "id": "s4",
+        "concept": "c-post-double-lasso",
+        "heading": "The estimator and the test",
+        "body": "The post-double lasso estimator is OLS of \\(y_i\\) on \\(d_i\\) and the union of the two lasso-selected sets of controls (plus the amelioration set). The test statistic is based on the post-double lasso estimator of \\(\\alpha_0\\) and converges to \\(N(0, 1)\\) under the null hypothesis.",
+        "key_terms": [
+          "post-double lasso estimator",
+          "test statistic"
+        ]
+      }
+    ]
+  }
+}

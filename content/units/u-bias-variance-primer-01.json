@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "u-bias-variance-primer-01",
+  "title": "Bias, variance and nearest neighbours: a short primer",
+  "concept": "c-bias-variance",
+  "concepts": [
+    "c-bias-variance",
+    "c-error-estimation",
+    "c-knn"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about why a model can fit the training data well but predict new data badly.",
+    "In KNN, ask what happens to the fit when \\(k\\) is small.",
+    "Answer: a small \\(k\\) gives a more flexible, wiggly fit with lower bias but higher variance."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then four short sections: the error terms, over- and underfitting, error estimation, and KNN.",
+    "on_complete": "Next: the worked example looks at how \\(k\\) changes bias and variance."
+  },
+  "source_file": "source/quizzes/Lecture5A_quiz1.html",
+  "source_lecture": "5A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the two 5A quizzes. No new subject matter.",
+    "lecturer_review_flags": [
+      "Primer is built only from the two 5A quizzes."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "bias-variance",
+    "error-estimation",
+    "knn",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: why might a very flexible model do well on the data it was fitted to, but worse on new data?",
+    "estimated_minutes": 5,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-bias-variance",
+        "heading": "Bias, variance and irreducible error",
+        "body": "Bias\\(^2\\) is the squared difference between the expected value of the estimated function, \\(E[\\hat f(x_0)]\\), and the true function \\(f(x_0)\\). Variance is the expected squared deviation of \\(\\hat f(x_0)\\) from its expected value \\(E[\\hat f(x_0)]\\). The irreducible error is the variance of the error term, \\(\\sigma_\\varepsilon^2\\): inherent noise that cannot be reduced.",
+        "key_terms": [
+          "bias",
+          "variance",
+          "irreducible error"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-bias-variance",
+        "heading": "Overfitting and underfitting",
+        "body": "Overfitting occurs when a model is too complex, leading to low training error but high generalisation error because it captures noise. Underfitting occurs when a model is too simple, leading to high training and generalisation errors because it misses underlying patterns.",
+        "key_terms": [
+          "overfitting",
+          "underfitting"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-error-estimation",
+        "heading": "Estimating prediction error",
+        "body": "The generalisation error is \\(Err_{\\mathcal T} = E_{X^0, Y^0}[(Y^0 - \\hat f(X^0))^2 \\mid \\mathcal T]\\). The training error is the average loss \\(\\bar{err}\\) over the training sample, which is often an underestimate of the generalisation error. Optimism is the difference \\(op = Err_{in} - \\bar{err}\\): the amount by which the training error underestimates the true generalisation error.\n\nThe in-sample error is the expected prediction error calculated using the same \\(x\\) values as the training data, but averaging over all possible new response values given these \\(x\\) values.",
+        "key_terms": [
+          "generalisation error",
+          "training error",
+          "optimism",
+          "in-sample error"
+        ]
+      },
+      {
+        "id": "s4",
+        "concept": "c-knn",
+        "heading": "k-nearest neighbours",
+        "body": "In KNN, \\(k\\) is the parameter that determines how many training observations are used to form the prediction at a given point. A small \\(k\\) gives a more flexible (wiggly) fit with lower bias but higher variance. A large \\(k\\) gives a smoother estimate with lower variance but higher bias; in the extreme case the prediction approaches the global mean.\n\nIn the KNN error decomposition, the bias term \\([E\\hat f(x_0) - f(x_0)]^2\\) decreases as \\(k\\) gets smaller, and the variance term \\(E[(\\hat f(x_0) - E\\hat f(x_0))^2]\\) equals \\(\\sigma_\\varepsilon^2 / k\\).",
+        "key_terms": [
+          "k",
+          "small k",
+          "large k"
+        ]
+      }
+    ]
+  }
+}

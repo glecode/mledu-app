@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "u-pca-primer-01",
+  "title": "Dimensionality reduction: a short primer",
+  "concept": "c-pca",
+  "concepts": [
+    "c-high-dimensionality",
+    "c-pca",
+    "c-pcr",
+    "c-bias-variance",
+    "c-model-selection-cv"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about what can go wrong when there are many predictors.",
+    "A principal component is a weighted sum of the predictors. Ask what the first one is chosen to maximise.",
+    "Answer: the first principal component is the weighted sum of the predictors, with weights of length 1, that has the largest variance."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then four short sections: high dimensionality, principal components, variance explained, and PCR.",
+    "on_complete": "Next: the worked example follows the principal components of a small set of predictors."
+  },
+  "source_file": "source/quizzes/Lecture2A_quiz1.html",
+  "source_lecture": "2A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the two 2A quizzes. No new subject matter. The quiz uses both the phrase 'uncorrelated' (quiz 2) and 'orthogonal' (quiz 1) for later components; both are kept.",
+    "lecturer_review_flags": [
+      "Primer is built only from the two 2A quizzes; please add anything from your notes you want students to read first."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "dimensionality-reduction",
+    "pca",
+    "pcr",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: if you had 50 predictors but only 60 observations, why might you want fewer, new predictors? How could you build them?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-high-dimensionality",
+        "heading": "When p is large",
+        "body": "When the number of predictors \\(p\\) is large, overfitting is a problem. This is especially so when \\(p\\) is large relative to the sample size \\(n\\).\n\nDimension reduction tackles this by reducing the \\(p\\) predictors to \\(M \\ll p\\) new predictors, without much loss of information.",
+        "key_terms": [
+          "high dimensionality",
+          "dimension reduction"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-pca",
+        "heading": "Principal components",
+        "body": "The first principal component chooses weights \\(\\phi_1\\) with \\(\\|\\phi\\| = 1\\) to maximise \\(\\text{Var}(\\phi' X)\\).\n\nEach later component (the 2nd, 3rd, 4th, and so on) again maximises the variance of \\(\\phi' X\\) with \\(\\|\\phi\\| = 1\\), subject to being orthogonal to the previous components. Each new component must be uncorrelated with all previous components.\n\nThe \\(m\\)-th component is \\(Z_m = \\sum_{j=1}^p \\phi_{jm} X_j\\). The coefficients \\(\\phi_{jm}\\) are the loadings: they represent how much each variable contributes to the \\(m\\)-th principal component.",
+        "key_terms": [
+          "principal component",
+          "loadings",
+          "orthogonality"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-pca",
+        "heading": "How much variance is explained",
+        "body": "The proportion of variance explained by the \\(m\\)-th principal component is the fraction of the total variance in the predictors that it captures. The cumulative proportion of variance explained is the total proportion of variance explained by the first \\(M\\) principal components combined.",
+        "key_terms": [
+          "PVE",
+          "cumulative PVE"
+        ]
+      },
+      {
+        "id": "s4",
+        "concept": "c-pcr",
+        "heading": "Principal component regression",
+        "body": "Principal component regression (PCR) is a regression of \\(Y\\) on the first \\(M\\) principal components. The principal components \\(Z_1, Z_2, \\dots, Z_M\\) are the derived predictors used instead of the original variables. The PCR coefficients are the coefficients in that regression of \\(Y\\) on the principal components.\n\nChoosing \\(M\\), how many principal components to include in PCR, involves a bias-variance tradeoff.",
+        "key_terms": [
+          "PCR",
+          "derived predictors",
+          "choosing M"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-sgd-variants",
+  "title": "Gradient descent variants: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-gradient-descent",
+    "c-sgd-variants"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-sgd-batch-pre",
+      "pair_id": "dgp-sgd-batch",
+      "form": "pre",
+      "concept": "c-sgd-variants",
+      "difficulty": 1,
+      "stem": "Which method computes the gradient using all training observations before a single parameter update?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Batch gradient descent",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "Mini-batch gradient descent",
+          "rationale": "Mini-batch uses a small random subset."
+        },
+        {
+          "id": "c",
+          "text": "Stochastic gradient descent",
+          "rationale": "SGD uses one observation."
+        },
+        {
+          "id": "d",
+          "text": "A learning schedule",
+          "rationale": "A schedule changes the learning rate."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Batch gradient descent computes the gradient using all training observations before making a single parameter update."
+      },
+      "source_file": "source/quizzes/Lecture9A_quiz1.html",
+      "source_lecture": "9A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-sgd-batch-post",
+      "pair_id": "dgp-sgd-batch",
+      "form": "post",
+      "concept": "c-sgd-variants",
+      "difficulty": 1,
+      "stem": "Stochastic gradient descent is a special case of mini-batch gradient descent. What is its batch size?",
+      "options": [
+        {
+          "id": "a",
+          "text": "1",
+          "rationale": "Each update uses a single observation."
+        },
+        {
+          "id": "b",
+          "text": "The whole training set",
+          "rationale": "That is batch gradient descent."
+        },
+        {
+          "id": "c",
+          "text": "32",
+          "rationale": "Not the definition."
+        },
+        {
+          "id": "d",
+          "text": "The number of epochs",
+          "rationale": "Epochs count passes."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "SGD is the special case of mini-batch gradient descent where the batch size is 1."
+      },
+      "source_file": "source/quizzes/Lecture9A_quiz1.html",
+      "source_lecture": "9A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-sgd-epoch-pre",
+      "pair_id": "dgp-sgd-epoch",
+      "form": "pre",
+      "concept": "c-sgd-variants",
+      "difficulty": 1,
+      "stem": "What is an epoch?",
+      "options": [
+        {
+          "id": "a",
+          "text": "One complete pass through the entire training dataset",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "One parameter update",
+          "rationale": "An update is one step."
+        },
+        {
+          "id": "c",
+          "text": "A reduction of the learning rate",
+          "rationale": "That is a learning schedule."
+        },
+        {
+          "id": "d",
+          "text": "One mini-batch",
+          "rationale": "An epoch uses every mini-batch once."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "An epoch is one complete pass through the entire training dataset, during which every mini-batch has been used exactly once."
+      },
+      "source_file": "source/quizzes/Lecture9A_quiz1.html",
+      "source_lecture": "9A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-sgd-epoch-post",
+      "pair_id": "dgp-sgd-epoch",
+      "form": "post",
+      "concept": "c-sgd-variants",
+      "difficulty": 1,
+      "stem": "What does a learning schedule do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reduces the learning rate over epochs or iterations",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "Increases the batch size to the full data",
+          "rationale": "Not a schedule."
+        },
+        {
+          "id": "c",
+          "text": "Counts complete passes through the data",
+          "rationale": "That is an epoch."
+        },
+        {
+          "id": "d",
+          "text": "Adds noise to the gradient",
+          "rationale": "Noise comes from subsets."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "A learning schedule is a strategy in which the learning rate is reduced over epochs (or iterations) to help the algorithm converge more effectively."
+      },
+      "source_file": "source/quizzes/Lecture9A_quiz1.html",
+      "source_lecture": "9A",
+      "status": "draft"
+    }
+  ]
+}

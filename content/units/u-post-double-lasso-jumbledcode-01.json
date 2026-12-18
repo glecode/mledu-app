@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "id": "u-post-double-lasso-jumbledcode-01",
+  "title": "Put the post-double lasso procedure in order",
+  "concept": "c-post-double-lasso",
+  "concepts": [
+    "c-post-double-lasso"
+  ],
+  "type": "jumbledcode",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-lasso"
+  ],
+  "prerequisite_units": [
+    "u-post-double-lasso-workedexample-01"
+  ],
+  "hints": [
+    "Ask what must be built before any lasso can be run.",
+    "The source material labels the lasso on \\(d_i\\) as step 1 and the lasso on \\(y_i\\) as step 2. The final OLS comes after both.",
+    "Answer: polynomial approximation, lasso on \\(d_i\\), lasso on \\(y_i\\), take the union and add the amelioration set, OLS of \\(y_i\\) on \\(d_i\\) and those controls, then the test statistic."
+  ],
+  "feedback": {
+    "summary": "The order follows the steps named in the source: the two lasso selections, then the final OLS.",
+    "on_complete": "Check any line you placed wrongly against the worked example."
+  },
+  "source_file": "source/quizzes/Lecture6A_quiz1.html",
+  "source_lecture": "6A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Ordering exercise assembled from the 6A quiz definitions, which label the lasso on d as step 1 and the lasso on y as step 2. The two lasso steps do not depend on each other, so swapping them gives the same result; the solution follows the source's numbering. The final lines (union, OLS, test) follow the definition of the estimator and test statistic.",
+    "lecturer_review_flags": [
+      "Because steps 1 and 2 are independent, please decide whether a swapped order of those two lines should also be accepted. The jumbled-lines format stores one solution order."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "post-double-lasso",
+    "ordering"
+  ],
+  "content": {
+    "language": "pseudocode",
+    "instructions": "Drag the lines into the right order (or tap a line, then tap its position). The first line is given.",
+    "lines": [
+      {
+        "id": "l1",
+        "text": "build \\(x_i = P(z_i)\\), polynomial transformations of \\(z_i\\)",
+        "indent": 0,
+        "concept": "c-post-double-lasso",
+        "why_here": "The candidate controls must exist before any lasso is run on them."
+      },
+      {
+        "id": "l2",
+        "text": "step 1: lasso of \\(d_i\\) on \\(x_i\\), giving \\(\\hat I_1\\)",
+        "indent": 0,
+        "concept": "c-post-double-lasso",
+        "why_here": "The source labels the lasso on \\(d_i\\) as step 1."
+      },
+      {
+        "id": "l3",
+        "text": "step 2: lasso of \\(y_i\\) on \\(x_i\\), giving \\(\\hat I_2\\)",
+        "indent": 0,
+        "concept": "c-post-double-lasso",
+        "why_here": "The source labels the lasso on \\(y_i\\) as step 2."
+      },
+      {
+        "id": "l4",
+        "text": "take the union of \\(\\hat I_1\\) and \\(\\hat I_2\\), and add the amelioration set \\(\\hat I_3\\)",
+        "indent": 0,
+        "concept": "c-post-double-lasso",
+        "why_here": "The union can only be formed once both selections exist."
+      },
+      {
+        "id": "l5",
+        "text": "OLS of \\(y_i\\) on \\(d_i\\) and the controls in that union",
+        "indent": 0,
+        "concept": "c-post-double-lasso",
+        "why_here": "This is the post-double lasso estimator."
+      },
+      {
+        "id": "l6",
+        "text": "compute the test statistic for \\(\\alpha_0\\) from the estimator",
+        "indent": 0,
+        "concept": "c-post-double-lasso",
+        "why_here": "The test statistic is based on the estimator, so it comes last."
+      }
+    ],
+    "solution": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5",
+      "l6"
+    ],
+    "explanation": "After building the polynomial controls, two lassos select controls: one on \\(d_i\\) and one on \\(y_i\\). Their union, plus the amelioration set, goes into a final OLS of \\(y_i\\) on \\(d_i\\) and those controls, and the test statistic is based on that estimator.",
+    "fixed_lines": [
+      {
+        "text": "Input: outcome \\(y_i\\), variable of interest \\(d_i\\), controls \\(z_i\\)",
+        "indent": 0,
+        "position": "first"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "mp-trees-ensembles-more-practice",
+  "title": "Trees and ensembles: more practice",
+  "status": "approved",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Further practice for students who have finished the trees and ensembles steps but whose mastery bar is below 4. Proposed to be offered after the trees and ensembles week, not inserted into the sample week, whose path file is unchanged. A second matching set with different wording, and a jumbled-lines exercise on the random forest procedure. No new concept check. How extra practice should raise mastery is an app decision for later.",
+  "session_id": "sess-trees-ensembles-more-01",
+  "concepts": [
+    "c-regression-trees",
+    "c-bagging",
+    "c-random-forests"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "type": "dragmatch",
+      "label": "Drag-match",
+      "units": [
+        {
+          "unit": "u-regression-trees-dragmatch-02",
+          "tier": "core"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "type": "jumbledcode",
+      "label": "Jumbled lines",
+      "units": [
+        {
+          "unit": "u-random-forests-jumbledcode-01",
+          "tier": "core"
+        }
+      ]
+    }
+  ],
+  "diagnostic": "diagnostics/dg-trees-ensembles-poc.json",
+  "survey": "surveys/sv-session-v1.json",
+  "mastery": {
+    "scale": {
+      "0": "not started",
+      "1": "seen",
+      "2": "practising",
+      "3": "secure",
+      "4": "mastered"
+    },
+    "display": "progress-bar",
+    "notes": "Scale labels are a provisional suggestion. Educoder proposes the update rule (attempts, hints used, confidence) for lecturer sign-off, per acceptance item 24."
+  }
+}

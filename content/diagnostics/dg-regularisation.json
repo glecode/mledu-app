@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-regularisation",
+  "title": "Regularisation: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-regularisation",
+    "c-ridge",
+    "c-lasso"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-rg-lasso-pre",
+      "pair_id": "dgp-rg-lasso",
+      "form": "pre",
+      "concept": "c-lasso",
+      "difficulty": 1,
+      "stem": "Which method can set some coefficients exactly to zero?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lasso regression",
+          "rationale": "The L1 penalty drives some coefficients exactly to zero."
+        },
+        {
+          "id": "b",
+          "text": "Ridge regression",
+          "rationale": "Ridge shrinks all coefficients towards zero but retains every variable."
+        },
+        {
+          "id": "c",
+          "text": "Ordinary least squares",
+          "rationale": "Least squares has no penalty."
+        },
+        {
+          "id": "d",
+          "text": "Neither ridge nor lasso",
+          "rationale": "The lasso can."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Lasso adds an L1 penalty, which drives some coefficients exactly to zero and so selects variables."
+      },
+      "source_file": "source/quizzes/Lecture3A_quiz1.html",
+      "source_lecture": "3A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-rg-lasso-post",
+      "pair_id": "dgp-rg-lasso",
+      "form": "post",
+      "concept": "c-lasso",
+      "difficulty": 1,
+      "stem": "Which penalty is \\(\\lambda \\sum_{j=1}^p |\\beta_j|\\)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The L1 penalty used in lasso regression",
+          "rationale": "The L1 penalty sums absolute values."
+        },
+        {
+          "id": "b",
+          "text": "The L2 penalty used in ridge regression",
+          "rationale": "The L2 penalty sums squared coefficients."
+        },
+        {
+          "id": "c",
+          "text": "The residual sum of squares",
+          "rationale": "The penalty is added to the residual sum of squares."
+        },
+        {
+          "id": "d",
+          "text": "The mean squared prediction error",
+          "rationale": "That is a performance measure."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The L1 penalty \\(\\lambda \\sum_j |\\beta_j|\\) is added in lasso regression."
+      },
+      "source_file": "source/quizzes/Lecture3A_quiz2.html",
+      "source_lecture": "3A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-rg-ridge-pre",
+      "pair_id": "dgp-rg-ridge",
+      "form": "pre",
+      "concept": "c-ridge",
+      "difficulty": 1,
+      "stem": "What does ridge regression do to the coefficients?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Shrinks all of them towards zero while retaining every variable",
+          "rationale": "This is how ridge is described in the second matching set."
+        },
+        {
+          "id": "b",
+          "text": "Sets some of them exactly to zero",
+          "rationale": "That is lasso."
+        },
+        {
+          "id": "c",
+          "text": "Leaves them unchanged from least squares",
+          "rationale": "Ridge shrinks them."
+        },
+        {
+          "id": "d",
+          "text": "Replaces them with principal components",
+          "rationale": "That is PCR."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Ridge adds an L2 penalty, shrinking all coefficient estimates towards zero while retaining every variable."
+      },
+      "source_file": "source/quizzes/Lecture3A_quiz2.html",
+      "source_lecture": "3A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-rg-ridge-post",
+      "pair_id": "dgp-rg-ridge",
+      "form": "post",
+      "concept": "c-ridge",
+      "difficulty": 1,
+      "stem": "Which penalty does ridge regression add?",
+      "options": [
+        {
+          "id": "a",
+          "text": "An L2 penalty, \\(\\alpha \\sum_j \\beta_j^2\\)",
+          "rationale": "Ridge uses the L2 penalty."
+        },
+        {
+          "id": "b",
+          "text": "An L1 penalty, \\(\\alpha \\sum_j |\\beta_j|\\)",
+          "rationale": "That is lasso."
+        },
+        {
+          "id": "c",
+          "text": "No penalty",
+          "rationale": "Ridge adds a penalty."
+        },
+        {
+          "id": "d",
+          "text": "A penalty on the number of trees",
+          "rationale": "Trees are not involved."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Ridge regression adds an L2 penalty, \\(\\alpha \\sum_j \\beta_j^2\\), also called Tikhonov regularisation."
+      },
+      "source_file": "source/quizzes/Lecture3A_quiz1.html",
+      "source_lecture": "3A",
+      "status": "draft"
+    }
+  ]
+}

@@ -20,21 +20,23 @@ export function texOf(win, node) {
 
 export function renderQuizHost(main, o) {
   const { unit, st } = o;
-  const frame = h('iframe', { class: 'quizframe', src: o.file, title: 'Quiz activity', id: 'quizframe' });
-  const counter = h('span', { class: 'grow', id: 'counter' }, 'Your work is saved automatically');
-  const res = h('div', { id: 'results', 'aria-live': 'polite' });
-  const work = h('div', { id: 'work' });
+  // A step with two matching sets renders two hosts; the second gets suffixed ids so ids stay unique.
+  const sfx = o.idSuffix || '';
+  const frame = h('iframe', { class: 'quizframe', src: o.file, title: 'Quiz activity', id: 'quizframe' + sfx });
+  const counter = h('span', { class: 'grow', id: 'counter' + sfx }, 'Your work is saved automatically');
+  const res = h('div', { id: 'results' + sfx, 'aria-live': 'polite' });
+  const work = h('div', { id: 'work' + sfx });
   const conf = confidence(st);
   let hint = st.draft?.hint_level || 0; const hints = unit?.hints || [];
   const hintBox = h('div', { 'aria-live': 'polite' });
-  const hintBtn = h('button', { class: 'btn secondary', id: 'hint' });
+  const hintBtn = h('button', { class: 'btn secondary', id: 'hint' + sfx });
   const drawHint = () => { hintBox.textContent = ''; hints.slice(0, hint).forEach((t, i) => hintBox.append(h('p', { class: 'note' }, `Hint ${i + 1}: ${t}`))); hintBtn.textContent = hints.length ? (hint < hints.length ? `Hint ${hint + 1} of ${hints.length}` : 'All hints shown') : 'No hints'; hintBtn.disabled = hint >= hints.length; typeset(hintBox); };
   hintBtn.addEventListener('click', () => { hint++; (st.draft ||= {}).hint_level = hint; st.hints_used.push(hint); save(); drawHint(); });
   drawHint();
   const ctx = { frame, st, onChange: null, layer: null };
-  const undoBtn = h('button', { class: 'btn secondary', id: 'undo', onclick: () => ctx.layer?.undo() }, 'Undo last placement');
-  const resetBtn = h('button', { class: 'btn secondary', id: 'reset', onclick: () => reset() }, 'Reset this step');
-  const checkBtn = h('button', { class: 'btn primary', id: 'hostcheck', onclick: () => check() }, 'Check Answers');
+  const undoBtn = h('button', { class: 'btn secondary', id: 'undo' + sfx, onclick: () => ctx.layer?.undo() }, 'Undo last placement');
+  const resetBtn = h('button', { class: 'btn secondary', id: 'reset' + sfx, onclick: () => reset() }, 'Reset this step');
+  const checkBtn = h('button', { class: 'btn primary', id: 'hostcheck' + sfx, onclick: () => check() }, 'Check Answers');
   work.append(frame, hintBox, conf.el, h('div', { class: 'qfoot' }, hintBtn, undoBtn, resetBtn, counter, checkBtn));
   main.append(o.head, work, res);
 
@@ -80,11 +82,11 @@ export function renderQuizHost(main, o) {
     const why = wrong.map(r => { const it = unit?.items?.find(i => i.term_id === r.key); if (!it) return h('p', {}, h('b', {}, `The right term for “${r.def.slice(0, 60)}…” is ${labelOf(r.key)}.`));
       return h('div', {}, h('p', {}, h('b', {}, `The right term is ${labelOf(r.key)}. `), it.feedback.why), r.placed && it.feedback.confusions?.[r.placed] ? h('p', {}, it.feedback.confusions[r.placed]) : null); });
     res.textContent = ''; work.hidden = true;
-    res.append(h('div', { class: 'card row' }, h('div', { style: 'font-size:34px;font-weight:700', id: 'score' }, `${score} `, h('span', { style: 'font-size:16px;font-weight:600' }, `of ${n} matched`)),
+    res.append(...[h('div', { class: 'card row' }, h('div', { style: 'font-size:34px;font-weight:700', id: 'score' + sfx }, `${score} `, h('span', { style: 'font-size:16px;font-weight:600' }, `of ${n} matched`)),
       h('div', { style: 'flex:1' }, score === n ? 'All the terms are in the right place.' : `${score} in the right place. ${n - score} worth another look.`, ' This is practice, so nothing here is marked.')),
       h('ul', { class: 'res' }, rows.map(r => h('li', { class: r.correct ? '' : 'bad' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, r.correct ? '✓' : '✗'), h('span', {}, r.def), h('span', { class: 'ans' }, h('div', { class: 'lab' }, r.correct ? '✓ CORRECT' : '✗ YOUR ANSWER'), r.placed ? r.label : 'Not placed')))),
       wrong.length ? h('div', { class: 'warn' }, h('h3', {}, 'Why'), why, h('p', {}, h('b', {}, 'Where to next: '), unit ? unit.feedback.on_complete : 'Try again with the ones you missed.')) : null,
-      h('div', { class: 'qfoot' }, h('a', { class: 'btn secondary', href: o.back }, 'Back to my path'), h('span', { class: 'grow' }), h('button', { class: 'btn secondary', id: 'tryagain', onclick: reset }, 'Try again'), o.next));
+      h('div', { class: 'qfoot' }, h('a', { class: 'btn secondary', href: o.back }, 'Back to my path'), h('span', { class: 'grow' }), h('button', { class: 'btn secondary', id: 'tryagain' + sfx, onclick: reset }, 'Try again'), o.next)].filter(x => x != null));
     typeset(res); window.scrollTo(0, 0);
   }
 }

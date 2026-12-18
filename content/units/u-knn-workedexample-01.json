@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "id": "u-knn-workedexample-01",
+  "title": "Worked example: choosing k in nearest neighbours",
+  "concept": "c-knn",
+  "concepts": [
+    "c-bias-variance",
+    "c-error-estimation",
+    "c-knn"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-bias-variance"
+  ],
+  "prerequisite_units": [
+    "u-bias-variance-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself: if \\(k\\) doubles, what happens to \\(\\sigma_\\varepsilon^2 / k\\)?",
+    "Keep the two effects separate: small \\(k\\) lowers bias, large \\(k\\) lowers variance.",
+    "Open the working for that step; it shows the calculation next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture5A_quiz2.html",
+  "source_lecture": "5A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the definitions in the two 5A quizzes. The value \\(\\sigma_\\varepsilon^2 = 1\\) and the values of \\(k\\) are invented only to illustrate the variance term \\(\\sigma_\\varepsilon^2 / k\\); they are not data. Bias values are not computed, because the quizzes give no formula for the bias as a function of k beyond 'decreases as k gets smaller'.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep or replace."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "bias-variance",
+    "knn",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: in KNN the variance term equals \\(\\sigma_\\varepsilon^2 / k\\). If \\(k\\) goes from 5 to 10, does the variance term rise or fall?",
+    "scenario": "Follow the bias and variance of KNN as \\(k\\) changes. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-knn",
+        "heading": "What k controls",
+        "explanation": "\\(k\\) is how many training observations are used to form the prediction at a given point. Suppose \\(\\sigma_\\varepsilon^2 = 1\\).",
+        "working": "\\[ \\sigma_\\varepsilon^2 = 1 \\]",
+        "source_ref": "5A quiz 2: knn_k"
+      },
+      {
+        "id": "st2",
+        "concept": "c-knn",
+        "heading": "Small k",
+        "explanation": "With \\(k = 5\\), the fit is more flexible (wiggly), with lower bias but higher variance. The variance term is \\(\\sigma_\\varepsilon^2 / k\\).",
+        "working": "\\[ \\frac{\\sigma_\\varepsilon^2}{k} = \\frac{1}{5} = 0.2 \\]",
+        "source_ref": "5A quiz 2: small_k, variance_term"
+      },
+      {
+        "id": "st3",
+        "concept": "c-knn",
+        "heading": "Larger k",
+        "explanation": "With \\(k = 20\\), the estimate is smoother, with lower variance but higher bias.",
+        "working": "\\[ \\frac{\\sigma_\\varepsilon^2}{k} = \\frac{1}{20} = 0.05 \\]",
+        "source_ref": "5A quiz 2: large_k, variance_term"
+      },
+      {
+        "id": "st4",
+        "concept": "c-knn",
+        "heading": "The bias term",
+        "explanation": "The bias term \\([E\\hat f(x_0) - f(x_0)]^2\\) decreases as \\(k\\) gets smaller. So moving from \\(k = 20\\) to \\(k = 5\\) lowers bias but raises variance: a tradeoff.",
+        "working": "",
+        "source_ref": "5A quiz 2: bias_term"
+      },
+      {
+        "id": "st5",
+        "concept": "c-knn",
+        "heading": "Very large k",
+        "explanation": "In the extreme case of a large \\(k\\), the prediction approaches the global mean, a very smooth estimate.",
+        "working": "",
+        "source_ref": "5A quiz 2: large_k"
+      },
+      {
+        "id": "st6",
+        "concept": "c-bias-variance",
+        "heading": "Link to overfitting and underfitting",
+        "explanation": "A very flexible fit can capture noise: overfitting gives low training error but high generalisation error. A very smooth fit can miss patterns: underfitting gives high training and generalisation errors.",
+        "working": "",
+        "source_ref": "5A quiz 1: overfitting, underfitting"
+      },
+      {
+        "id": "st7",
+        "concept": "c-error-estimation",
+        "heading": "Why training error is not enough",
+        "explanation": "The training error is often an underestimate of the generalisation error. The amount by which it underestimates it is the optimism.",
+        "working": "",
+        "source_ref": "5A quiz 1: training_error, optimism; quiz 2: optimism"
+      }
+    ]
+  }
+}

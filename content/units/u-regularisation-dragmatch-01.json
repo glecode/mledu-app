@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regularisation-dragmatch-01",
+  "title": "Regularisation: match the terms",
+  "concept": "c-regularisation",
+  "concepts": [
+    "c-regularisation",
+    "c-ridge",
+    "c-lasso"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-regularisation-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'L2', 'L1', 'exactly to zero', 'tuning parameter'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example ridge vs lasso, L1 vs L2).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture3A_quiz1.html",
+  "source_lecture": "3A (quiz 1)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "regularisation",
+    "ridge",
+    "lasso",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture3A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "ridge",
+        "label": "Ridge Regression",
+        "is_distractor": false
+      },
+      {
+        "id": "lasso",
+        "label": "Lasso Regression",
+        "is_distractor": false
+      },
+      {
+        "id": "l2",
+        "label": "L2 Penalty",
+        "is_distractor": false
+      },
+      {
+        "id": "l1",
+        "label": "L1 Penalty",
+        "is_distractor": false
+      },
+      {
+        "id": "alpha",
+        "label": "Regularisation Parameter (α)",
+        "is_distractor": false
+      },
+      {
+        "id": "shrinkage",
+        "label": "Shrinkage",
+        "is_distractor": false
+      },
+      {
+        "id": "regularisation",
+        "label": "Regularisation",
+        "is_distractor": false
+      },
+      {
+        "id": "var_selection",
+        "label": "Variable Selection",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-ridge",
+        "term_id": "ridge",
+        "concept": "c-ridge",
+        "definition": "Linear regression that adds an L2 penalty to the loss function, shrinking all coefficients towards zero and reducing variance.",
+        "hints": [
+          "Look for the method with an L2 penalty.",
+          "Which definition shrinks all coefficients towards zero and reduces variance?",
+          "Answer: Ridge Regression. Linear regression with an L2 penalty, shrinking all coefficients towards zero and reducing variance."
+        ],
+        "feedback": {
+          "why": "Ridge adds an L2 penalty, which shrinks all coefficients towards zero and reduces variance.",
+          "confusions": {
+            "lasso": "Lasso uses an L1 penalty and can set some coefficients exactly to zero."
+          }
+        }
+      },
+      {
+        "id": "i-lasso",
+        "term_id": "lasso",
+        "concept": "c-lasso",
+        "definition": "Linear regression that adds an L1 penalty to the loss function, shrinking some coefficients exactly to zero and performing automatic variable selection.",
+        "hints": [
+          "Look for the method with an L1 penalty.",
+          "Which definition shrinks some coefficients exactly to zero and performs automatic variable selection?",
+          "Answer: Lasso Regression. Linear regression with an L1 penalty, shrinking some coefficients exactly to zero."
+        ],
+        "feedback": {
+          "why": "Lasso adds an L1 penalty, which can set some coefficients exactly to zero, so it selects variables automatically.",
+          "confusions": {
+            "ridge": "Ridge keeps every variable; setting coefficients exactly to zero is a lasso feature.",
+            "var_selection": "Variable selection is what the lasso does; the lasso is the method."
+          }
+        }
+      },
+      {
+        "id": "i-l2",
+        "term_id": "l2",
+        "concept": "c-ridge",
+        "definition": "The penalty term \\( \\alpha \\sum_{j=1}^p \\beta_j^2 \\) added in Ridge regression (also called Tikhonov regularisation).",
+        "hints": [
+          "Look for the penalty with squared coefficients.",
+          "Which penalty is \\(\\alpha \\sum_j \\beta_j^2\\)?",
+          "Answer: L2 Penalty. \\(\\alpha \\sum_j \\beta_j^2\\), added in Ridge regression (also called Tikhonov regularisation)."
+        ],
+        "feedback": {
+          "why": "The L2 penalty sums the squared coefficients and is the penalty used in ridge regression.",
+          "confusions": {
+            "l1": "The L1 penalty sums absolute values, not squares.",
+            "ridge": "Ridge is the method; the L2 penalty is the term it adds."
+          }
+        }
+      },
+      {
+        "id": "i-l1",
+        "term_id": "l1",
+        "concept": "c-lasso",
+        "definition": "The penalty term \\( \\alpha \\sum_{j=1}^p |\\beta_j| \\) added in Lasso regression.",
+        "hints": [
+          "Look for the penalty with absolute values.",
+          "Which penalty is \\(\\alpha \\sum_j |\\beta_j|\\)?",
+          "Answer: L1 Penalty. \\(\\alpha \\sum_j |\\beta_j|\\), added in Lasso regression."
+        ],
+        "feedback": {
+          "why": "The L1 penalty sums the absolute values of the coefficients and is the penalty used in lasso regression.",
+          "confusions": {
+            "l2": "The L2 penalty sums squared coefficients.",
+            "lasso": "Lasso is the method; the L1 penalty is the term it adds."
+          }
+        }
+      },
+      {
+        "id": "i-alpha",
+        "term_id": "alpha",
+        "concept": "c-regularisation",
+        "definition": "The tuning parameter \\( \\alpha \\geq 0 \\) that controls the strength of the penalty; larger values produce stronger shrinkage.",
+        "hints": [
+          "Look for the tuning parameter.",
+          "Which definition says larger values produce stronger shrinkage?",
+          "Answer: Regularisation Parameter (\\(\\alpha\\)). The tuning parameter \\(\\alpha \\geq 0\\) controlling the strength of the penalty."
+        ],
+        "feedback": {
+          "why": "\\(\\alpha\\) controls how strongly the penalty shrinks the coefficients; it cannot be negative.",
+          "confusions": {
+            "shrinkage": "Shrinkage is the reduction in the coefficients; \\(\\alpha\\) controls how much shrinkage happens."
+          }
+        }
+      },
+      {
+        "id": "i-shrinkage",
+        "term_id": "shrinkage",
+        "concept": "c-regularisation",
+        "definition": "The reduction in the magnitude of coefficient estimates caused by adding a penalty term to improve out-of-sample prediction.",
+        "hints": [
+          "Look for the definition about the size of the estimates.",
+          "Which definition is the reduction in the magnitude of coefficient estimates?",
+          "Answer: Shrinkage. The reduction in the magnitude of coefficient estimates caused by adding a penalty, to improve out-of-sample prediction."
+        ],
+        "feedback": {
+          "why": "Shrinkage is the reduction in the magnitude of the coefficient estimates caused by the penalty.",
+          "confusions": {
+            "regularisation": "Regularisation is the general technique; shrinkage is its effect on the coefficients."
+          }
+        }
+      },
+      {
+        "id": "i-regularisation",
+        "term_id": "regularisation",
+        "concept": "c-regularisation",
+        "definition": "The general technique of adding a penalty to the ordinary least-squares loss function to prevent overfitting.",
+        "hints": [
+          "Look for the most general definition.",
+          "Which definition is the general technique of adding a penalty to the least-squares loss?",
+          "Answer: Regularisation. Adding a penalty to the ordinary least-squares loss function to prevent overfitting."
+        ],
+        "feedback": {
+          "why": "Regularisation is the general technique; ridge and lasso are particular versions of it.",
+          "confusions": {
+            "shrinkage": "Shrinkage is the effect; regularisation is the technique."
+          }
+        }
+      },
+      {
+        "id": "i-var_selection",
+        "term_id": "var_selection",
+        "concept": "c-lasso",
+        "definition": "The automatic selection of a subset of predictors performed by Lasso (some coefficients are set exactly to zero).",
+        "hints": [
+          "Look for the definition about choosing a subset of predictors.",
+          "Which definition mentions coefficients set exactly to zero?",
+          "Answer: Variable Selection. The automatic selection of a subset of predictors performed by Lasso."
+        ],
+        "feedback": {
+          "why": "Variable selection means keeping only a subset of predictors; the lasso does this automatically by setting some coefficients exactly to zero.",
+          "confusions": {
+            "lasso": "Lasso is the method; variable selection is what it performs.",
+            "ridge": "Ridge retains every variable, so it does not select variables."
+          }
+        }
+      }
+    ]
+  }
+}

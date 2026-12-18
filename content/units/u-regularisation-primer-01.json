@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regularisation-primer-01",
+  "title": "Regularisation: a short primer",
+  "concept": "c-regularisation",
+  "concepts": [
+    "c-regularisation",
+    "c-ridge",
+    "c-lasso",
+    "c-model-selection-cv",
+    "c-error-estimation"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about what adding a penalty might do to the size of the coefficients.",
+    "Ridge and lasso use different penalties. Ask which one can set coefficients exactly to zero.",
+    "Answer: the lasso, which adds an L1 penalty \\(\\lambda \\sum_j |\\beta_j|\\)."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then four short sections: regularisation, ridge, lasso, and choosing the penalty strength.",
+    "on_complete": "Next: the worked example compares the two penalties."
+  },
+  "source_file": "source/quizzes/Lecture3A_quiz1.html",
+  "source_lecture": "3A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the two 3A quizzes. Quiz 1 writes the penalty strength as \\(\\alpha\\) and quiz 2 as \\(\\lambda\\); the primer says so rather than choosing one.",
+    "lecturer_review_flags": [
+      "The two quizzes use different symbols (\\(\\alpha\\) and \\(\\lambda\\)) for the penalty strength. Please say which you want students to use."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "regularisation",
+    "ridge",
+    "lasso",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: what do you think happens to the coefficients of a linear regression if we penalise large coefficients? Would every coefficient be treated the same way?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-regularisation",
+        "heading": "Adding a penalty",
+        "body": "Regularisation is the general technique of adding a penalty to the ordinary least-squares loss function to prevent overfitting. The penalty reduces the magnitude of the coefficient estimates; this is called shrinkage, and it is done to improve out-of-sample prediction.\n\nThe strength of the penalty is controlled by a non-negative tuning parameter, written \\(\\alpha \\geq 0\\) in one matching set and \\(\\lambda\\) in the other. Larger values produce stronger shrinkage.",
+        "key_terms": [
+          "regularisation",
+          "shrinkage",
+          "penalty strength"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-ridge",
+        "heading": "Ridge regression",
+        "body": "Ridge regression is linear regression that adds an L2 penalty to the loss function. The L2 penalty is \\(\\alpha \\sum_{j=1}^p \\beta_j^2\\) (also called Tikhonov regularisation). Ridge shrinks all coefficient estimates towards zero while retaining every variable, which reduces variance.",
+        "key_terms": [
+          "ridge",
+          "L2 penalty"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-lasso",
+        "heading": "Lasso regression",
+        "body": "Lasso regression is linear regression that adds an L1 penalty to the loss function. The L1 penalty is \\(\\alpha \\sum_{j=1}^p |\\beta_j|\\). The lasso drives some coefficient estimates exactly to zero, so it performs automatic variable selection: it selects a subset of predictors.",
+        "key_terms": [
+          "lasso",
+          "L1 penalty",
+          "variable selection"
+        ]
+      },
+      {
+        "id": "s4",
+        "concept": "c-regularisation",
+        "heading": "Choosing the penalty strength",
+        "body": "The optimal value of the penalty strength is chosen by cross-validation. Cross-validation is a resampling technique that divides the training data into folds to select the value of \\(\\lambda\\) giving the lowest prediction error. One performance measure is the mean squared prediction error, \\(\\frac{1}{n} \\sum_{i=1}^n (y_i - \\hat{y}_i)^2\\).",
+        "key_terms": [
+          "cross-validation",
+          "MSPE"
+        ]
+      }
+    ]
+  }
+}

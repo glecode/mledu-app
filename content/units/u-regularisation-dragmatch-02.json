@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regularisation-dragmatch-02",
+  "title": "Regularisation: match the terms (second set)",
+  "concept": "c-regularisation",
+  "concepts": [
+    "c-regularisation",
+    "c-ridge",
+    "c-lasso",
+    "c-model-selection-cv",
+    "c-error-estimation"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-regularisation-dragmatch-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Three terms here are extra and match no definition. Look for key words: 'retaining every variable', 'folds', 'performance measure'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits. The wording differs from the first matching set, and cross-validation and prediction error are added.",
+    "on_complete": "If a term was hard, re-read its section in the primer."
+  },
+  "source_file": "source/quizzes/Lecture3A_quiz2.html",
+  "source_lecture": "3A (quiz 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched. The three distractor terms of quiz 2 (Ordinary Least Squares, Stepwise Selection, Principal Component Regression) are kept.",
+    "lecturer_review_flags": [
+      "Distractor terms are kept as in the source."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "regularisation",
+    "ridge",
+    "lasso",
+    "terminology",
+    "more-practice",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture3A_quiz2.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "ridge",
+        "label": "Ridge Regression",
+        "is_distractor": false
+      },
+      {
+        "id": "lasso",
+        "label": "Lasso Regression",
+        "is_distractor": false
+      },
+      {
+        "id": "l2",
+        "label": "L2 Penalty",
+        "is_distractor": false
+      },
+      {
+        "id": "l1",
+        "label": "L1 Penalty",
+        "is_distractor": false
+      },
+      {
+        "id": "lambda",
+        "label": "Penalty/complexity/regularisation parameter for Ridge or Lasso estimation",
+        "is_distractor": false
+      },
+      {
+        "id": "shrinkage",
+        "label": "Shrinkage",
+        "is_distractor": false
+      },
+      {
+        "id": "cv",
+        "label": "Cross-Validation",
+        "is_distractor": false
+      },
+      {
+        "id": "mspe",
+        "label": "Mean Squared Prediction Error",
+        "is_distractor": false
+      },
+      {
+        "id": "ols",
+        "label": "Ordinary Least Squares",
+        "is_distractor": true
+      },
+      {
+        "id": "stepwise",
+        "label": "Stepwise Selection",
+        "is_distractor": true
+      },
+      {
+        "id": "pcr",
+        "label": "Principal Component Regression",
+        "is_distractor": true
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-ridge",
+        "term_id": "ridge",
+        "concept": "c-ridge",
+        "definition": "A shrinkage method that adds an L2 penalty to the loss function, shrinking all coefficient estimates towards zero while retaining every variable.",
+        "hints": [
+          "Look for the L2 method.",
+          "Which definition shrinks all estimates towards zero while retaining every variable?",
+          "Answer: Ridge Regression. A shrinkage method with an L2 penalty, retaining every variable."
+        ],
+        "feedback": {
+          "why": "Ridge shrinks all coefficients towards zero but keeps every variable in the model.",
+          "confusions": {
+            "lasso": "Lasso can drive some coefficients exactly to zero."
+          }
+        }
+      },
+      {
+        "id": "i-lasso",
+        "term_id": "lasso",
+        "concept": "c-lasso",
+        "definition": "A shrinkage and selection method that adds an L1 penalty to the loss function, driving some coefficient estimates exactly to zero.",
+        "hints": [
+          "Look for the L1 method.",
+          "Which definition is a shrinkage and selection method?",
+          "Answer: Lasso Regression. A shrinkage and selection method with an L1 penalty, driving some coefficients exactly to zero."
+        ],
+        "feedback": {
+          "why": "Lasso both shrinks and selects, because some coefficients become exactly zero.",
+          "confusions": {
+            "ridge": "Ridge shrinks but does not select."
+          }
+        }
+      },
+      {
+        "id": "i-l2",
+        "term_id": "l2",
+        "concept": "c-ridge",
+        "definition": "The penalty term \\( \\lambda \\sum_{j=1}^p \\beta_j^2 \\) added to the residual sum of squares in Ridge regression.",
+        "hints": [
+          "Look for squared coefficients.",
+          "Which penalty is \\(\\lambda \\sum_j \\beta_j^2\\), added to the residual sum of squares in Ridge?",
+          "Answer: L2 Penalty."
+        ],
+        "feedback": {
+          "why": "The L2 penalty is added to the residual sum of squares in ridge regression.",
+          "confusions": {
+            "l1": "The L1 penalty uses absolute values."
+          }
+        }
+      },
+      {
+        "id": "i-l1",
+        "term_id": "l1",
+        "concept": "c-lasso",
+        "definition": "The penalty term \\( \\lambda \\sum_{j=1}^p |\\beta_j| \\) added to the residual sum of squares in Lasso regression.",
+        "hints": [
+          "Look for absolute values.",
+          "Which penalty is \\(\\lambda \\sum_j |\\beta_j|\\), added in Lasso?",
+          "Answer: L1 Penalty."
+        ],
+        "feedback": {
+          "why": "The L1 penalty is added to the residual sum of squares in lasso regression.",
+          "confusions": {
+            "l2": "The L2 penalty uses squared coefficients."
+          }
+        }
+      },
+      {
+        "id": "i-lambda",
+        "term_id": "lambda",
+        "concept": "c-regularisation",
+        "definition": "The non-negative hyperparameter \\( \\lambda \\) that controls the strength of regularisation. Its optimal value is chosen by cross-validation.",
+        "hints": [
+          "Look for the hyperparameter.",
+          "Which definition says its optimal value is chosen by cross-validation?",
+          "Answer: the penalty/complexity/regularisation parameter \\(\\lambda\\)."
+        ],
+        "feedback": {
+          "why": "\\(\\lambda \\geq 0\\) controls the strength of regularisation, and its optimal value is chosen by cross-validation.",
+          "confusions": {
+            "cv": "Cross-validation is the technique used to choose \\(\\lambda\\); it is not \\(\\lambda\\) itself."
+          }
+        }
+      },
+      {
+        "id": "i-shrinkage",
+        "term_id": "shrinkage",
+        "concept": "c-regularisation",
+        "definition": "The reduction in the absolute magnitude of the coefficient estimates caused by adding a penalty to the objective function.",
+        "hints": [
+          "Look for the definition about magnitude.",
+          "Which definition is the reduction in the absolute magnitude of the coefficient estimates?",
+          "Answer: Shrinkage."
+        ],
+        "feedback": {
+          "why": "Shrinkage is the reduction in the absolute magnitude of the coefficient estimates caused by the penalty."
+        }
+      },
+      {
+        "id": "i-cv",
+        "term_id": "cv",
+        "concept": "c-model-selection-cv",
+        "definition": "The resampling technique that divides the training data into folds to select the value of \\( \\lambda \\) giving the lowest prediction error.",
+        "hints": [
+          "Look for the resampling technique.",
+          "Which definition divides the training data into folds to select \\(\\lambda\\)?",
+          "Answer: Cross-Validation."
+        ],
+        "feedback": {
+          "why": "Cross-validation splits the training data into folds and picks the \\(\\lambda\\) with the lowest prediction error.",
+          "confusions": {
+            "lambda": "\\(\\lambda\\) is what cross-validation selects."
+          }
+        }
+      },
+      {
+        "id": "i-mspe",
+        "term_id": "mspe",
+        "concept": "c-error-estimation",
+        "definition": "The performance measure \\( \\frac{1}{n} \\sum_{i=1}^n (y_i - \\hat{y}_i)^2 \\).",
+        "hints": [
+          "Look for the formula.",
+          "Which definition is \\(\\frac{1}{n}\\sum_i (y_i - \\hat y_i)^2\\)?",
+          "Answer: Mean Squared Prediction Error."
+        ],
+        "feedback": {
+          "why": "The mean squared prediction error averages the squared differences between observed and predicted values."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0",
+  "id": "u-nn-layers-dragmatch-01",
+  "title": "Neural network layers, losses and regularisation: match the terms",
+  "concept": "c-nn-layers",
+  "concepts": [
+    "c-nn-layers",
+    "c-nn-losses",
+    "c-nn-regularisation"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-nn-layers-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'probabilities', 'validation error', 'penalty term', 'drops', 'dimensions'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example the first vs second hidden layer).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture8A_quiz1.html",
+  "source_lecture": "8A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "neural-networks",
+    "losses",
+    "regularisation",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture8A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "first-hidden",
+        "label": "First Hidden Layer",
+        "is_distractor": false
+      },
+      {
+        "id": "second-hidden",
+        "label": "Second Hidden Layer",
+        "is_distractor": false
+      },
+      {
+        "id": "softmax",
+        "label": "Softmax Function",
+        "is_distractor": false
+      },
+      {
+        "id": "cross-entropy",
+        "label": "Cross-Entropy Loss",
+        "is_distractor": false
+      },
+      {
+        "id": "early-stopping",
+        "label": "Early Stopping",
+        "is_distractor": false
+      },
+      {
+        "id": "weight-decay",
+        "label": "Weight Decay",
+        "is_distractor": false
+      },
+      {
+        "id": "dropout",
+        "label": "Dropout Learning",
+        "is_distractor": false
+      },
+      {
+        "id": "w1-matrix",
+        "label": "Matrix \\( W_1 \\)",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-first-hidden",
+        "term_id": "first-hidden",
+        "concept": "c-nn-layers",
+        "definition": "Computes \\( K_1 \\) nonlinear activations \\( A_k^{(1)} = g(w_{k0}^{(1)} + \\sum_{j=1}^p w_{kj}^{(1)} X_j) \\) from the input features.",
+        "hints": [
+          "Look for the layer that starts from the input features.",
+          "Which definition computes \\(K_1\\) activations from the input features?",
+          "Answer: First Hidden Layer."
+        ],
+        "feedback": {
+          "why": "The first hidden layer takes the input features and computes \\(K_1\\) nonlinear activations.",
+          "confusions": {
+            "second-hidden": "The second hidden layer takes activations from the first hidden layer, not the input features."
+          }
+        }
+      },
+      {
+        "id": "i-second-hidden",
+        "term_id": "second-hidden",
+        "concept": "c-nn-layers",
+        "definition": "Takes activations from the first hidden layer as inputs to compute further nonlinear transformations \\( A_l^{(2)} \\).",
+        "hints": [
+          "Look for the layer that takes activations as inputs.",
+          "Which definition computes further transformations \\(A_l^{(2)}\\)?",
+          "Answer: Second Hidden Layer."
+        ],
+        "feedback": {
+          "why": "The second hidden layer builds on the first hidden layer's activations.",
+          "confusions": {
+            "first-hidden": "The first hidden layer starts from the input features."
+          }
+        }
+      },
+      {
+        "id": "i-softmax",
+        "term_id": "softmax",
+        "concept": "c-nn-losses",
+        "definition": "Converts output scores \\( Z_m \\) into probabilities: \\( P(Y = m | X) = \\frac{e^{Z_m}}{\\sum_l e^{Z_l}} \\).",
+        "hints": [
+          "Look for probabilities.",
+          "Which definition converts output scores \\(Z_m\\) into probabilities?",
+          "Answer: Softmax Function."
+        ],
+        "feedback": {
+          "why": "Softmax turns output scores into probabilities that can be used for classification.",
+          "confusions": {
+            "cross-entropy": "Cross-entropy is the loss computed from those probabilities."
+          }
+        }
+      },
+      {
+        "id": "i-cross-entropy",
+        "term_id": "cross-entropy",
+        "concept": "c-nn-losses",
+        "definition": "Loss function used for training: \\( R(\\theta) = -\\sum_i \\sum_m y_{im} \\log(f_m(x_i)) \\). Also called negative multinomial log-likelihood.",
+        "hints": [
+          "Look for the loss function.",
+          "Which definition is also called negative multinomial log-likelihood?",
+          "Answer: Cross-Entropy Loss."
+        ],
+        "feedback": {
+          "why": "Cross-entropy is the training loss, \\(-\\sum_i \\sum_m y_{im} \\log(f_m(x_i))\\).",
+          "confusions": {
+            "softmax": "Softmax produces the probabilities; cross-entropy scores them."
+          }
+        }
+      },
+      {
+        "id": "i-early-stopping",
+        "term_id": "early-stopping",
+        "concept": "c-nn-regularisation",
+        "definition": "Stops training early when validation error starts to increase, helping to prevent overfitting.",
+        "hints": [
+          "Look for validation error.",
+          "Which method stops training when validation error starts to increase?",
+          "Answer: Early Stopping."
+        ],
+        "feedback": {
+          "why": "Early stopping ends training once the validation error starts to rise, which helps prevent overfitting."
+        }
+      },
+      {
+        "id": "i-weight-decay",
+        "term_id": "weight-decay",
+        "concept": "c-nn-regularisation",
+        "definition": "Regularisation technique that adds a penalty term \\( \\lambda \\sum_j \\theta_j^2 \\) to the loss function.",
+        "hints": [
+          "Look for a penalty term.",
+          "Which method adds \\(\\lambda \\sum_j \\theta_j^2\\) to the loss?",
+          "Answer: Weight Decay."
+        ],
+        "feedback": {
+          "why": "Weight decay penalises large weights by adding \\(\\lambda \\sum_j \\theta_j^2\\) to the loss.",
+          "confusions": {
+            "dropout": "Dropout sets units to zero rather than adding a penalty."
+          }
+        }
+      },
+      {
+        "id": "i-dropout",
+        "term_id": "dropout",
+        "concept": "c-nn-regularisation",
+        "definition": "Randomly drops (sets to zero) a fraction \\( \\psi \\) of units during training (typically \\( \\psi = 0.5 \\) for hidden layers).",
+        "hints": [
+          "Look for units set to zero.",
+          "Which method randomly drops a fraction \\(\\psi\\) of units during training?",
+          "Answer: Dropout Learning."
+        ],
+        "feedback": {
+          "why": "Dropout randomly sets a fraction of units to zero during training, typically half of the hidden units.",
+          "confusions": {
+            "weight-decay": "Weight decay adds a penalty; it does not drop units."
+          }
+        }
+      },
+      {
+        "id": "i-w1-matrix",
+        "term_id": "w1-matrix",
+        "concept": "c-nn-layers",
+        "definition": "Weight matrix from input layer to first hidden layer. Dimensions: \\( (p+1) \\times K_1 \\).",
+        "hints": [
+          "Look for dimensions.",
+          "Which term is the weight matrix from the input layer to the first hidden layer?",
+          "Answer: Matrix \\(W_1\\)."
+        ],
+        "feedback": {
+          "why": "\\(W_1\\) holds the weights from the input layer to the first hidden layer, with dimensions \\((p+1) \\times K_1\\)."
+        }
+      }
+    ]
+  }
+}

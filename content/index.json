@@ -5,6 +5,22 @@
   "path_base": "Paths are relative to the content root (/workspace/Education/content), so they resolve under a GitHub Pages /<repo>/ subpath.",
   "entries": [
     {
+      "id": "u-backpropagation-jumbledcode-01",
+      "type": "unit",
+      "path": "units/u-backpropagation-jumbledcode-01.json",
+      "title": "Put the gradient descent and backpropagation steps in order",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "status": "approved",
+      "primary_concept": "c-backpropagation",
+      "unit_type": "jumbledcode",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
       "id": "u-bagging-jumbledcode-01",
       "type": "unit",
       "path": "units/u-bagging-jumbledcode-01.json",
@@ -18,6 +34,324 @@
       "unit_type": "jumbledcode",
       "tier": "core",
       "difficulty": 1
+    },
+    {
+      "id": "u-bias-variance-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-bias-variance-dragmatch-01.json",
+      "title": "Bias, variance and prediction error: match the terms",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-bias-variance",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-bias-variance-primer-01",
+      "type": "unit",
+      "path": "units/u-bias-variance-primer-01.json",
+      "title": "Bias, variance and nearest neighbours: a short primer",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation",
+        "c-knn"
+      ],
+      "status": "approved",
+      "primary_concept": "c-bias-variance",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-gradient-descent-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-gradient-descent-dragmatch-01.json",
+      "title": "Gradient descent and backpropagation: match the terms",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "status": "approved",
+      "primary_concept": "c-gradient-descent",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-gradient-descent-primer-01",
+      "type": "unit",
+      "path": "units/u-gradient-descent-primer-01.json",
+      "title": "Gradient descent and backpropagation: a short primer",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "status": "approved",
+      "primary_concept": "c-gradient-descent",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-gradient-descent-workedexample-01",
+      "type": "unit",
+      "path": "units/u-gradient-descent-workedexample-01.json",
+      "title": "Worked example: one gradient descent update",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "status": "approved",
+      "primary_concept": "c-gradient-descent",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-knn-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-knn-dragmatch-01.json",
+      "title": "Nearest neighbours and error: match the terms",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation",
+        "c-knn"
+      ],
+      "status": "approved",
+      "primary_concept": "c-knn",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-knn-workedexample-01",
+      "type": "unit",
+      "path": "units/u-knn-workedexample-01.json",
+      "title": "Worked example: choosing k in nearest neighbours",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation",
+        "c-knn"
+      ],
+      "status": "approved",
+      "primary_concept": "c-knn",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-nn-layers-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-nn-layers-dragmatch-01.json",
+      "title": "Neural network layers, losses and regularisation: match the terms",
+      "concepts": [
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-nn-regularisation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-nn-layers",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-nn-layers-primer-01",
+      "type": "unit",
+      "path": "units/u-nn-layers-primer-01.json",
+      "title": "Neural network layers, losses and regularisation: a short primer",
+      "concepts": [
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-nn-regularisation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-nn-layers",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-nn-layers-workedexample-01",
+      "type": "unit",
+      "path": "units/u-nn-layers-workedexample-01.json",
+      "title": "Worked example: softmax probabilities and regularisation",
+      "concepts": [
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-nn-regularisation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-nn-losses",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-pca-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-pca-dragmatch-01.json",
+      "title": "Dimensionality reduction: match the terms",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr"
+      ],
+      "status": "approved",
+      "primary_concept": "c-pca",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-pca-dragmatch-02",
+      "type": "unit",
+      "path": "units/u-pca-dragmatch-02.json",
+      "title": "Dimensionality reduction: match the terms (second set)",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr",
+        "c-bias-variance",
+        "c-model-selection-cv"
+      ],
+      "status": "approved",
+      "primary_concept": "c-pca",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-pca-primer-01",
+      "type": "unit",
+      "path": "units/u-pca-primer-01.json",
+      "title": "Dimensionality reduction: a short primer",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr",
+        "c-bias-variance",
+        "c-model-selection-cv"
+      ],
+      "status": "approved",
+      "primary_concept": "c-pca",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-pca-workedexample-01",
+      "type": "unit",
+      "path": "units/u-pca-workedexample-01.json",
+      "title": "Worked example: from many predictors to principal component regression",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr",
+        "c-bias-variance",
+        "c-model-selection-cv"
+      ],
+      "status": "approved",
+      "primary_concept": "c-pcr",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-pcr-jumbledcode-01",
+      "type": "unit",
+      "path": "units/u-pcr-jumbledcode-01.json",
+      "title": "Put the principal component regression steps in order",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr",
+        "c-bias-variance",
+        "c-model-selection-cv"
+      ],
+      "status": "approved",
+      "primary_concept": "c-pcr",
+      "unit_type": "jumbledcode",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-post-double-lasso-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-post-double-lasso-dragmatch-01.json",
+      "title": "Post-double lasso: match the terms",
+      "concepts": [
+        "c-post-double-lasso"
+      ],
+      "status": "approved",
+      "primary_concept": "c-post-double-lasso",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-post-double-lasso-jumbledcode-01",
+      "type": "unit",
+      "path": "units/u-post-double-lasso-jumbledcode-01.json",
+      "title": "Put the post-double lasso procedure in order",
+      "concepts": [
+        "c-post-double-lasso"
+      ],
+      "status": "approved",
+      "primary_concept": "c-post-double-lasso",
+      "unit_type": "jumbledcode",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-post-double-lasso-primer-01",
+      "type": "unit",
+      "path": "units/u-post-double-lasso-primer-01.json",
+      "title": "Post-double lasso: a short primer",
+      "concepts": [
+        "c-post-double-lasso"
+      ],
+      "status": "approved",
+      "primary_concept": "c-post-double-lasso",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-post-double-lasso-workedexample-01",
+      "type": "unit",
+      "path": "units/u-post-double-lasso-workedexample-01.json",
+      "title": "Worked example: the post-double lasso procedure",
+      "concepts": [
+        "c-post-double-lasso"
+      ],
+      "status": "approved",
+      "primary_concept": "c-post-double-lasso",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-random-forests-jumbledcode-01",
+      "type": "unit",
+      "path": "units/u-random-forests-jumbledcode-01.json",
+      "title": "Put the random forest procedure in order",
+      "concepts": [
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "approved",
+      "primary_concept": "c-random-forests",
+      "unit_type": "jumbledcode",
+      "tier": "core",
+      "difficulty": 2
     },
     {
       "id": "u-random-forests-notebook-01",
@@ -68,6 +402,22 @@
       "difficulty": 2
     },
     {
+      "id": "u-regression-trees-dragmatch-02",
+      "type": "unit",
+      "path": "units/u-regression-trees-dragmatch-02.json",
+      "title": "Trees and ensembles: match the terms (second set)",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "approved",
+      "primary_concept": "c-regression-trees",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
       "id": "u-regression-trees-primer-01",
       "type": "unit",
       "path": "units/u-regression-trees-primer-01.json",
@@ -82,6 +432,243 @@
       "unit_type": "primer",
       "tier": "core",
       "difficulty": 1
+    },
+    {
+      "id": "u-regularisation-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-regularisation-dragmatch-01.json",
+      "title": "Regularisation: match the terms",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso"
+      ],
+      "status": "approved",
+      "primary_concept": "c-regularisation",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-regularisation-dragmatch-02",
+      "type": "unit",
+      "path": "units/u-regularisation-dragmatch-02.json",
+      "title": "Regularisation: match the terms (second set)",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso",
+        "c-model-selection-cv",
+        "c-error-estimation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-regularisation",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-regularisation-primer-01",
+      "type": "unit",
+      "path": "units/u-regularisation-primer-01.json",
+      "title": "Regularisation: a short primer",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso",
+        "c-model-selection-cv",
+        "c-error-estimation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-regularisation",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-regularisation-workedexample-01",
+      "type": "unit",
+      "path": "units/u-regularisation-workedexample-01.json",
+      "title": "Worked example: ridge and lasso penalties",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso",
+        "c-model-selection-cv",
+        "c-error-estimation"
+      ],
+      "status": "approved",
+      "primary_concept": "c-regularisation",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-sgd-variants-dragmatch-01",
+      "type": "unit",
+      "path": "units/u-sgd-variants-dragmatch-01.json",
+      "title": "Gradient descent variants: match the terms",
+      "concepts": [
+        "c-gradient-descent",
+        "c-sgd-variants"
+      ],
+      "status": "approved",
+      "primary_concept": "c-sgd-variants",
+      "unit_type": "dragmatch",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "u-sgd-variants-primer-01",
+      "type": "unit",
+      "path": "units/u-sgd-variants-primer-01.json",
+      "title": "Gradient descent variants: a short primer",
+      "concepts": [
+        "c-gradient-descent",
+        "c-sgd-variants"
+      ],
+      "status": "approved",
+      "primary_concept": "c-sgd-variants",
+      "unit_type": "primer",
+      "tier": "core",
+      "difficulty": 1
+    },
+    {
+      "id": "u-sgd-variants-workedexample-01",
+      "type": "unit",
+      "path": "units/u-sgd-variants-workedexample-01.json",
+      "title": "Worked example: updates per epoch",
+      "concepts": [
+        "c-gradient-descent",
+        "c-sgd-variants"
+      ],
+      "status": "approved",
+      "primary_concept": "c-sgd-variants",
+      "unit_type": "workedexample",
+      "tier": "core",
+      "difficulty": 2
+    },
+    {
+      "id": "mp-bias-variance-knn",
+      "type": "path",
+      "path": "paths/mp-bias-variance-knn.json",
+      "title": "Bias, variance and nearest neighbours",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation",
+        "c-knn"
+      ],
+      "status": "approved",
+      "units": [
+        "u-bias-variance-primer-01",
+        "u-knn-workedexample-01",
+        "u-bias-variance-dragmatch-01",
+        "u-knn-dragmatch-01"
+      ],
+      "diagnostic": "diagnostics/dg-bias-variance-knn.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-dimensionality-reduction",
+      "type": "path",
+      "path": "paths/mp-dimensionality-reduction.json",
+      "title": "Dimensionality reduction: principal components and PCR",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr",
+        "c-bias-variance",
+        "c-model-selection-cv"
+      ],
+      "status": "approved",
+      "units": [
+        "u-pca-primer-01",
+        "u-pca-workedexample-01",
+        "u-pca-dragmatch-01",
+        "u-pca-dragmatch-02",
+        "u-pcr-jumbledcode-01"
+      ],
+      "diagnostic": "diagnostics/dg-dimensionality-reduction.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-gradient-descent-backprop",
+      "type": "path",
+      "path": "paths/mp-gradient-descent-backprop.json",
+      "title": "Gradient descent and backpropagation",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "status": "approved",
+      "units": [
+        "u-gradient-descent-primer-01",
+        "u-gradient-descent-workedexample-01",
+        "u-gradient-descent-dragmatch-01",
+        "u-backpropagation-jumbledcode-01"
+      ],
+      "diagnostic": "diagnostics/dg-gradient-descent-backprop.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-nn-layers-losses",
+      "type": "path",
+      "path": "paths/mp-nn-layers-losses.json",
+      "title": "Neural network layers, losses and regularisation",
+      "concepts": [
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-nn-regularisation"
+      ],
+      "status": "approved",
+      "units": [
+        "u-nn-layers-primer-01",
+        "u-nn-layers-workedexample-01",
+        "u-nn-layers-dragmatch-01"
+      ],
+      "diagnostic": "diagnostics/dg-nn-layers-losses.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-post-double-lasso",
+      "type": "path",
+      "path": "paths/mp-post-double-lasso.json",
+      "title": "Post-double lasso",
+      "concepts": [
+        "c-post-double-lasso"
+      ],
+      "status": "approved",
+      "units": [
+        "u-post-double-lasso-primer-01",
+        "u-post-double-lasso-workedexample-01",
+        "u-post-double-lasso-dragmatch-01",
+        "u-post-double-lasso-jumbledcode-01"
+      ],
+      "diagnostic": "diagnostics/dg-post-double-lasso.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-regularisation",
+      "type": "path",
+      "path": "paths/mp-regularisation.json",
+      "title": "Regularisation: ridge and lasso",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso",
+        "c-model-selection-cv",
+        "c-error-estimation"
+      ],
+      "status": "approved",
+      "units": [
+        "u-regularisation-primer-01",
+        "u-regularisation-workedexample-01",
+        "u-regularisation-dragmatch-01",
+        "u-regularisation-dragmatch-02"
+      ],
+      "diagnostic": "diagnostics/dg-regularisation.json",
+      "survey": "surveys/sv-session-v1.json"
     },
     {
       "id": "mp-sample-week",
@@ -103,6 +690,123 @@
       ],
       "diagnostic": "diagnostics/dg-trees-ensembles-poc.json",
       "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-sgd-variants",
+      "type": "path",
+      "path": "paths/mp-sgd-variants.json",
+      "title": "Gradient descent variants: batch, mini-batch and stochastic",
+      "concepts": [
+        "c-gradient-descent",
+        "c-sgd-variants"
+      ],
+      "status": "approved",
+      "units": [
+        "u-sgd-variants-primer-01",
+        "u-sgd-variants-workedexample-01",
+        "u-sgd-variants-dragmatch-01"
+      ],
+      "diagnostic": "diagnostics/dg-sgd-variants.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "mp-trees-ensembles-more-practice",
+      "type": "path",
+      "path": "paths/mp-trees-ensembles-more-practice.json",
+      "title": "Trees and ensembles: more practice",
+      "concepts": [
+        "c-regression-trees",
+        "c-bagging",
+        "c-random-forests"
+      ],
+      "status": "approved",
+      "units": [
+        "u-regression-trees-dragmatch-02",
+        "u-random-forests-jumbledcode-01"
+      ],
+      "diagnostic": "diagnostics/dg-trees-ensembles-poc.json",
+      "survey": "surveys/sv-session-v1.json"
+    },
+    {
+      "id": "dg-bias-variance-knn",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-bias-variance-knn.json",
+      "title": "Bias, variance and nearest neighbours: optional concept check",
+      "concepts": [
+        "c-bias-variance",
+        "c-error-estimation",
+        "c-knn"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "dg-dimensionality-reduction",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-dimensionality-reduction.json",
+      "title": "Dimensionality reduction: optional concept check",
+      "concepts": [
+        "c-high-dimensionality",
+        "c-pca",
+        "c-pcr"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "dg-gradient-descent-backprop",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-gradient-descent-backprop.json",
+      "title": "Gradient descent and backpropagation: optional concept check",
+      "concepts": [
+        "c-gradient-descent",
+        "c-backpropagation",
+        "c-nn-layers"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "dg-nn-layers-losses",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-nn-layers-losses.json",
+      "title": "Neural network layers, losses and regularisation: optional concept check",
+      "concepts": [
+        "c-nn-layers",
+        "c-nn-losses",
+        "c-nn-regularisation"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "dg-post-double-lasso",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-post-double-lasso.json",
+      "title": "Post-double lasso: optional concept check",
+      "concepts": [
+        "c-post-double-lasso"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "dg-regularisation",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-regularisation.json",
+      "title": "Regularisation: optional concept check",
+      "concepts": [
+        "c-regularisation",
+        "c-ridge",
+        "c-lasso"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "dg-sgd-variants",
+      "type": "diagnostic",
+      "path": "diagnostics/dg-sgd-variants.json",
+      "title": "Gradient descent variants: optional concept check",
+      "concepts": [
+        "c-gradient-descent",
+        "c-sgd-variants"
+      ],
+      "status": "approved"
     },
     {
       "id": "dg-trees-ensembles-poc",

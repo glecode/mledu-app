@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "id": "u-sgd-variants-dragmatch-01",
+  "title": "Gradient descent variants: match the terms",
+  "concept": "c-sgd-variants",
+  "concepts": [
+    "c-gradient-descent",
+    "c-sgd-variants"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-gradient-descent"
+  ],
+  "prerequisite_units": [
+    "u-sgd-variants-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: 'all', 'small random subset', 'batch size is 1', 'complete pass'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example mini-batch vs SGD).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture9A_quiz1.html",
+  "source_lecture": "9A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched. The <strong> tags around 'all' are removed, and $$ ... $$ is written as \\[ ... \\]."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "sgd",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture9A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "batch_gd",
+        "label": "Gradient Descent (original version - sometimes called Batch Gradient Descent)",
+        "is_distractor": false
+      },
+      {
+        "id": "mini_batch_gd",
+        "label": "Mini-Batch Gradient Descent",
+        "is_distractor": false
+      },
+      {
+        "id": "sgd",
+        "label": "Stochastic Gradient Descent (SGD)",
+        "is_distractor": false
+      },
+      {
+        "id": "epoch",
+        "label": "Epoch",
+        "is_distractor": false
+      },
+      {
+        "id": "learning_schedule",
+        "label": "Learning Schedule",
+        "is_distractor": false
+      },
+      {
+        "id": "learning_rate",
+        "label": "Learning Rate",
+        "is_distractor": false
+      },
+      {
+        "id": "gradient_update",
+        "label": "Gradient Descent weight updating",
+        "is_distractor": false
+      },
+      {
+        "id": "noisy_benefit",
+        "label": "Benefit of Noisy Updates",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-batch_gd",
+        "term_id": "batch_gd",
+        "concept": "c-sgd-variants",
+        "definition": "Computes the gradient using all training observations before making a single parameter update.",
+        "hints": [
+          "Look for the version that uses everything.",
+          "Which definition uses all training observations before a single update?",
+          "Answer: Gradient Descent (original version, sometimes called Batch Gradient Descent)."
+        ],
+        "feedback": {
+          "why": "Batch gradient descent computes the gradient from all training observations before one update.",
+          "confusions": {
+            "mini_batch_gd": "Mini-batch uses a small random subset."
+          }
+        }
+      },
+      {
+        "id": "i-mini_batch_gd",
+        "term_id": "mini_batch_gd",
+        "concept": "c-sgd-variants",
+        "definition": "Computes the gradient and updates parameters using a small random subset of the training data at each step.",
+        "hints": [
+          "Look for a subset.",
+          "Which definition uses a small random subset at each step?",
+          "Answer: Mini-Batch Gradient Descent."
+        ],
+        "feedback": {
+          "why": "Mini-batch gradient descent updates using a small random subset of the training data.",
+          "confusions": {
+            "sgd": "SGD is the special case with batch size 1."
+          }
+        }
+      },
+      {
+        "id": "i-sgd",
+        "term_id": "sgd",
+        "concept": "c-sgd-variants",
+        "definition": "Special case of mini-batch gradient descent where the batch size is 1 (each update uses a single training observation).",
+        "hints": [
+          "Look for batch size 1.",
+          "Which definition uses a single training observation per update?",
+          "Answer: Stochastic Gradient Descent (SGD)."
+        ],
+        "feedback": {
+          "why": "SGD is mini-batch gradient descent with batch size 1.",
+          "confusions": {
+            "mini_batch_gd": "Mini-batch usually uses more than one observation."
+          }
+        }
+      },
+      {
+        "id": "i-epoch",
+        "term_id": "epoch",
+        "concept": "c-sgd-variants",
+        "definition": "One complete pass through the entire training dataset, during which every mini-batch has been used exactly once.",
+        "hints": [
+          "Look for a complete pass.",
+          "Which definition says every mini-batch has been used exactly once?",
+          "Answer: Epoch."
+        ],
+        "feedback": {
+          "why": "An epoch is one complete pass through the training dataset."
+        }
+      },
+      {
+        "id": "i-learning_schedule",
+        "term_id": "learning_schedule",
+        "concept": "c-sgd-variants",
+        "definition": "A strategy in which the learning rate is reduced over epochs (or iterations) to help the algorithm converge more effectively.",
+        "hints": [
+          "Look for a strategy over epochs.",
+          "Which definition reduces the learning rate over epochs or iterations?",
+          "Answer: Learning Schedule."
+        ],
+        "feedback": {
+          "why": "A learning schedule reduces the learning rate over time to help convergence.",
+          "confusions": {
+            "learning_rate": "The learning rate is the step size; the schedule changes it over time."
+          }
+        }
+      },
+      {
+        "id": "i-learning_rate",
+        "term_id": "learning_rate",
+        "concept": "c-gradient-descent",
+        "definition": "The hyperparameter that controls the size of the step taken when moving parameters in the opposite direction of the gradient.",
+        "hints": [
+          "Look for step size.",
+          "Which hyperparameter controls the size of the step?",
+          "Answer: Learning Rate."
+        ],
+        "feedback": {
+          "why": "The learning rate controls how big each step is.",
+          "confusions": {
+            "learning_schedule": "The schedule is a strategy for reducing the learning rate."
+          }
+        }
+      },
+      {
+        "id": "i-gradient_update",
+        "term_id": "gradient_update",
+        "concept": "c-gradient-descent",
+        "definition": "\\[\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\]",
+        "hints": [
+          "Look for the update formula.",
+          "Which definition is \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\)?",
+          "Answer: Gradient Descent weight updating."
+        ],
+        "feedback": {
+          "why": "The update subtracts \\(\\rho\\) times the gradient from the current parameters."
+        }
+      },
+      {
+        "id": "i-noisy_benefit",
+        "term_id": "noisy_benefit",
+        "concept": "c-sgd-variants",
+        "definition": "The randomness in mini-batch/SGD updates can help the optimisation process escape poor local minima and flat plateaus.",
+        "hints": [
+          "Look for randomness.",
+          "Which definition says randomness can help escape poor local minima and flat plateaus?",
+          "Answer: Benefit of Noisy Updates."
+        ],
+        "feedback": {
+          "why": "Noisy updates from mini-batches or single observations can help the optimisation escape poor local minima and flat plateaus."
+        }
+      }
+    ]
+  }
+}

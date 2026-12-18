@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "id": "u-sgd-variants-workedexample-01",
+  "title": "Worked example: updates per epoch",
+  "concept": "c-sgd-variants",
+  "concepts": [
+    "c-gradient-descent",
+    "c-sgd-variants"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-gradient-descent"
+  ],
+  "prerequisite_units": [
+    "u-sgd-variants-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself: how many updates does batch gradient descent make in one epoch?",
+    "Count how many mini-batches fit into the training set.",
+    "Open the working for that step; it shows the calculation next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture9A_quiz1.html",
+  "source_lecture": "9A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the definitions in the 9A quiz. The numbers (n = 1000 observations, mini-batch size 100) are invented only to illustrate the definitions of batch, mini-batch, SGD and epoch; they are not data. Counting updates per epoch follows from the definition of an epoch as one pass in which every mini-batch is used exactly once.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep or replace."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "sgd",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: with 1000 training observations, how many parameter updates does SGD make in one epoch?",
+    "scenario": "Compare batch, mini-batch and stochastic gradient descent on a made-up training set. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-sgd-variants",
+        "heading": "Batch gradient descent",
+        "explanation": "Suppose there are \\(n = 1000\\) training observations. Batch gradient descent uses all of them to compute the gradient before making a single update. So one epoch has one update.",
+        "working": "\\[ \\text{updates per epoch} = 1 \\]",
+        "source_ref": "9A quiz 1: batch_gd, epoch"
+      },
+      {
+        "id": "st2",
+        "concept": "c-sgd-variants",
+        "heading": "Mini-batch gradient descent",
+        "explanation": "With mini-batches of 100 observations, the 1000 observations form 10 mini-batches. Each mini-batch gives one update, and in one epoch every mini-batch is used exactly once.",
+        "working": "\\[ \\frac{1000}{100} = 10 \\text{ updates per epoch} \\]",
+        "source_ref": "9A quiz 1: mini_batch_gd, epoch"
+      },
+      {
+        "id": "st3",
+        "concept": "c-sgd-variants",
+        "heading": "Stochastic gradient descent",
+        "explanation": "SGD is mini-batch gradient descent with batch size 1, so each update uses a single observation. One epoch then has 1000 updates.",
+        "working": "\\[ \\text{updates per epoch} = 1000 \\]",
+        "source_ref": "9A quiz 1: sgd"
+      },
+      {
+        "id": "st4",
+        "concept": "c-sgd-variants",
+        "heading": "Noisy updates",
+        "explanation": "Mini-batch and SGD gradients are computed from subsets, so the updates are noisy. This randomness can help escape poor local minima and flat plateaus.",
+        "working": "",
+        "source_ref": "9A quiz 1: noisy_benefit"
+      },
+      {
+        "id": "st5",
+        "concept": "c-gradient-descent",
+        "heading": "Learning rate and schedule",
+        "explanation": "Each update moves the parameters in the opposite direction of the gradient, with step size set by the learning rate. A learning schedule reduces the learning rate over epochs or iterations to help convergence.",
+        "working": "\\[ \\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m) \\]",
+        "source_ref": "9A quiz 1: learning_rate, learning_schedule, gradient_update"
+      }
+    ]
+  }
+}

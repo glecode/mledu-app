@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "id": "u-backpropagation-jumbledcode-01",
+  "title": "Put the gradient descent and backpropagation steps in order",
+  "concept": "c-backpropagation",
+  "concepts": [
+    "c-gradient-descent",
+    "c-backpropagation",
+    "c-nn-layers"
+  ],
+  "type": "jumbledcode",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-gradient-descent",
+    "c-nn-layers"
+  ],
+  "prerequisite_units": [
+    "u-gradient-descent-workedexample-01"
+  ],
+  "hints": [
+    "Think about what must be computed before the error is known.",
+    "The hidden-unit input comes before the activation, and the error is propagated backwards before the parameters are updated.",
+    "Answer: compute \\(z_{ik}\\), apply the activation, find the error term, back-propagate it with the chain rule to get the gradients, then update with \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\)."
+  ],
+  "feedback": {
+    "summary": "The order follows the definitions: forward through the hidden units, then the error backwards, then the update.",
+    "on_complete": "Check any line you placed wrongly against the primer."
+  },
+  "source_file": "source/quizzes/Lecture7A_quiz1.html",
+  "source_lecture": "7A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Ordering exercise assembled from the 7A quiz definitions. The quiz does not state the training loop as a sequence; the order follows from the definitions (z_ik is the input to the activation; backpropagation propagates the prediction error backwards to compute gradients; gradient descent then updates parameters using the gradient).",
+    "lecturer_review_flags": [
+      "Please confirm the order, in particular that computing the error term comes after the forward pass."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "gradient-descent",
+    "backpropagation",
+    "ordering"
+  ],
+  "content": {
+    "language": "pseudocode",
+    "instructions": "Drag the lines into the right order (or tap a line, then tap its position). The first line is given.",
+    "lines": [
+      {
+        "id": "l1",
+        "text": "compute the hidden-unit input \\(z_{ik} = w_{k0} + \\sum_{j=1}^p w_{kj} x_{ij}\\)",
+        "indent": 0,
+        "concept": "c-nn-layers",
+        "why_here": "\\(z_{ik}\\) is the input to the activation function, so it comes first."
+      },
+      {
+        "id": "l2",
+        "text": "apply the activation function \\(g(\\cdot)\\) to the hidden-unit input",
+        "indent": 0,
+        "concept": "c-nn-layers",
+        "why_here": "The activation is applied to \\(z_{ik}\\)."
+      },
+      {
+        "id": "l3",
+        "text": "compute the error term, the residual \\((y_i - f_\\theta(x_i))\\)",
+        "indent": 0,
+        "concept": "c-backpropagation",
+        "why_here": "The prediction error is known once the network output has been computed."
+      },
+      {
+        "id": "l4",
+        "text": "back-propagate the error term, using the chain rule, to get the gradients for all weights",
+        "indent": 0,
+        "concept": "c-backpropagation",
+        "why_here": "Backpropagation propagates the prediction error backwards."
+      },
+      {
+        "id": "l5",
+        "text": "update the parameters: \\(\\theta^{m+1} \\leftarrow \\theta^m - \\rho \\nabla R(\\theta^m)\\)",
+        "indent": 0,
+        "concept": "c-gradient-descent",
+        "why_here": "The update needs the gradient, so it comes after backpropagation."
+      }
+    ],
+    "solution": [
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "explanation": "The forward pass computes hidden-unit inputs and applies the activation. The error term is then propagated backwards with the chain rule to get the gradients, and gradient descent updates the parameters by subtracting \\(\\rho\\) times the gradient.",
+    "fixed_lines": [
+      {
+        "text": "Input: current parameters \\(\\theta^m\\), learning rate \\(\\rho\\), an observation \\((x_i, y_i)\\)",
+        "indent": 0,
+        "position": "first"
+      }
+    ]
+  }
+}

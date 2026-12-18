@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "id": "u-pca-dragmatch-02",
+  "title": "Dimensionality reduction: match the terms (second set)",
+  "concept": "c-pca",
+  "concepts": [
+    "c-high-dimensionality",
+    "c-pca",
+    "c-pcr",
+    "c-bias-variance",
+    "c-model-selection-cv"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-high-dimensionality"
+  ],
+  "prerequisite_units": [
+    "u-pca-dragmatch-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Three terms here are extra and match no definition. Look for key words: 'relative to the sample size', 'fraction', 'uncorrelated', 'tradeoff'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits. The wording differs from the first matching set, so this is a fresh retrieval.",
+    "on_complete": "If a term was hard, re-read its section in the primer."
+  },
+  "source_file": "source/quizzes/Lecture2A_quiz2.html",
+  "source_lecture": "2A (quiz 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched. The three distractor terms of quiz 2 (Dimension Reduction, Principal Component Regression (PCR), Loadings) are kept.",
+    "lecturer_review_flags": [
+      "Distractor terms are kept as in the source."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "dimensionality-reduction",
+    "pca",
+    "pcr",
+    "terminology",
+    "more-practice",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture2A_quiz2.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "high_dimensional",
+        "label": "High-dimensional data",
+        "is_distractor": false
+      },
+      {
+        "id": "pve",
+        "label": "Proportion of Variance Explained",
+        "is_distractor": false
+      },
+      {
+        "id": "cumulative_pve",
+        "label": "Cumulative PVE",
+        "is_distractor": false
+      },
+      {
+        "id": "orthogonality",
+        "label": "Orthogonality of principal components",
+        "is_distractor": false
+      },
+      {
+        "id": "derived_predictors",
+        "label": "Derived predictors in PCR",
+        "is_distractor": false
+      },
+      {
+        "id": "bias_variance",
+        "label": "Bias-variance",
+        "is_distractor": false
+      },
+      {
+        "id": "choosing_M",
+        "label": "Choosing M",
+        "is_distractor": false
+      },
+      {
+        "id": "dimension_reduction",
+        "label": "Dimension Reduction",
+        "is_distractor": true
+      },
+      {
+        "id": "pcr",
+        "label": "Principal Component Regression (PCR)",
+        "is_distractor": true
+      },
+      {
+        "id": "loadings",
+        "label": "Loadings",
+        "is_distractor": true
+      }
+    ],
+    "max_score": 7,
+    "items": [
+      {
+        "id": "i-high_dimensional",
+        "term_id": "high_dimensional",
+        "concept": "c-high-dimensionality",
+        "definition": "When the number of predictors p is large relative to the sample size n, increasing the risk of overfitting.",
+        "hints": [
+          "Look for the definition that compares \\(p\\) with \\(n\\).",
+          "Which definition says \\(p\\) is large relative to the sample size \\(n\\)?",
+          "Answer: High-dimensional data. When the number of predictors \\(p\\) is large relative to the sample size \\(n\\), increasing the risk of overfitting."
+        ],
+        "feedback": {
+          "why": "High-dimensional data means \\(p\\) is large relative to \\(n\\), which increases the risk of overfitting."
+        }
+      },
+      {
+        "id": "i-pve",
+        "term_id": "pve",
+        "concept": "c-pca",
+        "definition": "The fraction of total variance in the predictors that is captured by the m-th principal component.",
+        "hints": [
+          "Look for the definition about one component.",
+          "Which definition is the fraction of total variance captured by the \\(m\\)-th component?",
+          "Answer: Proportion of Variance Explained. The fraction of total variance in the predictors captured by the \\(m\\)-th principal component."
+        ],
+        "feedback": {
+          "why": "The proportion of variance explained measures how much of the total variance in the predictors one component captures.",
+          "confusions": {
+            "cumulative_pve": "Cumulative PVE adds up the shares of the first \\(M\\) components; PVE is for one component."
+          }
+        }
+      },
+      {
+        "id": "i-cumulative_pve",
+        "term_id": "cumulative_pve",
+        "concept": "c-pca",
+        "definition": "The total proportion of variance explained by the first M principal components combined.",
+        "hints": [
+          "Look for the definition about several components combined.",
+          "Which definition is the total proportion explained by the first \\(M\\) components combined?",
+          "Answer: Cumulative PVE. The total proportion of variance explained by the first \\(M\\) principal components combined."
+        ],
+        "feedback": {
+          "why": "Cumulative PVE adds the variance shares of the first \\(M\\) components.",
+          "confusions": {
+            "pve": "PVE is the share of a single component."
+          }
+        }
+      },
+      {
+        "id": "i-orthogonality",
+        "term_id": "orthogonality",
+        "concept": "c-pca",
+        "definition": "The constraint that each new principal component must be uncorrelated with all previous components.",
+        "hints": [
+          "Look for the constraint on new components.",
+          "Which definition says each new component must be uncorrelated with all previous components?",
+          "Answer: Orthogonality of principal components. Each new principal component must be uncorrelated with all previous components."
+        ],
+        "feedback": {
+          "why": "Orthogonality means each new component is uncorrelated with all earlier ones, so it captures a different direction."
+        }
+      },
+      {
+        "id": "i-derived_predictors",
+        "term_id": "derived_predictors",
+        "concept": "c-pcr",
+        "definition": "The principal components \\( Z_1, Z_2, \\dots, Z_M \\) that are used as predictors in PCR instead of the original variables.",
+        "hints": [
+          "Look for the definition that names \\(Z_1, \\dots, Z_M\\).",
+          "Which definition says the principal components are used as predictors in PCR instead of the original variables?",
+          "Answer: Derived predictors in PCR. The principal components \\(Z_1, \\dots, Z_M\\) used as predictors in PCR instead of the original variables."
+        ],
+        "feedback": {
+          "why": "In PCR the principal components are derived predictors: new predictors built from the original variables.",
+          "confusions": {
+            "pcr": "PCR is the regression itself; the derived predictors are its inputs."
+          }
+        }
+      },
+      {
+        "id": "i-bias_variance",
+        "term_id": "bias_variance",
+        "concept": "c-bias-variance",
+        "definition": "The tradeoff involved when choosing how many principal components M to retain in PCR.",
+        "hints": [
+          "Look for the definition that names a tradeoff.",
+          "Which definition is the tradeoff involved in choosing how many components \\(M\\) to retain?",
+          "Answer: Bias-variance. The tradeoff involved when choosing how many principal components \\(M\\) to retain in PCR."
+        ],
+        "feedback": {
+          "why": "Choosing \\(M\\) in PCR involves a bias-variance tradeoff.",
+          "confusions": {
+            "choosing_M": "Choosing M is the decision; the bias-variance tradeoff is what that decision involves."
+          }
+        }
+      },
+      {
+        "id": "i-choosing_M",
+        "term_id": "choosing_M",
+        "concept": "c-model-selection-cv",
+        "definition": "Deciding how many principal components to include in PCR.",
+        "hints": [
+          "Look for the definition that describes a decision.",
+          "Which definition is 'deciding how many principal components to include in PCR'?",
+          "Answer: Choosing M. Deciding how many principal components to include in PCR."
+        ],
+        "feedback": {
+          "why": "Choosing \\(M\\) is the decision of how many principal components to include in PCR.",
+          "confusions": {
+            "bias_variance": "The bias-variance tradeoff is involved in choosing M; it is not the decision itself."
+          }
+        }
+      }
+    ]
+  }
+}

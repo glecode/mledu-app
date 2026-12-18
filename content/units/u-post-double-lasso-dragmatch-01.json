@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "id": "u-post-double-lasso-dragmatch-01",
+  "title": "Post-double lasso: match the terms",
+  "concept": "c-post-double-lasso",
+  "concepts": [
+    "c-post-double-lasso"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-lasso"
+  ],
+  "prerequisite_units": [
+    "u-post-double-lasso-primer-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Look for key words: '\\(\\hat I_3\\)', 'step 1', 'step 2', 'union', '\\(N(0,1)\\)'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example the two lasso selections).",
+    "on_complete": "Check the items you got wrong against the primer section for that concept."
+  },
+  "source_file": "source/quizzes/Lecture6A_quiz1.html",
+  "source_lecture": "6A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched."
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "post-double-lasso",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture6A_quiz1.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "post_double_lasso",
+        "label": "Post-double Lasso estimator",
+        "is_distractor": false
+      },
+      {
+        "id": "rigorous_lasso",
+        "label": "Rigorous Lasso",
+        "is_distractor": false
+      },
+      {
+        "id": "amelioration_set",
+        "label": "Amelioration set",
+        "is_distractor": false
+      },
+      {
+        "id": "structural_model",
+        "label": "BCH structural model",
+        "is_distractor": false
+      },
+      {
+        "id": "polynomial_approx",
+        "label": "Polynomial approximation",
+        "is_distractor": false
+      },
+      {
+        "id": "lasso_on_d",
+        "label": "Lasso selection on \\(d_i\\)",
+        "is_distractor": false
+      },
+      {
+        "id": "lasso_on_y",
+        "label": "Lasso selection on \\(y_i\\)",
+        "is_distractor": false
+      },
+      {
+        "id": "test_statistic",
+        "label": "Test statistic for \\(\\alpha_0\\)",
+        "is_distractor": false
+      }
+    ],
+    "max_score": 8,
+    "items": [
+      {
+        "id": "i-post_double_lasso",
+        "term_id": "post_double_lasso",
+        "concept": "c-post-double-lasso",
+        "definition": "OLS of \\(y_i\\) on \\(d_i\\) and the union of the two Lasso-selected sets of controls (plus the amelioration set).",
+        "hints": [
+          "Look for the final regression.",
+          "Which definition is OLS of \\(y_i\\) on \\(d_i\\) and the union of the selected controls?",
+          "Answer: Post-double Lasso estimator."
+        ],
+        "feedback": {
+          "why": "The estimator is the final OLS regression, after both lasso selections.",
+          "confusions": {
+            "lasso_on_d": "That is one of the selection steps, not the final estimator."
+          }
+        }
+      },
+      {
+        "id": "i-rigorous_lasso",
+        "term_id": "rigorous_lasso",
+        "concept": "c-post-double-lasso",
+        "definition": "Heteroskedasticity-robust version of the Lasso (also called Iterated Lasso) used by BCH.",
+        "hints": [
+          "Look for a version of the lasso.",
+          "Which definition is the heteroskedasticity-robust version of the lasso?",
+          "Answer: Rigorous Lasso."
+        ],
+        "feedback": {
+          "why": "Rigorous lasso is the heteroskedasticity-robust version of the lasso, also called iterated lasso."
+        }
+      },
+      {
+        "id": "i-amelioration_set",
+        "term_id": "amelioration_set",
+        "concept": "c-post-double-lasso",
+        "definition": "\\(\\hat{I}_3\\): indices of variables the researcher thinks should be included for robustness.",
+        "hints": [
+          "Look for \\(\\hat I_3\\).",
+          "Which definition names variables the researcher thinks should be included for robustness?",
+          "Answer: Amelioration set."
+        ],
+        "feedback": {
+          "why": "The amelioration set \\(\\hat I_3\\) is chosen by the researcher for robustness, not by a lasso.",
+          "confusions": {
+            "lasso_on_y": "\\(\\hat I_2\\) is selected by a lasso."
+          }
+        }
+      },
+      {
+        "id": "i-structural_model",
+        "term_id": "structural_model",
+        "concept": "c-post-double-lasso",
+        "definition": "\\(y_i = \\alpha_0 d_i + g(z_i) + \\zeta_i\\), \\(d_i = m(z_i) + v_i\\), with unknown (possibly nonlinear) functions \\(g\\) and \\(m\\).",
+        "hints": [
+          "Look for the equations with \\(g\\) and \\(m\\).",
+          "Which definition gives \\(y_i = \\alpha_0 d_i + g(z_i) + \\zeta_i\\)?",
+          "Answer: BCH structural model."
+        ],
+        "feedback": {
+          "why": "The structural model sets out the partially linear equations with unknown functions \\(g\\) and \\(m\\).",
+          "confusions": {
+            "polynomial_approx": "The polynomial approximation replaces \\(g\\) and \\(m\\) by polynomials."
+          }
+        }
+      },
+      {
+        "id": "i-polynomial_approx",
+        "term_id": "polynomial_approx",
+        "concept": "c-post-double-lasso",
+        "definition": "Approximating \\(g(z_i)\\) and \\(m(z_i)\\) by linear combinations of polynomial transformations of \\(z_i\\) collected in \\(x_i = P(z_i)\\).",
+        "hints": [
+          "Look for \\(x_i = P(z_i)\\).",
+          "Which definition approximates \\(g\\) and \\(m\\) by polynomial transformations?",
+          "Answer: Polynomial approximation."
+        ],
+        "feedback": {
+          "why": "The polynomial approximation builds the candidate controls \\(x_i = P(z_i)\\)."
+        }
+      },
+      {
+        "id": "i-lasso_on_d",
+        "term_id": "lasso_on_d",
+        "concept": "c-post-double-lasso",
+        "definition": "Step 1: Lasso of \\(d_i\\) on \\(x_i\\) to select controls strongly related to \\(d_i\\) (set \\(\\hat{I}_1\\)).",
+        "hints": [
+          "Look for step 1.",
+          "Which definition selects controls strongly related to \\(d_i\\)?",
+          "Answer: Lasso selection on \\(d_i\\)."
+        ],
+        "feedback": {
+          "why": "Step 1 runs a lasso of \\(d_i\\) on \\(x_i\\) and gives \\(\\hat I_1\\).",
+          "confusions": {
+            "lasso_on_y": "Step 2 selects controls strongly related to \\(y_i\\)."
+          }
+        }
+      },
+      {
+        "id": "i-lasso_on_y",
+        "term_id": "lasso_on_y",
+        "concept": "c-post-double-lasso",
+        "definition": "Step 2: Lasso of \\(y_i\\) on \\(x_i\\) to select controls strongly related to \\(y_i\\) (set \\(\\hat{I}_2\\)).",
+        "hints": [
+          "Look for step 2.",
+          "Which definition selects controls strongly related to \\(y_i\\)?",
+          "Answer: Lasso selection on \\(y_i\\)."
+        ],
+        "feedback": {
+          "why": "Step 2 runs a lasso of \\(y_i\\) on \\(x_i\\) and gives \\(\\hat I_2\\).",
+          "confusions": {
+            "lasso_on_d": "Step 1 selects controls strongly related to \\(d_i\\)."
+          }
+        }
+      },
+      {
+        "id": "i-test_statistic",
+        "term_id": "test_statistic",
+        "concept": "c-post-double-lasso",
+        "definition": "Based on the post-double Lasso estimator of \\(\\alpha_0\\); converges to \\(N(0,1)\\) under the null hypothesis.",
+        "hints": [
+          "Look for \\(N(0, 1)\\).",
+          "Which definition converges to \\(N(0, 1)\\) under the null?",
+          "Answer: Test statistic for \\(\\alpha_0\\)."
+        ],
+        "feedback": {
+          "why": "The test statistic is based on the post-double lasso estimator of \\(\\alpha_0\\) and is standard normal under the null."
+        }
+      }
+    ]
+  }
+}

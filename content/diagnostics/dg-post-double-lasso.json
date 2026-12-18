@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-post-double-lasso",
+  "title": "Post-double lasso: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-post-double-lasso"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-pdl-steps-pre",
+      "pair_id": "dgp-pdl-steps",
+      "form": "pre",
+      "concept": "c-post-double-lasso",
+      "difficulty": 2,
+      "stem": "In the post-double lasso procedure, what does step 1 do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A lasso of \\(d_i\\) on \\(x_i\\) to select controls strongly related to \\(d_i\\)",
+          "rationale": "This is step 1."
+        },
+        {
+          "id": "b",
+          "text": "A lasso of \\(y_i\\) on \\(x_i\\)",
+          "rationale": "That is step 2."
+        },
+        {
+          "id": "c",
+          "text": "OLS of \\(y_i\\) on \\(d_i\\) and selected controls",
+          "rationale": "That is the final estimator."
+        },
+        {
+          "id": "d",
+          "text": "Choosing the amelioration set",
+          "rationale": "The amelioration set is chosen by the researcher."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Step 1 is a lasso of \\(d_i\\) on \\(x_i\\), selecting controls strongly related to \\(d_i\\) (set \\(\\hat I_1\\))."
+      },
+      "source_file": "source/quizzes/Lecture6A_quiz1.html",
+      "source_lecture": "6A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-pdl-steps-post",
+      "pair_id": "dgp-pdl-steps",
+      "form": "post",
+      "concept": "c-post-double-lasso",
+      "difficulty": 2,
+      "stem": "Which set, \\(\\hat I_2\\), is produced by the lasso of \\(y_i\\) on \\(x_i\\)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Controls strongly related to \\(y_i\\)",
+          "rationale": "Step 2 selects controls strongly related to \\(y_i\\)."
+        },
+        {
+          "id": "b",
+          "text": "Controls strongly related to \\(d_i\\)",
+          "rationale": "That is \\(\\hat I_1\\)."
+        },
+        {
+          "id": "c",
+          "text": "Variables the researcher includes for robustness",
+          "rationale": "That is the amelioration set \\(\\hat I_3\\)."
+        },
+        {
+          "id": "d",
+          "text": "The polynomial transformations themselves",
+          "rationale": "Those are \\(x_i = P(z_i)\\)."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Step 2, the lasso of \\(y_i\\) on \\(x_i\\), selects controls strongly related to \\(y_i\\), the set \\(\\hat I_2\\)."
+      },
+      "source_file": "source/quizzes/Lecture6A_quiz1.html",
+      "source_lecture": "6A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-pdl-estimator-pre",
+      "pair_id": "dgp-pdl-estimator",
+      "form": "pre",
+      "concept": "c-post-double-lasso",
+      "difficulty": 2,
+      "stem": "What is the post-double lasso estimator?",
+      "options": [
+        {
+          "id": "a",
+          "text": "OLS of \\(y_i\\) on \\(d_i\\) and the union of the two lasso-selected sets of controls (plus the amelioration set)",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "The lasso of \\(y_i\\) on \\(x_i\\)",
+          "rationale": "That is a selection step."
+        },
+        {
+          "id": "c",
+          "text": "OLS of \\(y_i\\) on all of \\(x_i\\)",
+          "rationale": "Only the selected controls are used."
+        },
+        {
+          "id": "d",
+          "text": "The lasso of \\(d_i\\) on \\(x_i\\)",
+          "rationale": "That is a selection step."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The post-double lasso estimator is OLS of \\(y_i\\) on \\(d_i\\) and the union of the two lasso-selected sets of controls, plus the amelioration set."
+      },
+      "source_file": "source/quizzes/Lecture6A_quiz1.html",
+      "source_lecture": "6A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-pdl-estimator-post",
+      "pair_id": "dgp-pdl-estimator",
+      "form": "post",
+      "concept": "c-post-double-lasso",
+      "difficulty": 2,
+      "stem": "Under the null hypothesis, what does the test statistic for \\(\\alpha_0\\) converge to?",
+      "options": [
+        {
+          "id": "a",
+          "text": "\\(N(0, 1)\\)",
+          "rationale": "The source says it converges to \\(N(0,1)\\) under the null."
+        },
+        {
+          "id": "b",
+          "text": "A chi-squared distribution",
+          "rationale": "Not stated."
+        },
+        {
+          "id": "c",
+          "text": "Zero",
+          "rationale": "It converges to a standard normal distribution."
+        },
+        {
+          "id": "d",
+          "text": "\\(N(0, \\sigma^2)\\) with unknown \\(\\sigma^2\\)",
+          "rationale": "The source says \\(N(0,1)\\)."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "The test statistic is based on the post-double lasso estimator of \\(\\alpha_0\\) and converges to \\(N(0, 1)\\) under the null hypothesis."
+      },
+      "source_file": "source/quizzes/Lecture6A_quiz1.html",
+      "source_lecture": "6A",
+      "status": "draft"
+    }
+  ]
+}

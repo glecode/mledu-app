@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "id": "u-knn-dragmatch-01",
+  "title": "Nearest neighbours and error: match the terms",
+  "concept": "c-knn",
+  "concepts": [
+    "c-bias-variance",
+    "c-error-estimation",
+    "c-knn"
+  ],
+  "type": "dragmatch",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [
+    "c-bias-variance"
+  ],
+  "prerequisite_units": [
+    "u-bias-variance-dragmatch-01"
+  ],
+  "hints": [
+    "Start with the terms you are sure of, then use them to rule out others.",
+    "Three terms here are extra and match no definition. Look for key words: 'wiggly', 'smoother', '\\(\\sigma_\\varepsilon^2 / k\\)'.",
+    "Use the per-item hints for any term you are stuck on; the last hint reveals the answer."
+  ],
+  "feedback": {
+    "summary": "Each item explains why its term fits, and the common mix-ups (for example small k vs large k).",
+    "on_complete": "If a term was hard, re-read its section in the primer."
+  },
+  "source_file": "source/quizzes/Lecture5A_quiz2.html",
+  "source_lecture": "5A (quiz 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "verbatim-from-quiz",
+    "notes": "Definitions are the exact dropzoneData content of the source quiz (JS escapes decoded). Hints, feedback and concept tags are new. Original file untouched. The three distractor terms of quiz 2 (Polynomial degree, Lasso penalty, Learning rate) are kept.",
+    "lecturer_review_flags": [
+      "Distractor terms are kept as in the source."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "knn",
+    "bias-variance",
+    "error-estimation",
+    "terminology",
+    "from-existing-quiz"
+  ],
+  "content": {
+    "delivery": {
+      "mode": "original-quiz-wrapper",
+      "source_quiz": "source/quizzes/Lecture5A_quiz2.html",
+      "corrections": []
+    },
+    "instructions": "Drag each term onto its explanation (or tap a term, then tap the explanation). Check your answers when you are done.",
+    "terms": [
+      {
+        "id": "knn_k",
+        "label": "k",
+        "is_distractor": false
+      },
+      {
+        "id": "bias_term",
+        "label": "Bias term (in KNN)",
+        "is_distractor": false
+      },
+      {
+        "id": "variance_term",
+        "label": "Variance term (in KNN)",
+        "is_distractor": false
+      },
+      {
+        "id": "in_sample",
+        "label": "In-sample Error",
+        "is_distractor": false
+      },
+      {
+        "id": "optimism",
+        "label": "Optimism",
+        "is_distractor": false
+      },
+      {
+        "id": "small_k",
+        "label": "Effect of small number of neighbours in KNN",
+        "is_distractor": false
+      },
+      {
+        "id": "large_k",
+        "label": "Effect of large number of neighbours in KNN",
+        "is_distractor": false
+      },
+      {
+        "id": "distractor1",
+        "label": "Polynomial degree",
+        "is_distractor": true
+      },
+      {
+        "id": "distractor2",
+        "label": "Lasso penalty",
+        "is_distractor": true
+      },
+      {
+        "id": "distractor3",
+        "label": "Learning rate",
+        "is_distractor": true
+      }
+    ],
+    "max_score": 7,
+    "items": [
+      {
+        "id": "i-knn_k",
+        "term_id": "knn_k",
+        "concept": "c-knn",
+        "definition": "The parameter that determines how many training observations are used to form the prediction at a given point in KNN.",
+        "hints": [
+          "Look for the parameter.",
+          "Which definition says how many training observations are used to form the prediction?",
+          "Answer: k."
+        ],
+        "feedback": {
+          "why": "\\(k\\) sets how many neighbours are used for each prediction."
+        }
+      },
+      {
+        "id": "i-bias_term",
+        "term_id": "bias_term",
+        "concept": "c-bias-variance",
+        "definition": "The term \\([E\\hat{f}(x_0) - f(x_0)]^2\\) in the KNN error decomposition. It decreases as \\(k\\) gets smaller.",
+        "hints": [
+          "Look for the squared difference from the true function.",
+          "Which term decreases as \\(k\\) gets smaller?",
+          "Answer: Bias term (in KNN)."
+        ],
+        "feedback": {
+          "why": "The bias term \\([E\\hat f(x_0) - f(x_0)]^2\\) decreases as \\(k\\) gets smaller, because a smaller \\(k\\) gives a more flexible fit.",
+          "confusions": {
+            "variance_term": "The variance term equals \\(\\sigma_\\varepsilon^2 / k\\), which increases as \\(k\\) gets smaller."
+          }
+        }
+      },
+      {
+        "id": "i-variance_term",
+        "term_id": "variance_term",
+        "concept": "c-bias-variance",
+        "definition": "The term \\(E[(\\hat{f}(x_0) - E\\hat{f}(x_0))^2]\\) in the KNN error decomposition. It equals \\(\\sigma_\\varepsilon^2 / k\\).",
+        "hints": [
+          "Look for the term given by a formula in \\(k\\).",
+          "Which term equals \\(\\sigma_\\varepsilon^2 / k\\)?",
+          "Answer: Variance term (in KNN)."
+        ],
+        "feedback": {
+          "why": "The variance term \\(E[(\\hat f(x_0) - E\\hat f(x_0))^2]\\) equals \\(\\sigma_\\varepsilon^2 / k\\) in KNN.",
+          "confusions": {
+            "bias_term": "The bias term is the squared difference between the expected estimate and the true function."
+          }
+        }
+      },
+      {
+        "id": "i-in_sample",
+        "term_id": "in_sample",
+        "concept": "c-error-estimation",
+        "definition": "The expected prediction error calculated using the same x values as the training data but averaging over all possible new response values given these x values.",
+        "hints": [
+          "Look for the same \\(x\\) values as the training data.",
+          "Which definition averages over all possible new response values given the training \\(x\\) values?",
+          "Answer: In-sample Error."
+        ],
+        "feedback": {
+          "why": "In-sample error uses the training \\(x\\) values but averages over new responses at those \\(x\\) values.",
+          "confusions": {
+            "optimism": "Optimism is the gap between the in-sample (or generalisation) error and the training error."
+          }
+        }
+      },
+      {
+        "id": "i-optimism",
+        "term_id": "optimism",
+        "concept": "c-error-estimation",
+        "definition": "The amount by which the training error underestimates the true generalisation error of the model.",
+        "hints": [
+          "Look for an underestimate.",
+          "Which definition is the amount by which training error underestimates the true generalisation error?",
+          "Answer: Optimism."
+        ],
+        "feedback": {
+          "why": "Optimism is the amount by which the training error underestimates the true generalisation error."
+        }
+      },
+      {
+        "id": "i-small_k",
+        "term_id": "small_k",
+        "concept": "c-knn",
+        "definition": "A more flexible (wiggly) fit with lower bias but higher variance.",
+        "hints": [
+          "Look for a flexible fit.",
+          "Which definition says lower bias but higher variance?",
+          "Answer: Effect of small number of neighbours in KNN."
+        ],
+        "feedback": {
+          "why": "A small \\(k\\) gives a more flexible, wiggly fit: lower bias but higher variance.",
+          "confusions": {
+            "large_k": "A large \\(k\\) gives a smoother estimate with lower variance but higher bias."
+          }
+        }
+      },
+      {
+        "id": "i-large_k",
+        "term_id": "large_k",
+        "concept": "c-knn",
+        "definition": "A smoother estimate with lower variance but higher bias. In the extreme case the prediction approaches the global mean.",
+        "hints": [
+          "Look for a smoother estimate.",
+          "Which definition says the prediction approaches the global mean in the extreme case?",
+          "Answer: Effect of large number of neighbours in KNN."
+        ],
+        "feedback": {
+          "why": "A large \\(k\\) averages over many neighbours, giving a smoother estimate with lower variance but higher bias.",
+          "confusions": {
+            "small_k": "A small \\(k\\) gives a wiggly fit."
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "id": "u-regularisation-workedexample-01",
+  "title": "Worked example: ridge and lasso penalties",
+  "concept": "c-regularisation",
+  "concepts": [
+    "c-regularisation",
+    "c-ridge",
+    "c-lasso",
+    "c-model-selection-cv",
+    "c-error-estimation"
+  ],
+  "type": "workedexample",
+  "tier": "core",
+  "difficulty": 2,
+  "prerequisites": [],
+  "prerequisite_units": [
+    "u-regularisation-primer-01"
+  ],
+  "hints": [
+    "Try the first step yourself: with coefficients 0.5 and -2, what is \\(\\sum_j \\beta_j^2\\)?",
+    "Compare the squared coefficients with their absolute values.",
+    "Open the working for that step; it shows the calculation next to the explanation."
+  ],
+  "feedback": {
+    "summary": "Each step names the idea it applies, so you can link the numbers back to the definitions.",
+    "on_complete": "Next: match the terms in the drag-match step."
+  },
+  "source_file": "source/quizzes/Lecture3A_quiz1.html",
+  "source_lecture": "3A (quizzes 1 and 2)",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "derived-from-quiz",
+    "notes": "Steps follow the definitions and penalty formulae in the two 3A quizzes. The coefficient values (0.5, -2, and a lasso coefficient of exactly 0) are invented only to illustrate the penalties; no model is fitted.",
+    "illustrative_numbers": true,
+    "lecturer_review_flags": [
+      "Illustrative numbers: keep or replace.",
+      "The worked example uses \\(\\lambda\\) as in quiz 2; quiz 1 uses \\(\\alpha\\)."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "regularisation",
+    "ridge",
+    "lasso",
+    "worked-example",
+    "illustrative-numbers"
+  ],
+  "content": {
+    "recall_first_prompt": "Before you look at the working: for coefficients \\(\\beta = (0.5, -2)\\), which is larger, \\(\\sum_j \\beta_j^2\\) or \\(\\sum_j |\\beta_j|\\)?",
+    "scenario": "Compare the ridge and lasso penalties on two made-up coefficients. All numbers are made up to show the idea.",
+    "steps": [
+      {
+        "id": "st1",
+        "concept": "c-regularisation",
+        "heading": "Start from least squares",
+        "explanation": "Regularisation adds a penalty to the ordinary least-squares loss to prevent overfitting. Suppose a fitted model has two coefficients, \\(\\beta_1 = 0.5\\) and \\(\\beta_2 = -2\\).",
+        "working": "\\[ \\beta = (0.5,\\; -2) \\]",
+        "source_ref": "3A quiz 1: regularisation"
+      },
+      {
+        "id": "st2",
+        "concept": "c-ridge",
+        "heading": "The L2 penalty in ridge",
+        "explanation": "Ridge adds \\(\\lambda \\sum_j \\beta_j^2\\). Squaring removes the minus sign, and the larger coefficient contributes much more.",
+        "working": "\\[ \\sum_{j=1}^{2} \\beta_j^2 = 0.5^2 + (-2)^2 = 0.25 + 4 = 4.25 \\]",
+        "source_ref": "3A quiz 1: l2; quiz 2: l2"
+      },
+      {
+        "id": "st3",
+        "concept": "c-lasso",
+        "heading": "The L1 penalty in lasso",
+        "explanation": "Lasso adds \\(\\lambda \\sum_j |\\beta_j|\\), the sum of the absolute values.",
+        "working": "\\[ \\sum_{j=1}^{2} |\\beta_j| = |0.5| + |-2| = 2.5 \\]",
+        "source_ref": "3A quiz 1: l1; quiz 2: l1"
+      },
+      {
+        "id": "st4",
+        "concept": "c-regularisation",
+        "heading": "Shrinkage",
+        "explanation": "Both penalties pull coefficient estimates towards zero: shrinkage reduces the magnitude of the estimates to improve out-of-sample prediction. A larger \\(\\lambda\\) means stronger shrinkage.",
+        "working": "\\[ \\lambda \\uparrow \\;\\Rightarrow\\; \\text{stronger shrinkage} \\]",
+        "source_ref": "3A quiz 1: alpha, shrinkage; quiz 2: lambda"
+      },
+      {
+        "id": "st5",
+        "concept": "c-ridge",
+        "heading": "Ridge keeps every variable",
+        "explanation": "Ridge shrinks all coefficient estimates towards zero but retains every variable.",
+        "working": "\\[ \\hat\\beta_1 \\neq 0,\\; \\hat\\beta_2 \\neq 0 \\]",
+        "source_ref": "3A quiz 2: ridge"
+      },
+      {
+        "id": "st6",
+        "concept": "c-lasso",
+        "heading": "Lasso can drop a variable",
+        "explanation": "Lasso can drive a coefficient exactly to zero. If the lasso sets \\(\\beta_1 = 0\\), that predictor is left out: this is automatic variable selection.",
+        "working": "\\[ \\hat\\beta_1 = 0 \\;\\Rightarrow\\; \\text{predictor 1 not selected} \\]",
+        "source_ref": "3A quiz 1: lasso, var_selection; quiz 2: lasso"
+      },
+      {
+        "id": "st7",
+        "concept": "c-model-selection-cv",
+        "heading": "Choosing \\(\\lambda\\)",
+        "explanation": "The optimal \\(\\lambda\\) is chosen by cross-validation, which divides the training data into folds and selects the \\(\\lambda\\) with the lowest prediction error, for example the lowest mean squared prediction error.",
+        "working": "",
+        "source_ref": "3A quiz 2: lambda, cv, mspe"
+      }
+    ]
+  }
+}

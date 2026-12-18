@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "id": "u-nn-layers-primer-01",
+  "title": "Neural network layers, losses and regularisation: a short primer",
+  "concept": "c-nn-layers",
+  "concepts": [
+    "c-nn-layers",
+    "c-nn-losses",
+    "c-nn-regularisation"
+  ],
+  "type": "primer",
+  "tier": "core",
+  "difficulty": 1,
+  "prerequisites": [],
+  "prerequisite_units": [],
+  "hints": [
+    "Before reading: think about what turns output scores into probabilities.",
+    "Three methods help prevent overfitting in a network. Name as many as you can.",
+    "Answer: softmax turns output scores into probabilities. Early stopping, weight decay and dropout help prevent overfitting."
+  ],
+  "feedback": {
+    "summary": "Short recall prompt first, then three short sections: hidden layers and weights, output and loss, and regularisation.",
+    "on_complete": "Next: the worked example computes a softmax and looks at the regularisation methods."
+  },
+  "source_file": "source/quizzes/Lecture8A_quiz1.html",
+  "source_lecture": "8A",
+  "source_variant": "A",
+  "status": "approved",
+  "provenance": {
+    "derivation": "reworded-from-quiz",
+    "notes": "Every statement is a rewording of definitions in the 8A quiz. No new subject matter.",
+    "lecturer_review_flags": [
+      "Primer is built only from the 8A quiz."
+    ]
+  },
+  "math": {
+    "inline": [
+      "\\(",
+      "\\)"
+    ],
+    "display": [
+      "\\[",
+      "\\]"
+    ]
+  },
+  "tags": [
+    "neural-networks",
+    "losses",
+    "regularisation",
+    "primer"
+  ],
+  "content": {
+    "recall_prompt": "Before you read: a network gives a score for each class. How could those scores be turned into probabilities that add up to 1?",
+    "estimated_minutes": 4,
+    "sections": [
+      {
+        "id": "s1",
+        "concept": "c-nn-layers",
+        "heading": "Hidden layers",
+        "body": "The first hidden layer computes \\(K_1\\) nonlinear activations \\(A_k^{(1)} = g(w_{k0}^{(1)} + \\sum_{j=1}^p w_{kj}^{(1)} X_j)\\) from the input features. The matrix \\(W_1\\) is the weight matrix from the input layer to the first hidden layer, with dimensions \\((p+1) \\times K_1\\). The second hidden layer takes activations from the first hidden layer as inputs to compute further nonlinear transformations \\(A_l^{(2)}\\).",
+        "key_terms": [
+          "hidden layer",
+          "weight matrix"
+        ]
+      },
+      {
+        "id": "s2",
+        "concept": "c-nn-losses",
+        "heading": "Output and loss",
+        "body": "The softmax function converts output scores \\(Z_m\\) into probabilities: \\(P(Y = m \\mid X) = \\frac{e^{Z_m}}{\\sum_l e^{Z_l}}\\). The cross-entropy loss, also called negative multinomial log-likelihood, is the loss function used for training: \\(R(\\theta) = -\\sum_i \\sum_m y_{im} \\log(f_m(x_i))\\).",
+        "key_terms": [
+          "softmax",
+          "cross-entropy"
+        ]
+      },
+      {
+        "id": "s3",
+        "concept": "c-nn-regularisation",
+        "heading": "Regularisation in networks",
+        "body": "Early stopping stops training early when validation error starts to increase, helping to prevent overfitting. Weight decay is a regularisation technique that adds a penalty term \\(\\lambda \\sum_j \\theta_j^2\\) to the loss function. Dropout learning randomly drops (sets to zero) a fraction \\(\\psi\\) of units during training, typically \\(\\psi = 0.5\\) for hidden layers.",
+        "key_terms": [
+          "early stopping",
+          "weight decay",
+          "dropout"
+        ]
+      }
+    ]
+  }
+}

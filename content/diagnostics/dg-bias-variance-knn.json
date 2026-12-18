@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "id": "dg-bias-variance-knn",
+  "title": "Bias, variance and nearest neighbours: optional concept check",
+  "status": "approved",
+  "version": "draft-0.1",
+  "notes": "Approved by the lecturer on 18 Dec 2026. Matched pre/post pairs, ungraded, optional. Post items test the same concept with different wording and distractors. All tier suggestions are Core, because Stretch and Challenge were deferred. Confidence is rated before checking, as already agreed.",
+  "concepts": [
+    "c-bias-variance",
+    "c-error-estimation",
+    "c-knn"
+  ],
+  "forms": [
+    "pre",
+    "post"
+  ],
+  "tier_rule": {
+    "basis": "Number correct on the pre form (out of 2). Suggests a starting tier only; the student can change tier at any time.",
+    "provisional": true,
+    "suggestions": [
+      {
+        "min_correct": 0,
+        "max_correct": 1,
+        "tier": "core"
+      },
+      {
+        "min_correct": 2,
+        "max_correct": 2,
+        "tier": "core"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "dgi-bv-overfit-pre",
+      "pair_id": "dgp-bv-overfit",
+      "form": "pre",
+      "concept": "c-bias-variance",
+      "difficulty": 1,
+      "stem": "A model is too complex. It has low training error but high generalisation error. What is this called?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Overfitting",
+          "rationale": "Too complex, low training error, high generalisation error."
+        },
+        {
+          "id": "b",
+          "text": "Underfitting",
+          "rationale": "Underfitting is a model that is too simple."
+        },
+        {
+          "id": "c",
+          "text": "Irreducible error",
+          "rationale": "That is inherent noise."
+        },
+        {
+          "id": "d",
+          "text": "Shrinkage",
+          "rationale": "Shrinkage is not defined here."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Overfitting occurs when a model is too complex: low training error but high generalisation error, because it captures noise."
+      },
+      "source_file": "source/quizzes/Lecture5A_quiz1.html",
+      "source_lecture": "5A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-bv-overfit-post",
+      "pair_id": "dgp-bv-overfit",
+      "form": "post",
+      "concept": "c-bias-variance",
+      "difficulty": 1,
+      "stem": "Which situation describes underfitting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A model that is too simple, with high training and generalisation errors",
+          "rationale": "This is the definition."
+        },
+        {
+          "id": "b",
+          "text": "A model that is too complex, with low training error",
+          "rationale": "That is overfitting."
+        },
+        {
+          "id": "c",
+          "text": "Noise that cannot be reduced",
+          "rationale": "That is irreducible error."
+        },
+        {
+          "id": "d",
+          "text": "A model with zero error on new data",
+          "rationale": "Underfitting has high errors."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "Underfitting occurs when a model is too simple, leading to high training and generalisation errors because underlying patterns are missed."
+      },
+      "source_file": "source/quizzes/Lecture5A_quiz1.html",
+      "source_lecture": "5A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-bv-knn-pre",
+      "pair_id": "dgp-bv-knn",
+      "form": "pre",
+      "concept": "c-knn",
+      "difficulty": 2,
+      "stem": "In KNN, what happens when k is small?",
+      "options": [
+        {
+          "id": "a",
+          "text": "A more flexible, wiggly fit with lower bias but higher variance",
+          "rationale": "This is the definition for small k."
+        },
+        {
+          "id": "b",
+          "text": "A smoother estimate with lower variance but higher bias",
+          "rationale": "That is large k."
+        },
+        {
+          "id": "c",
+          "text": "The prediction approaches the global mean",
+          "rationale": "That is the extreme case of large k."
+        },
+        {
+          "id": "d",
+          "text": "The variance term \\(\\sigma_\\varepsilon^2 / k\\) becomes smaller",
+          "rationale": "Dividing by a smaller k makes it larger."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "A small number of neighbours gives a more flexible (wiggly) fit with lower bias but higher variance."
+      },
+      "source_file": "source/quizzes/Lecture5A_quiz2.html",
+      "source_lecture": "5A",
+      "status": "draft"
+    },
+    {
+      "id": "dgi-bv-knn-post",
+      "pair_id": "dgp-bv-knn",
+      "form": "post",
+      "concept": "c-knn",
+      "difficulty": 2,
+      "stem": "In the KNN error decomposition, which term equals \\(\\sigma_\\varepsilon^2 / k\\)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The variance term",
+          "rationale": "The variance term equals \\(\\sigma_\\varepsilon^2 / k\\)."
+        },
+        {
+          "id": "b",
+          "text": "The bias term",
+          "rationale": "The bias term is \\([E\\hat f(x_0) - f(x_0)]^2\\)."
+        },
+        {
+          "id": "c",
+          "text": "The optimism",
+          "rationale": "Optimism is about training error."
+        },
+        {
+          "id": "d",
+          "text": "The in-sample error",
+          "rationale": "In-sample error is defined differently."
+        }
+      ],
+      "correct": "a",
+      "feedback": {
+        "why": "In KNN the variance term \\(E[(\\hat f(x_0) - E\\hat f(x_0))^2]\\) equals \\(\\sigma_\\varepsilon^2 / k\\), so it falls as \\(k\\) grows."
+      },
+      "source_file": "source/quizzes/Lecture5A_quiz2.html",
+      "source_lecture": "5A",
+      "status": "draft"
+    }
+  ]
+}
