@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecture 3A Drag and Drop Quiz 1</title>
+    <title>Bias, variance and prediction error: matching</title>
     <script type="text/x-mathjax-config">
         MathJax = {
           tex: {
@@ -88,44 +88,42 @@
     </style>
 </head>
 <body>
-    <h1>Lecture 3A Drag and Drop Quiz 1</h1>
+    <h1>Bias, variance and prediction error: matching</h1>
     <p>Instructions: drag the terms from the left to their simple explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
- 
+  
     <div class="quiz-container">
         <div class="draggables">
             <h2>Terms</h2>
-            <div class="draggable" draggable="true" id="ridge">Ridge Regression</div>
-            <div class="draggable" draggable="true" id="lasso">Lasso Regression</div>
-            <div class="draggable" draggable="true" id="l2">L2 Penalty</div>
-            <div class="draggable" draggable="true" id="l1">L1 Penalty</div>
-            <div class="draggable" draggable="true" id="alpha">Regularisation Parameter (α)</div>
-            <div class="draggable" draggable="true" id="shrinkage">Shrinkage</div>
-            <div class="draggable" draggable="true" id="regularisation">Regularisation</div>
-            <div class="draggable" draggable="true" id="var_selection">Variable Selection</div>
+            <div class="draggable" draggable="true" id="bias">Bias²</div>
+            <div class="draggable" draggable="true" id="variance">Variance</div>
+            <div class="draggable" draggable="true" id="irreducible">Irreducible Error</div>
+            <div class="draggable" draggable="true" id="overfitting">Overfitting</div>
+            <div class="draggable" draggable="true" id="underfitting">Underfitting</div>
+            <div class="draggable" draggable="true" id="generalisation_error">Generalisation Error</div>
+            <div class="draggable" draggable="true" id="training_error">Training Error</div>
+            <div class="draggable" draggable="true" id="optimism">Optimism</div>
         </div>
-     
+      
         <div class="dropzones" id="dropzones-container">
             <h2>Definitions</h2>
             <!-- Dropzones will be inserted here dynamically -->
         </div>
     </div>
- 
+  
     <button id="checkBtn">Check Answers</button>
     <div id="feedback"></div>
-
     <script>
-        // Array of dropzone definitions (Lecture 3A material only – Sparsity & LassoCV removed)
+        // Array of dropzone definitions (fixed content)
         const dropzoneData = [
-            { id: 'ridge-def', correct: 'ridge', content: 'Linear regression that adds an L2 penalty to the loss function, shrinking all coefficients towards zero and reducing variance.' },
-            { id: 'lasso-def', correct: 'lasso', content: 'Linear regression that adds an L1 penalty to the loss function, shrinking some coefficients exactly to zero and performing automatic variable selection.' },
-            { id: 'l2-def', correct: 'l2', content: 'The penalty term \\( \\alpha \\sum_{j=1}^p \\beta_j^2 \\) added in Ridge regression (also called Tikhonov regularisation).' },
-            { id: 'l1-def', correct: 'l1', content: 'The penalty term \\( \\alpha \\sum_{j=1}^p |\\beta_j| \\) added in Lasso regression.' },
-            { id: 'alpha-def', correct: 'alpha', content: 'The tuning parameter \\( \\alpha \\geq 0 \\) that controls the strength of the penalty; larger values produce stronger shrinkage.' },
-            { id: 'shrinkage-def', correct: 'shrinkage', content: 'The reduction in the magnitude of coefficient estimates caused by adding a penalty term to improve out-of-sample prediction.' },
-            { id: 'regularisation-def', correct: 'regularisation', content: 'The general technique of adding a penalty to the ordinary least-squares loss function to prevent overfitting.' },
-            { id: 'var_selection-def', correct: 'var_selection', content: 'The automatic selection of a subset of predictors performed by Lasso (some coefficients are set exactly to zero).' }
+            { id: 'bias-def', correct: 'bias', content: 'The squared difference between the expected value of the estimated function \\( E[\\hat{f}(x_0)] \\) and the true function \\( f(x_0) \\).' },
+            { id: 'variance-def', correct: 'variance', content: 'The expected squared deviation of the estimated function \\( \\hat{f}(x_0) \\) from its expected value \\( E[\\hat{f}(x_0)] \\).' },
+            { id: 'irreducible-def', correct: 'irreducible', content: 'The variance of the error term \\( \\sigma_{\\varepsilon}^2 \\), representing inherent noise that cannot be reduced.' },
+            { id: 'overfitting-def', correct: 'overfitting', content: 'Occurs when a model is too complex, leading to low training error but high generalisation error due to capturing noise.' },
+            { id: 'underfitting-def', correct: 'underfitting', content: 'Occurs when a model is too simple, leading to high training and generalisation errors due to missing underlying patterns.' },
+            { id: 'generalisation_error-def', correct: 'generalisation_error', content: '\\( Err_{\\mathcal{T}} = E_{X^0,Y^0}[(Y^0-\\hat{f}(X^0))^2|\\mathcal{T}] \\)' },
+            { id: 'training_error-def', correct: 'training_error', content: 'The average loss \\( \\bar{err} \\) over the training sample, which is often an underestimate of the generalisation error.' },
+            { id: 'optimism-def', correct: 'optimism', content: 'The difference \\( op = Err_{in} - \\bar{err} \\), where the training error is optimistic about the model\'s performance.' }
         ];
-
         // Function to shuffle an array (Fisher-Yates shuffle)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
@@ -134,7 +132,6 @@
             }
             return array;
         }
-
         // On page load, shuffle and create dropzones
         window.addEventListener('load', () => {
             const container = document.getElementById('dropzones-container');
@@ -150,7 +147,9 @@
             MathJax.typesetPromise().then(() => {
                 const dropzones = document.querySelectorAll('.dropzone');
                 dropzones.forEach(dropzone => {
-                    dropzone.addEventListener('dragover', e => { e.preventDefault(); });
+                    dropzone.addEventListener('dragover', e => {
+                        e.preventDefault();
+                    });
                     dropzone.addEventListener('drop', e => {
                         e.preventDefault();
                         const id = e.dataTransfer.getData('text/plain');
@@ -162,16 +161,12 @@
                 });
             });
         });
-
-        // Make original draggables draggable
         const draggables = document.querySelectorAll('.draggable');
         draggables.forEach(draggable => {
             draggable.addEventListener('dragstart', e => {
                 e.dataTransfer.setData('text/plain', draggable.id);
             });
         });
-
-        // Check Answers button
         document.getElementById('checkBtn').addEventListener('click', () => {
             const dropzones = document.querySelectorAll('.dropzone');
             let correctCount = 0;
@@ -190,8 +185,9 @@
                 }
             });
             const feedback = document.getElementById('feedback');
-            feedback.textContent = `You got ${correctCount} out of 8 correct! If any answers are incorrect, review the Lecture 3A notes on Ridge & Lasso regularisation.`;
+            feedback.textContent = `You got ${correctCount} out of 8 correct! If incorrect, review the notes for this topic for clarification.`;
         });
     </script>
 </body>
 </html>
+```

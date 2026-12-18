@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecture 5A Drag and Drop Quiz 1</title>
+    <title>Dimensionality reduction: matching 2</title>
     <script type="text/x-mathjax-config">
         MathJax = {
           tex: {
@@ -15,7 +15,7 @@
           svg: { fontCache: 'global' }
         };
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <script src="../vendor/mathjax-3.2.2/es5/tex-svg.js" id="MathJax-script" async></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -88,43 +88,76 @@
     </style>
 </head>
 <body>
-    <h1>Lecture 5A Drag and Drop Quiz 1</h1>
-    <p>Instructions: drag the terms from the left to their simple explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
-  
+    <h1>Dimensionality reduction: matching 2</h1>
+    <p>Instructions: drag the terms from the left to their simple explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refresh to reorder.</p>
+   
     <div class="quiz-container">
         <div class="draggables">
             <h2>Terms</h2>
-            <div class="draggable" draggable="true" id="bias">Bias²</div>
-            <div class="draggable" draggable="true" id="variance">Variance</div>
-            <div class="draggable" draggable="true" id="irreducible">Irreducible Error</div>
-            <div class="draggable" draggable="true" id="overfitting">Overfitting</div>
-            <div class="draggable" draggable="true" id="underfitting">Underfitting</div>
-            <div class="draggable" draggable="true" id="generalisation_error">Generalisation Error</div>
-            <div class="draggable" draggable="true" id="training_error">Training Error</div>
-            <div class="draggable" draggable="true" id="optimism">Optimism</div>
+            <!-- Correct terms -->
+            <div class="draggable" draggable="true" id="high_dimensional">High-dimensional data</div>
+            <div class="draggable" draggable="true" id="pve">Proportion of Variance Explained</div>
+            <div class="draggable" draggable="true" id="cumulative_pve">Cumulative PVE</div>
+            <div class="draggable" draggable="true" id="orthogonality">Orthogonality of principal components</div>
+            <div class="draggable" draggable="true" id="derived_predictors">Derived predictors in PCR</div>
+            <div class="draggable" draggable="true" id="bias_variance">Bias-variance</div>
+            <div class="draggable" draggable="true" id="choosing_M">Choosing M</div>
+            
+            <!-- Distractors (no matching definition) -->
+            <div class="draggable" draggable="true" id="dimension_reduction">Dimension Reduction</div>
+            <div class="draggable" draggable="true" id="pcr">Principal Component Regression (PCR)</div>
+            <div class="draggable" draggable="true" id="loadings">Loadings</div>
         </div>
-      
+       
         <div class="dropzones" id="dropzones-container">
             <h2>Definitions</h2>
             <!-- Dropzones will be inserted here dynamically -->
         </div>
     </div>
-  
+   
     <button id="checkBtn">Check Answers</button>
     <div id="feedback"></div>
+
     <script>
-        // Array of dropzone definitions (fixed content)
+        // 7 correct definitions
         const dropzoneData = [
-            { id: 'bias-def', correct: 'bias', content: 'The squared difference between the expected value of the estimated function \\( E[\\hat{f}(x_0)] \\) and the true function \\( f(x_0) \\).' },
-            { id: 'variance-def', correct: 'variance', content: 'The expected squared deviation of the estimated function \\( \\hat{f}(x_0) \\) from its expected value \\( E[\\hat{f}(x_0)] \\).' },
-            { id: 'irreducible-def', correct: 'irreducible', content: 'The variance of the error term \\( \\sigma_{\\varepsilon}^2 \\), representing inherent noise that cannot be reduced.' },
-            { id: 'overfitting-def', correct: 'overfitting', content: 'Occurs when a model is too complex, leading to low training error but high generalisation error due to capturing noise.' },
-            { id: 'underfitting-def', correct: 'underfitting', content: 'Occurs when a model is too simple, leading to high training and generalisation errors due to missing underlying patterns.' },
-            { id: 'generalisation_error-def', correct: 'generalisation_error', content: '\\( Err_{\\mathcal{T}} = E_{X^0,Y^0}[(Y^0-\\hat{f}(X^0))^2|\\mathcal{T}] \\)' },
-            { id: 'training_error-def', correct: 'training_error', content: 'The average loss \\( \\bar{err} \\) over the training sample, which is often an underestimate of the generalisation error.' },
-            { id: 'optimism-def', correct: 'optimism', content: 'The difference \\( op = Err_{in} - \\bar{err} \\), where the training error is optimistic about the model\'s performance.' }
+            { 
+                id: 'high_dimensional-def', 
+                correct: 'high_dimensional', 
+                content: 'When the number of predictors p is large relative to the sample size n, increasing the risk of overfitting.' 
+            },
+            { 
+                id: 'pve-def', 
+                correct: 'pve', 
+                content: 'The fraction of total variance in the predictors that is captured by the m-th principal component.' 
+            },
+            { 
+                id: 'cumulative_pve-def', 
+                correct: 'cumulative_pve', 
+                content: 'The total proportion of variance explained by the first M principal components combined.' 
+            },
+            { 
+                id: 'orthogonality-def', 
+                correct: 'orthogonality', 
+                content: 'The constraint that each new principal component must be uncorrelated with all previous components.' 
+            },
+            { 
+                id: 'derived_predictors-def', 
+                correct: 'derived_predictors', 
+                content: 'The principal components \\( Z_1, Z_2, \\dots, Z_M \\) that are used as predictors in PCR instead of the original variables.' 
+            },
+            { 
+                id: 'bias_variance-def', 
+                correct: 'bias_variance', 
+                content: 'The tradeoff involved when choosing how many principal components M to retain in PCR.' 
+            },
+            { 
+                id: 'choosing_M-def', 
+                correct: 'choosing_M', 
+                content: 'Deciding how many principal components to include in PCR.' 
+            }
         ];
-        // Function to shuffle an array (Fisher-Yates shuffle)
+
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -132,10 +165,11 @@
             }
             return array;
         }
-        // On page load, shuffle and create dropzones
+
         window.addEventListener('load', () => {
             const container = document.getElementById('dropzones-container');
             const shuffledData = shuffleArray([...dropzoneData]);
+            
             shuffledData.forEach(data => {
                 const dropzone = document.createElement('div');
                 dropzone.classList.add('dropzone');
@@ -143,7 +177,7 @@
                 dropzone.innerHTML = data.content;
                 container.appendChild(dropzone);
             });
-            // Trigger MathJax typesetting after adding content
+
             MathJax.typesetPromise().then(() => {
                 const dropzones = document.querySelectorAll('.dropzone');
                 dropzones.forEach(dropzone => {
@@ -154,19 +188,21 @@
                         e.preventDefault();
                         const id = e.dataTransfer.getData('text/plain');
                         const draggable = document.getElementById(id);
-                        if (dropzone.querySelectorAll('.draggable').length === 0) {
+                        if (!dropzone.querySelector('.draggable')) {
                             dropzone.appendChild(draggable);
                         }
                     });
                 });
             });
         });
+
         const draggables = document.querySelectorAll('.draggable');
         draggables.forEach(draggable => {
             draggable.addEventListener('dragstart', e => {
                 e.dataTransfer.setData('text/plain', draggable.id);
             });
         });
+
         document.getElementById('checkBtn').addEventListener('click', () => {
             const dropzones = document.querySelectorAll('.dropzone');
             let correctCount = 0;
@@ -185,9 +221,8 @@
                 }
             });
             const feedback = document.getElementById('feedback');
-            feedback.textContent = `You got ${correctCount} out of 8 correct! If incorrect, review the lecture notes for clarification.`;
+            feedback.textContent = `You got ${correctCount} out of 7 correct! If incorrect, review the notes for this topic for clarification.`;
         });
     </script>
 </body>
 </html>
-```

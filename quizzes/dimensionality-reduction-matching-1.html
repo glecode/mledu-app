@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecture 5A Drag and Drop Quiz 2</title>
+    <title>Dimensionality reduction: matching 1</title>
     <script type="text/x-mathjax-config">
         MathJax = {
           tex: {
@@ -15,7 +15,7 @@
           svg: { fontCache: 'global' }
         };
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <script src="../vendor/mathjax-3.2.2/es5/tex-svg.js" id="MathJax-script" async></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -88,72 +88,43 @@
     </style>
 </head>
 <body>
-    <h1>Lecture 5A Drag and Drop Quiz 2</h1>
-    <p>Instructions: drag the terms from the left to their correct definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
- 
+    <h1>Dimensionality reduction: matching 1</h1>
+    <p>Instructions: drag the terms from the left to their simple explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refresh to reorder.</p>
+    
     <div class="quiz-container">
         <div class="draggables">
             <h2>Terms</h2>
-            <div class="draggable" draggable="true" id="knn_k">k</div>
-            <div class="draggable" draggable="true" id="bias_term">Bias term (in KNN)</div>
-            <div class="draggable" draggable="true" id="distractor1">Polynomial degree</div>
-            <div class="draggable" draggable="true" id="variance_term">Variance term (in KNN)</div>
-            <div class="draggable" draggable="true" id="in_sample">In-sample Error</div>
-            <div class="draggable" draggable="true" id="distractor2">Lasso penalty</div>
-            <div class="draggable" draggable="true" id="optimism">Optimism</div>
-            <div class="draggable" draggable="true" id="small_k">Effect of small number of neighbours in KNN</div>
-            <div class="draggable" draggable="true" id="distractor3">Learning rate</div>
-            <div class="draggable" draggable="true" id="large_k">Effect of large number of neighbours in KNN</div>
+            <div class="draggable" draggable="true" id="high_dimensionality">A high dimensionality issue</div>
+            <div class="draggable" draggable="true" id="dimension_reduction">Dimension Reduction</div>
+            <div class="draggable" draggable="true" id="first_pc">First Principal Component</div>
+            <div class="draggable" draggable="true" id="subsequent_pc">2nd, 3rd, 4th,... Principal Components</div>
+            <div class="draggable" draggable="true" id="pcr">Principal Component Regression (PCR)</div>
+            <div class="draggable" draggable="true" id="loadings">Loadings</div>
+            <div class="draggable" draggable="true" id="pcr_coefficients">PCR Coefficients</div>
         </div>
-     
+        
         <div class="dropzones" id="dropzones-container">
             <h2>Definitions</h2>
             <!-- Dropzones will be inserted here dynamically -->
         </div>
     </div>
- 
+    
     <button id="checkBtn">Check Answers</button>
     <div id="feedback"></div>
 
     <script>
+        // Array of dropzone definitions (fixed content)
         const dropzoneData = [
-            { 
-                id: 'knn_k-def', 
-                correct: 'knn_k', 
-                content: 'The parameter that determines how many training observations are used to form the prediction at a given point in KNN.' 
-            },
-            { 
-                id: 'bias_term-def', 
-                correct: 'bias_term', 
-                content: 'The term \\([E\\hat{f}(x_0) - f(x_0)]^2\\) in the KNN error decomposition. It decreases as \\(k\\) gets smaller.' 
-            },
-            { 
-                id: 'variance_term-def', 
-                correct: 'variance_term', 
-                content: 'The term \\(E[(\\hat{f}(x_0) - E\\hat{f}(x_0))^2]\\) in the KNN error decomposition. It equals \\(\\sigma_\\varepsilon^2 / k\\).' 
-            },
-            { 
-                id: 'in_sample-def', 
-                correct: 'in_sample', 
-                content: 'The expected prediction error calculated using the same x values as the training data but averaging over all possible new response values given these x values.' 
-            },
-            { 
-                id: 'optimism-def', 
-                correct: 'optimism', 
-                content: 'The amount by which the training error underestimates the true generalisation error of the model.' 
-            },
-            { 
-                id: 'small_k-def', 
-                correct: 'small_k', 
-                content: 'A more flexible (wiggly) fit with lower bias but higher variance.' 
-            },
-            { 
-                id: 'large_k-def', 
-                correct: 'large_k', 
-                content: 'A smoother estimate with lower variance but higher bias. In the extreme case the prediction approaches the global mean.' 
-            }
+            { id: 'high_dimensionality-def', correct: 'high_dimensionality', content: 'When p is large, overfitting is a problem.' },
+            { id: 'dimension_reduction-def', correct: 'dimension_reduction', content: 'Reducing p predictors to M << p new predictors without much loss of information.' },
+            { id: 'first_pc-def', correct: 'first_pc', content: '\\( \\phi_1 = \\arg \\max_{\\| \\phi \\| = 1} \\text{Var}(\\phi\' X) \\)' },
+            { id: 'subsequent_pc-def', correct: 'subsequent_pc', content: '\\( \\phi_m = \\arg \\max_{\\| \\phi \\| = 1} \\text{Var}(\\phi\' X) \\) subject to being orthogonal to previous components.' },
+            { id: 'pcr-def', correct: 'pcr', content: 'Regression of Y on the first M principal components \\( Z_m = \\sum_{j=1}^p \\phi_{jm} X_j \\).' },
+            { id: 'loadings-def', correct: 'loadings', content: 'Coefficients \\( \\phi_{jm} \\) in \\( Z_m = \\sum_{j=1}^p \\phi_{jm} X_j \\), representing variable contributions to the m-th PC.' },
+            { id: 'pcr_coefficients-def', correct: 'pcr_coefficients', content: 'The coefficients in a regression of Y on the principal components.' }
         ];
 
+        // Function to shuffle an array (Fisher-Yates shuffle)
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -162,10 +133,11 @@
             return array;
         }
 
+        // On page load, shuffle and create dropzones
         window.addEventListener('load', () => {
             const container = document.getElementById('dropzones-container');
             const shuffledData = shuffleArray([...dropzoneData]);
-            
+
             shuffledData.forEach(data => {
                 const dropzone = document.createElement('div');
                 dropzone.classList.add('dropzone');
@@ -174,17 +146,19 @@
                 container.appendChild(dropzone);
             });
 
+            // Trigger MathJax typesetting after adding content
             MathJax.typesetPromise().then(() => {
                 const dropzones = document.querySelectorAll('.dropzone');
                 dropzones.forEach(dropzone => {
                     dropzone.addEventListener('dragover', e => {
                         e.preventDefault();
                     });
+
                     dropzone.addEventListener('drop', e => {
                         e.preventDefault();
                         const id = e.dataTransfer.getData('text/plain');
                         const draggable = document.getElementById(id);
-                        if (dropzone.querySelectorAll('.draggable').length === 0) {
+                        if (!dropzone.querySelector('.draggable')) {
                             dropzone.appendChild(draggable);
                         }
                     });
@@ -202,7 +176,6 @@
         document.getElementById('checkBtn').addEventListener('click', () => {
             const dropzones = document.querySelectorAll('.dropzone');
             let correctCount = 0;
-
             dropzones.forEach(dropzone => {
                 const draggable = dropzone.querySelector('.draggable');
                 if (draggable) {
@@ -217,9 +190,8 @@
                     }
                 }
             });
-
             const feedback = document.getElementById('feedback');
-            feedback.textContent = `You got ${correctCount} out of 7 correct!`;
+            feedback.textContent = `You got ${correctCount} out of 7 correct! If incorrect, review the notes for this topic for clarification.`;
         });
     </script>
 </body>

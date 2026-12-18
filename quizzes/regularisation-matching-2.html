@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecture 5A Drag and Drop Quiz 1</title>
+    <title>Regularisation: matching 2</title>
     <script type="text/x-mathjax-config">
         MathJax = {
           tex: {
@@ -88,43 +88,81 @@
     </style>
 </head>
 <body>
-    <h1>Lecture 5A Drag and Drop Quiz 1</h1>
-    <p>Instructions: drag the terms from the left to their simple explanations/definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
-  
+    <h1>Regularisation: matching 2</h1>
+    <p>Instructions: drag the terms from the left to their correct explanations/definitions on the right. 
+    There are three distractor terms that do not match any definition — choose carefully. 
+    Once finished, click “Check Answers”. Refresh the page to reshuffle the definitions.</p>
+ 
     <div class="quiz-container">
         <div class="draggables">
             <h2>Terms</h2>
-            <div class="draggable" draggable="true" id="bias">Bias²</div>
-            <div class="draggable" draggable="true" id="variance">Variance</div>
-            <div class="draggable" draggable="true" id="irreducible">Irreducible Error</div>
-            <div class="draggable" draggable="true" id="overfitting">Overfitting</div>
-            <div class="draggable" draggable="true" id="underfitting">Underfitting</div>
-            <div class="draggable" draggable="true" id="generalisation_error">Generalisation Error</div>
-            <div class="draggable" draggable="true" id="training_error">Training Error</div>
-            <div class="draggable" draggable="true" id="optimism">Optimism</div>
+            <div class="draggable" draggable="true" id="ridge">Ridge Regression</div>
+            <div class="draggable" draggable="true" id="lasso">Lasso Regression</div>
+            <div class="draggable" draggable="true" id="l2">L2 Penalty</div>
+            <div class="draggable" draggable="true" id="l1">L1 Penalty</div>
+            <div class="draggable" draggable="true" id="lambda">Penalty/complexity/regularisation parameter for Ridge or Lasso estimation</div>
+            <div class="draggable" draggable="true" id="shrinkage">Shrinkage</div>
+            <div class="draggable" draggable="true" id="cv">Cross-Validation</div>
+            <div class="draggable" draggable="true" id="mspe">Mean Squared Prediction Error</div>
+            
+            <!-- Distractors -->
+            <div class="draggable" draggable="true" id="ols">Ordinary Least Squares</div>
+            <div class="draggable" draggable="true" id="stepwise">Stepwise Selection</div>
+            <div class="draggable" draggable="true" id="pcr">Principal Component Regression</div>
         </div>
-      
+     
         <div class="dropzones" id="dropzones-container">
             <h2>Definitions</h2>
-            <!-- Dropzones will be inserted here dynamically -->
         </div>
     </div>
-  
+ 
     <button id="checkBtn">Check Answers</button>
     <div id="feedback"></div>
+
     <script>
-        // Array of dropzone definitions (fixed content)
         const dropzoneData = [
-            { id: 'bias-def', correct: 'bias', content: 'The squared difference between the expected value of the estimated function \\( E[\\hat{f}(x_0)] \\) and the true function \\( f(x_0) \\).' },
-            { id: 'variance-def', correct: 'variance', content: 'The expected squared deviation of the estimated function \\( \\hat{f}(x_0) \\) from its expected value \\( E[\\hat{f}(x_0)] \\).' },
-            { id: 'irreducible-def', correct: 'irreducible', content: 'The variance of the error term \\( \\sigma_{\\varepsilon}^2 \\), representing inherent noise that cannot be reduced.' },
-            { id: 'overfitting-def', correct: 'overfitting', content: 'Occurs when a model is too complex, leading to low training error but high generalisation error due to capturing noise.' },
-            { id: 'underfitting-def', correct: 'underfitting', content: 'Occurs when a model is too simple, leading to high training and generalisation errors due to missing underlying patterns.' },
-            { id: 'generalisation_error-def', correct: 'generalisation_error', content: '\\( Err_{\\mathcal{T}} = E_{X^0,Y^0}[(Y^0-\\hat{f}(X^0))^2|\\mathcal{T}] \\)' },
-            { id: 'training_error-def', correct: 'training_error', content: 'The average loss \\( \\bar{err} \\) over the training sample, which is often an underestimate of the generalisation error.' },
-            { id: 'optimism-def', correct: 'optimism', content: 'The difference \\( op = Err_{in} - \\bar{err} \\), where the training error is optimistic about the model\'s performance.' }
+            { 
+                id: 'ridge-def', 
+                correct: 'ridge', 
+                content: 'A shrinkage method that adds an L2 penalty to the loss function, shrinking all coefficient estimates towards zero while retaining every variable.' 
+            },
+            { 
+                id: 'lasso-def', 
+                correct: 'lasso', 
+                content: 'A shrinkage and selection method that adds an L1 penalty to the loss function, driving some coefficient estimates exactly to zero.' 
+            },
+            { 
+                id: 'l2-def', 
+                correct: 'l2', 
+                content: 'The penalty term \\( \\lambda \\sum_{j=1}^p \\beta_j^2 \\) added to the residual sum of squares in Ridge regression.' 
+            },
+            { 
+                id: 'l1-def', 
+                correct: 'l1', 
+                content: 'The penalty term \\( \\lambda \\sum_{j=1}^p |\\beta_j| \\) added to the residual sum of squares in Lasso regression.' 
+            },
+            { 
+                id: 'lambda-def', 
+                correct: 'lambda', 
+                content: 'The non-negative hyperparameter \\( \\lambda \\) that controls the strength of regularisation. Its optimal value is chosen by cross-validation.' 
+            },
+            { 
+                id: 'shrinkage-def', 
+                correct: 'shrinkage', 
+                content: 'The reduction in the absolute magnitude of the coefficient estimates caused by adding a penalty to the objective function.' 
+            },
+            { 
+                id: 'cv-def', 
+                correct: 'cv', 
+                content: 'The resampling technique that divides the training data into folds to select the value of \\( \\lambda \\) giving the lowest prediction error.' 
+            },
+            { 
+                id: 'mspe-def', 
+                correct: 'mspe', 
+                content: 'The performance measure \\( \\frac{1}{n} \\sum_{i=1}^n (y_i - \\hat{y}_i)^2 \\).' 
+            }
         ];
-        // Function to shuffle an array (Fisher-Yates shuffle)
+
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -132,10 +170,11 @@
             }
             return array;
         }
-        // On page load, shuffle and create dropzones
+
         window.addEventListener('load', () => {
             const container = document.getElementById('dropzones-container');
             const shuffledData = shuffleArray([...dropzoneData]);
+            
             shuffledData.forEach(data => {
                 const dropzone = document.createElement('div');
                 dropzone.classList.add('dropzone');
@@ -143,13 +182,11 @@
                 dropzone.innerHTML = data.content;
                 container.appendChild(dropzone);
             });
-            // Trigger MathJax typesetting after adding content
+
             MathJax.typesetPromise().then(() => {
                 const dropzones = document.querySelectorAll('.dropzone');
                 dropzones.forEach(dropzone => {
-                    dropzone.addEventListener('dragover', e => {
-                        e.preventDefault();
-                    });
+                    dropzone.addEventListener('dragover', e => e.preventDefault());
                     dropzone.addEventListener('drop', e => {
                         e.preventDefault();
                         const id = e.dataTransfer.getData('text/plain');
@@ -161,15 +198,18 @@
                 });
             });
         });
+
         const draggables = document.querySelectorAll('.draggable');
         draggables.forEach(draggable => {
             draggable.addEventListener('dragstart', e => {
                 e.dataTransfer.setData('text/plain', draggable.id);
             });
         });
+
         document.getElementById('checkBtn').addEventListener('click', () => {
             const dropzones = document.querySelectorAll('.dropzone');
             let correctCount = 0;
+            
             dropzones.forEach(dropzone => {
                 const draggable = dropzone.querySelector('.draggable');
                 if (draggable) {
@@ -184,10 +224,10 @@
                     }
                 }
             });
+            
             const feedback = document.getElementById('feedback');
-            feedback.textContent = `You got ${correctCount} out of 8 correct! If incorrect, review the lecture notes for clarification.`;
+            feedback.textContent = `You got ${correctCount} out of 8 correct! Review the notes on regularisation if any answers were incorrect.`;
         });
     </script>
 </body>
 </html>
-```

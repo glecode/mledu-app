@@ -7,7 +7,7 @@ import { renderQuizHost } from './quizhost.js';
 
 export const app = { cfg: null, index: null, cat: null, paths: {}, units: {}, state: null };
 const $ = (s) => document.querySelector(s);
-const TYPE = { primer: ['P', 'Primer · read and recall'], workedexample: ['W', 'Worked example'], dragmatch: ['D', 'Drag-match · tap or drag each term'], jumbledcode: ['J', 'Jumbled lines · put the steps in order'], diagnostic: ['?', 'Diagnostic · optional, never a gate'] };
+const TYPE = { primer: ['P', 'Primer · read and recall'], workedexample: ['W', 'Worked example'], dragmatch: ['D', 'Drag-match · tap or drag each term'], jumbledcode: ['J', 'Jumbled lines · put the steps in order'], diagnostic: ['?', 'Optional'] };
 const conceptTitle = (c) => (app.cat.concepts.find(x => x.id === c)?.title || c).split(/[,;(]/)[0].trim();
 const LEVELS = ['not started', 'seen', 'practising', 'secure', 'mastered'];
 
@@ -33,6 +33,16 @@ async function boot() {
   import('./swclient.js').then(m => m.init(app, header, banner)).catch(() => {});
 }
 export function save(now) { S.save(now); }
+// University-computer mode: tab-only storage, no service worker, this app's caches cleared.
+const SW = { clearAppCaches: () => import('./swclient.js').then(m => m.clearAppCaches()).catch(() => {}) };
+async function setUniversityMode(on) {
+  app.state.settings.mws_hint = on;
+  await S.flush();
+  await S.setSessionOnly(on);
+  if (on) { app.offlineReady = false; await SW.clearAppCaches(); }
+  else import('./swclient.js').then(m => m.init(app, header, banner)).catch(() => {});
+  save(true);
+}
 function applyMotion() { const m = app.state.settings.motion; if (m === 'device') delete document.documentElement.dataset.motion; else document.documentElement.dataset.motion = m === 'on' ? 'reduce' : 'full'; }
 
 export function banner(kind, extra) {
@@ -44,13 +54,14 @@ app.offlineReady = false;
 export function header() {
   const hd = $('#hdr'); const st = S.status; const r = (location.hash.split('/')[1] || 'path');
   hd.textContent = '';
-  hd.append(h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }, '▢'), app.cfg.app_name, h('small', {}, '· ' + app.cfg.module_label)));
+  hd.append(h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }, '▢'), app.cfg.app_name));
   if (!app.state.settings.first_run_done) { hd.append(h('div', { class: 'status' }, 'Welcome')); return; }
   const nav = h('nav', { class: 'menu', 'aria-label': 'Main' });
-  for (const [k, t] of [['path', 'My path'], ['progress', 'My progress'], ['help', 'Help'], ['settings', 'Settings']])
+  for (const [k, t] of [['path', 'My path'], ['overall', 'Overall path'], ['progress', 'My progress'], ['help', 'Help'], ['settings', 'Settings']])
     nav.append(h('a', { href: '#/' + k, 'aria-current': (r === k || (k === 'path' && ['step', 'survey'].includes(r))) ? 'page' : null }, t));
   hd.append(nav);
-  let saved = st.readOnly ? 'Not saving in this tab' : st.saving ? 'Saving…' : st.lastSaved ? `✓ Saved on this device · ${time(st.lastSaved)}` : '✓ Saved on this device';
+  const sess = st.backend === 'session';
+  let saved = st.readOnly ? 'Not saving in this tab' : st.saving ? 'Saving…' : sess ? (st.lastSaved ? `✓ Saved for this tab only · ${time(st.lastSaved)}` : '✓ Saved for this tab only') : st.lastSaved ? `✓ Saved on this device · ${time(st.lastSaved)}` : '✓ Saved on this device';
   if (st.backend === 'memory') saved = 'Not saved: this browser is blocking storage. Download a copy in Settings.';
   hd.append(h('div', { class: 'status', role: 'status', 'aria-live': 'polite' }, h('span', { id: 'savestate' }, saved),
     !navigator.onLine ? h('span', { class: 'pill off' }, 'Offline') : null,
@@ -62,7 +73,7 @@ function route() {
   const main = $('#main'); main.textContent = '';
   if (!app.state.settings.first_run_done && parts[0] !== 'quiz' && parts[0] !== 'quizzes') { header(); return firstRun(main); }
   header();
-  const v = { '': home, path: home, step: stepView, progress, help, settings, survey, quiz: quizView, quizzes: quizList }[parts[0]] || home;
+  const v = { '': home, path: home, overall: overall, step: stepView, progress, help, settings, survey, quiz: quizView, quizzes: quizList }[parts[0]] || home;
   v(main, parts.slice(1));
   main.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
@@ -74,9 +85,10 @@ function firstRun(main) {
     h('h1', {}, 'Welcome to the learning app'),
     h('p', { class: 'muted' }, 'Short weekly paths: read a primer, follow a worked example, then practise with matching and ordering activities.'),
     h('div', { class: 'note' }, 'Your progress is saved only on this device, and nothing is sent anywhere.', h('br'), 'On a University computer, also save a copy to a file (for example M:) before you log off.'),
-    h('label', { class: 'check', style: 'margin:14px 0' }, tick, h('span', {}, h('b', {}, 'This is a University computer'), h('br'), h('span', { class: 'small muted' }, 'Helps the app remind you to save a copy before you log off. Optional.'))),
+    h('label', { class: 'check', style: 'margin:14px 0' }, tick, h('span', {}, h('b', {}, 'This is a University computer'), h('br'), h('span', { class: 'small muted' }, 'Helps the app remind you to save a copy before you log off. On a University computer, progress is kept only while this tab is open. Optional.'))),
     h('div', { class: 'row' }, h('button', { class: 'btn primary', id: 'start', onclick: () => {
       app.state.settings.first_run_done = true; app.state.settings.storage_note_seen = true; app.state.settings.mws_hint = tick.checked;
+      if (tick.checked) { S.setSessionOnly(true).then(() => SW.clearAppCaches()); }
       save(true); S.persist(false); location.hash = '#/path'; route();
     } }, 'Start →'), h('span', { class: 'small muted' }, 'Takes you to this week’s path.'))));
 }
@@ -118,6 +130,39 @@ function mwsReminder() {
     h('div', { class: 'row', style: 'margin-top:8px' }, h('a', { class: 'btn secondary', href: '#/settings' }, 'Save a copy'), h('button', { class: 'btn light', onclick: () => { sessionStorage.setItem('lp:mws-hide', '1'); box.remove(); } }, 'Hide for now')));
   return box;
 }
+const TRAIL_LABEL = { primer: 'Primer', workedexample: 'Worked example', dragmatch: 'Match terms', jumbledcode: 'Put in order' };
+// Option A "a trail above the list": every stop keeps its step number (no ticks); the optional concept check is a smaller dashed stop.
+function trail(steps, cur, dg) {
+  const nodes = [];
+  if (dg) { const d = app.state.diagnostics[dg.id]; const done = !!(d?.pre || d?.post);
+    nodes.push(h('a', { class: 'nd opt', href: '#/step/diagnostic', 'data-stop': 'check' }, h('span', { class: 'circ opt' + (done ? ' done' : ''), 'aria-hidden': 'true' }), h('small', {}, 'Optional check'), h('span', { class: 'sr' }, done ? ' (done)' : ' (not done)'))); }
+  for (const s of steps) {
+    const st = stepStatus(s); const now = s === cur && st !== 'done';
+    nodes.push(h('a', { class: 'nd' + (now ? ' now' : ''), href: '#/step/' + s.n, 'data-stop': s.n, 'aria-current': now ? 'step' : null },
+      h('span', { class: 'circ' + (st === 'done' ? ' done' : now ? ' now' : st === 'in-progress' ? ' started' : ''), 'aria-hidden': 'true' }, String(s.n)),
+      h('small', {}, `${s.n} · ${TRAIL_LABEL[s.unit.type] || s.unit.type}`), now ? h('span', { class: 'here' }, 'You are here') : null,
+      h('span', { class: 'sr' }, st === 'done' ? ' (done)' : st === 'in-progress' ? ' (in progress)' : ' (not started)')));
+  }
+  const box = h('nav', { class: 'trail', id: 'trail', 'aria-label': 'Where you are in this path' }, h('div', { class: 'lab' }, 'Where you are in this path'), h('div', { class: 'nodes' }, h('div', { class: 'fill', 'aria-hidden': 'true' }), nodes));
+  // progress line runs from the first stop to the current stop (or the last stop when all are done)
+  const idx = nodes.findIndex(n => n.classList.contains('now')); const target = idx >= 0 ? idx : nodes.length - 1;
+  const pct = nodes.length > 1 ? (target / (nodes.length - 1)) * 100 : 0;
+  box.querySelector('.nodes').style.setProperty('--stops', nodes.length);
+  box.querySelector('.fill').style.width = `calc((100% - 100% / ${nodes.length}) * ${pct / 100})`;
+  return box;
+}
+// Descriptive heading for each topic's list of steps (replaces the generic "Steps in this path").
+const STEPS_HEADING = {
+  'mp-sample-week': 'Trees, random forests and ensemble methods',
+  'mp-trees-ensembles-more-practice': 'More practice with trees, random forests and ensembles',
+  'mp-dimensionality-reduction': 'High dimensionality, principal components and principal component regression',
+  'mp-regularisation': 'Regularisation, ridge and lasso',
+  'mp-bias-variance-knn': 'Bias, variance and nearest neighbours',
+  'mp-post-double-lasso': 'Post-double lasso',
+  'mp-nn-layers-losses': 'Neural network layers, loss functions and regularisation',
+  'mp-gradient-descent-backprop': 'Gradient descent and backpropagation',
+  'mp-sgd-variants': 'Batch, mini-batch and stochastic gradient descent'
+};
 function home(main) {
   const { p, steps } = pathSteps();
   const cur = steps.find(s => stepStatus(s) !== 'done') || steps[steps.length - 1];
@@ -148,7 +193,8 @@ function home(main) {
       h('div', { class: 'row small' }, h('label', {}, 'Path ', sel), h('label', {}, 'Show ', cf), h('span', { class: 'chip' }, 'Tier: Core')),
       h('div', { class: 'hero' }, h('div', {}, h('div', { class: 'k' }, 'Continue where you left off'), h('div', { class: 't' }, `Step ${cur.n} of ${steps.length} · ${stepTitle(cur)}`), h('div', { class: 'small' }, TYPE[cur.unit.type]?.[1])),
         h('a', { class: 'btn light', href: '#/step/' + cur.n, id: 'continue' }, 'Continue →')),
-      h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, 'Steps in this path'), h('span', { class: 'small muted' }, `Step ${cur.n} of ${steps.length} · you can jump to any step`)),
+      trail(steps, cur, dg),
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', { id: 'steps-heading' }, STEPS_HEADING[p.id] || pathTitle(p.id)), h('span', { class: 'small muted' }, `Step ${cur.n} of ${steps.length} · you can jump to any step`)),
       list,
       h('div', { class: 'row', style: 'margin-top:16px' }, h('a', { class: 'btn secondary', href: '#/survey', id: 'finish' }, 'Finish this session'), nextTopic ? h('span', { id: 'related-next' }, topicLink(nextTopic, 'Related next')) : null)),
     h('div', {},
@@ -231,13 +277,13 @@ function quizView(main, [file]) {
   const f = decodeURIComponent(file || '');
   if (!/^[A-Za-z0-9_.-]+\.html$/.test(f)) return quizList(main);
   const st = app.state.steps['quiz/' + f] ||= { status: 'not-started', attempts: 0, hints_used: [], confidence: [], draft: null };
-  renderQuizHost(main, { file: 'quizzes/' + f, unit: null, st, head: h('div', { class: 'unit-head' }, h('a', { class: 'btn secondary', href: '#/quizzes' }, '← All quizzes'), h('h1', {}, f.replace('.html', '').replace(/_/g, ' '))), next: null, back: '#/quizzes',
+  renderQuizHost(main, { file: 'quizzes/' + f, unit: null, st, head: h('div', { class: 'unit-head' }, h('a', { class: 'btn secondary', href: '#/quizzes' }, '← All quizzes'), h('h1', {}, QUIZZES.find(([q]) => q + '.html' === f)?.[1] || 'Matching quiz')), next: null, back: '#/quizzes',
     onCheck: (items, hint, conf, score, n) => { st.attempts++; st.last_result = { score, n }; save(); }, onDraft: () => save() });
 }
-const QUIZZES = ['Lecture2A_quiz1', 'Lecture2A_quiz2', 'Lecture3A_quiz1', 'Lecture3A_quiz2', 'Lecture4A_quiz1', 'Lecture4A_quiz1.corrected', 'Lecture4A_quiz2', 'Lecture5A_quiz1', 'Lecture5A_quiz2', 'Lecture6A_quiz1', 'Lecture7A_quiz1', 'Lecture8A_quiz1', 'Lecture9A_quiz1'];
+const QUIZZES = [['dimensionality-reduction-matching-1', 'Dimensionality reduction: matching 1'], ['dimensionality-reduction-matching-2', 'Dimensionality reduction: matching 2'], ['regularisation-matching-1', 'Regularisation: matching 1'], ['regularisation-matching-2', 'Regularisation: matching 2'], ['trees-ensembles-matching-1', 'Trees and ensembles: matching 1'], ['trees-ensembles-matching-2', 'Trees and ensembles: matching 2'], ['bias-variance-matching-1', 'Bias, variance and prediction error: matching'], ['nearest-neighbours-matching-2', 'Nearest neighbours and error: matching'], ['post-double-lasso-matching-1', 'Post-double lasso: matching'], ['gradient-descent-backpropagation-matching-1', 'Gradient descent and backpropagation: matching'], ['neural-network-layers-matching-1', 'Neural network layers, losses and regularisation: matching'], ['gradient-descent-variants-matching-1', 'Gradient descent variants: matching']];
 function quizList(main) {
-  main.append(h('h1', {}, 'Practice quizzes'), h('p', { class: 'muted' }, 'The original matching quizzes, with tap-to-place added. One quiz is listed twice: the corrected copy and the original (which can only reach 6 of 8, kept for testing).'),
-    h('ul', {}, QUIZZES.map((q, i) => h('li', {}, h('a', { href: '#/quiz/' + q + '.html' }, 'Matching quiz ' + (i + 1) + (q.includes('.corrected') ? ' (corrected copy)' : q === 'Lecture4A_quiz1' ? ' (original)' : ''))))));
+  main.append(h('h1', {}, 'Practice quizzes'), h('p', { class: 'muted' }, 'The matching quizzes, with tap-to-place added.'),
+    h('ul', {}, QUIZZES.map(([q, t]) => h('li', {}, h('a', { href: '#/quiz/' + q + '.html' }, t)))));
 }
 function jumbled(main, s, steps, st) {
   const c = s.unit.content; const lines = c.lines; const n = c.solution.length;
@@ -270,10 +316,12 @@ function jumbled(main, s, steps, st) {
     typeset(res);
   } }, 'Check answers');
   function reset() { order = Array(n).fill(null); st.draft.order = order; hl.reset(); res.textContent = ''; save(); draw(); }
-  main.append(unitHead(s, steps.length), h('p', {}, c.instructions.replace('Drag the lines into the right order (or tap a line, then tap its position)', 'Tap a line, then tap its position')), live, wrap, hl.box, conf.el,
+  main.append(unitHead(s, steps.length), touchHint(), h('p', {}, c.instructions.replace('Drag the lines into the right order (or tap a line, then tap its position)', 'Tap a line, then tap its position')), live, wrap, hl.box, conf.el,
     h('div', { class: 'qfoot' }, hl.btn, h('button', { class: 'btn secondary', id: 'undo', onclick: () => { if (hist.length) { order = hist.pop(); st.draft.order = order; save(); draw(); } } }, 'Undo last placement'), h('button', { class: 'btn secondary', onclick: reset }, 'Reset this step'), h('span', { class: 'grow' }, 'Your work is saved automatically'), check), res);
   draw();
 }
+// Shown only on touch screens / coarse pointers (CSS), where dragging does not work well.
+export function touchHint() { return h('p', { class: 'note touch-hint', id: 'touchhint' }, 'Tap an item, then tap a slot to place it.'); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } if (a.join() === a.slice().sort().join() && a.length > 1) a.reverse(); return a; }
 export function confidence(st) {
   let v = st.draft?.confidence || null; const ctl = h('div', { class: 'seg-ctl', role: 'group', 'aria-label': 'How sure are you' });
@@ -294,7 +342,7 @@ function diagnostic(main) {
       const correct = items.filter(i => ans[i.id] === i.correct).length;
       rec[form] = { done: new Date().toISOString(), answers: ans, correct };
       rec.suggested_tier = 'core'; save(true);
-      res.textContent = ''; res.append(h('div', { class: 'card' }, h('h2', {}, `${correct} of ${items.length} correct`), items.map(i => h('p', {}, (ans[i.id] === i.correct ? '✓ ' : '✗ '), i.feedback.why)), h('p', { class: 'muted' }, 'Suggested starting tier: Core. This is a suggestion only. Nothing is locked.'), h('a', { class: 'btn secondary', href: '#/path' }, 'Back to my path')));
+      res.textContent = ''; res.append(h('div', { class: 'card' }, h('h2', {}, `${correct} of ${items.length} correct`), items.map(i => h('p', {}, (ans[i.id] === i.correct ? '✓ ' : '✗ '), i.feedback.why)), h('p', { class: 'muted' }, 'Suggested starting tier: Core. This is a suggestion only.'), h('a', { class: 'btn secondary', href: '#/path' }, 'Back to my path')));
       typeset(res);
     } }, 'Check answers'), h('a', { class: 'btn light', href: '#/path' }, 'Skip')), res);
   typeset(body);
@@ -343,10 +391,128 @@ function progress(main) {
 }
 function help(main) {
   main.append(h('h1', {}, 'Help'), h('div', { class: 'grid2s' },
-    h('div', { class: 'card' }, h('h2', {}, 'How it works'), h('p', {}, 'Each week has a short path. You can do the steps in any order; nothing is locked.'), h('p', {}, 'Mastery goes from 0 to 4: ' + LEVELS.join(', ') + '. It moves up as you get answers right, a bit less if you used hints.'), h('p', {}, 'Before you check, you can say how sure you are. Answers you were sure about but got wrong are worth revisiting.')),
+    h('div', { class: 'card' }, h('h2', {}, 'How it works'), h('p', {}, 'Each week has a short path. You can do the steps in any order.'), h('p', {}, 'Mastery goes from 0 to 4: ' + LEVELS.join(', ') + '. It moves up as you get answers right, a bit less if you used hints.'), h('p', {}, 'Before you check, you can say how sure you are. Answers you were sure about but got wrong are worth revisiting.')),
     h('div', { class: 'card' }, h('h2', {}, 'Matching activities'), h('p', {}, 'Tap a term, then tap the box where it belongs. Or drag with a mouse. With a keyboard: Tab to a term, press Enter, Tab to a box, press Enter. Press Esc to cancel.')),
     h('div', { class: 'card' }, h('h2', {}, 'Saving and privacy'), h('p', {}, 'Your progress is saved only in this browser on this device. Nothing is sent anywhere. On a University computer, save a copy to a file (for example your M: drive) before you log off: go to Settings.'), h('p', {}, 'The optional end-of-session feedback opens Microsoft Forms in a new tab and sends only your answers to those questions.')),
     h('div', { class: 'card' }, h('h2', {}, 'Offline'), h('p', {}, 'After the first visit the app works without an internet connection. “Ready to use offline” shows when it is ready.'), h('p', {}, h('a', { href: '#/quizzes' }, 'All practice quizzes')))));
+}
+
+// ---- Overall path: every topic path in the context of the whole topic tree ----
+// Prerequisite links come from the catalogue's concept prerequisites. Opening a NEW node from this view
+// needs its prerequisites to be completed (the steps that teach them are done; mastery is not required).
+// Nodes already started or done stay open. The numbered topic paths themselves are never gated.
+const usableUnit = (id) => { const u = app.units[id]; return u && u.status !== 'needs-source-material' && u.status !== 'retired'; };
+function stepsOf(pid) {
+  const p = app.paths[pid];
+  return p.steps.map(s => s.units.filter(u => u.tier === 'core').map(u => u.unit).filter(usableUnit))
+    .filter(ids => ids.length)
+    .map((ids, i) => ({ n: i + 1, pid, unit: app.units[ids[0]], key: pid + '/' + ids[0], units: ids.map(id => app.units[id]), keys: ids.map(id => pid + '/' + id) }));
+}
+const allTopicIds = () => { const avail = app.index.entries.filter(e => e.type === 'path' && app.paths[e.id] && app.paths[e.id].status !== 'retired').map(e => e.id); return TOPIC_ORDER.filter(id => avail.includes(id)).concat(avail.filter(id => !TOPIC_ORDER.includes(id))); };
+const catConcept = (c) => app.cat.concepts.find(x => x.id === c);
+const SHORT = { 'c-high-dimensionality': 'High dimensionality', 'c-pca': 'Principal components', 'c-pcr': 'Principal component regression', 'c-regularisation': 'Regularisation', 'c-ridge': 'Ridge regression', 'c-lasso': 'Lasso', 'c-regression-trees': 'Regression trees', 'c-bagging': 'Bagging', 'c-random-forests': 'Random forests', 'c-bias-variance': 'Bias and variance', 'c-error-estimation': 'Estimating prediction error', 'c-model-selection-cv': 'Cross-validation', 'c-knn': 'Nearest neighbours', 'c-post-double-lasso': 'Post-double lasso', 'c-gradient-descent': 'Gradient descent', 'c-sgd-variants': 'Gradient descent variants', 'c-backpropagation': 'Backpropagation', 'c-nn-layers': 'Neural network layers', 'c-nn-losses': 'Neural network losses', 'c-nn-regularisation': 'Neural network regularisation' };
+const shortName = (c) => SHORT[c] || conceptTitle(c);
+const uniq = (a) => [...new Set(a)];
+// Concepts a step teaches: the main concept of each of its units.
+const stepConcepts = (s) => uniq(s.units.map(u => u.concept).filter(Boolean));
+// Prerequisite concepts of a step, ignoring prerequisites the step teaches itself.
+let TEACH = null;
+const lists = (s, c) => s.units.some(u => u.concept === c || (u.concepts || []).includes(c));
+// Steps that teach concept c: the steps whose main concept is c; if there are none (for example high
+// dimensionality, lasso), the first step of the topic that covers c and does not itself build on c.
+function teachingSteps(c) {
+  if (!TEACH) {
+    TEACH = {};
+    const all = allTopicIds().flatMap(pid => stepsOf(pid));
+    for (const c of app.cat.concepts.map(x => x.id)) {
+      const prim = all.filter(s => s.units.some(u => u.concept === c));
+      if (prim.length) { TEACH[c] = prim; continue; }
+      const intro = [];
+      for (const pid of allTopicIds()) { const st = stepsOf(pid).filter(s => lists(s, c)); if (st.length) intro.push(st[0]); }
+      TEACH[c] = intro;
+    }
+  }
+  return TEACH[c] || [];
+}
+const conceptDone = (c) => { const t = teachingSteps(c); return t.length > 0 && t.every(s => stepStatus(s) === 'done'); };
+// Prerequisite concepts of a step:
+//  - the prerequisites recorded on its units, plus the catalogue prerequisites of its main concepts;
+//  - plus catalogue prerequisites of a concept it covers, when that concept is introduced in this step or earlier
+//    in the same topic and the prerequisite is taught in another topic (for example ridge and lasso build on bias and variance).
+// Prerequisites that this step itself teaches or introduces are left out.
+function stepPrereqs(s) {
+  const prim = stepConcepts(s);
+  const out = s.units.flatMap(u => u.prerequisites || []).concat(prim.flatMap(c => catConcept(c)?.prerequisites || []));
+  const covered = uniq(s.units.flatMap(u => u.concepts || []));
+  for (const c of covered) {
+    const ts = teachingSteps(c);
+    const introHere = ts.some(t => t.pid === s.pid && t.n <= s.n);
+    if (!introHere) continue;
+    for (const q of catConcept(c)?.prerequisites || []) if (!teachingSteps(q).some(t => t.pid === s.pid)) out.push(q);
+  }
+  return uniq(out).filter(c => !prim.includes(c) && !teachingSteps(c).some(t => t.key === s.key));
+}
+const topicStatus = (pid) => { const st = stepsOf(pid).map(stepStatus); return st.length && st.every(x => x === 'done') ? 'done' : st.some(x => x !== 'not-started') ? 'in-progress' : 'not-started'; };
+function topicPrereqs(pid) {
+  const steps = stepsOf(pid);
+  const cs = uniq(steps.flatMap(s => s.units.flatMap(u => [u.concept, ...(u.concepts || [])])).concat(app.paths[pid].concepts || []).filter(Boolean));
+  return uniq(cs.flatMap(c => catConcept(c)?.prerequisites || [])).filter(c => !teachingSteps(c).some(t => t.pid === pid));
+}
+const missingFor = (node, prereqs) => (node !== 'not-started' ? [] : prereqs.filter(c => !conceptDone(c)));
+function buildsOn(prereqs) { return prereqs.length ? h('div', { class: 'builds', 'data-builds': prereqs.join(' ') }, 'Builds on: ' + prereqs.map(shortName).join(' and ')) : null; }
+function missingNote(missing) { return missing.length ? h('div', { class: 'missing', 'data-missing': missing.join(' ') }, 'Opens after you finish ' + missing.map(shortName).join(' and ') + '.') : null; }
+function openFromOverall(pid, n, missing) {
+  if (missing.length) return;
+  app.state.settings.module_path_id = pid; sessionStorage.removeItem('lp:filter'); save();
+  location.hash = n ? '#/step/' + n : '#/path'; route();
+}
+// Overall path never shows "(proof of concept)".
+const overallTitle = (id) => neutral(app.paths[id]?.title || id);
+function overall(main) {
+  TEACH = null;
+  const ids = allTopicIds();
+  const areas = (app.cat.areas || []).map(a => ({ a, topics: [] }));
+  const areaOf = (pid) => { const cs = stepsOf(pid).flatMap(stepConcepts); const counts = (app.cat.areas || []).map(a => cs.filter(c => a.concepts.includes(c)).length); const i = counts.indexOf(Math.max(...counts)); return i; };
+  for (const pid of ids) areas[areaOf(pid)]?.topics.push(pid);
+  const statusChip = (st) => st === 'done' ? h('span', { class: 'chip done' }, '✓ Done') : st === 'in-progress' ? h('span', { class: 'chip now' }, 'In progress') : h('span', { class: 'chip' }, 'Not started');
+  const tree = h('div', { class: 'tree', id: 'overall-tree' });
+  for (const { a, topics } of areas) {
+    if (!topics.length) continue; // areas with no learning material yet are left out
+    const sec = h('section', { class: 'card area', 'data-area': a.id }, h('h2', {}, a.title));
+    for (const pid of topics) {
+      const tst = topicStatus(pid); const tpre = topicPrereqs(pid); const tmiss = missingFor(tst, tpre);
+      const links = TOPIC_LINKS[pid] || {};
+      const sugg = [links.before ? 'Suggested before this: ' + overallTitle(links.before) : null, links.next ? 'Related next: ' + overallTitle(links.next) : null].filter(Boolean);
+      const steps = stepsOf(pid);
+      const done = steps.filter(s => stepStatus(s) === 'done').length;
+      const head = h(tmiss.length ? 'div' : 'button', { class: 'tnode' + (tmiss.length ? ' waiting' : ''), 'data-topic-node': pid, 'data-status': tst, onclick: tmiss.length ? null : () => openFromOverall(pid, null, tmiss), 'aria-disabled': tmiss.length ? 'true' : null },
+        h('span', { class: 'tt' }, overallTitle(pid)), statusChip(tst), h('span', { class: 'small muted' }, `${done} of ${steps.length} steps done`));
+      const box = h('div', { class: 'topic', 'data-topic': pid }, head, buildsOn(tpre), missingNote(tmiss),
+        sugg.length ? h('div', { class: 'small muted sugg', 'data-suggested': pid }, sugg.join(' · ') + ' (suggestions only)') : null);
+      const ol = h('ol', { class: 'snodes' });
+      for (const s of steps) {
+        const st = stepStatus(s); const pre = stepPrereqs(s); const miss = missingFor(st, pre);
+        const label = h('span', { class: 'st' }, h('span', { class: 'sn' }, String(s.n)), h('span', {}, stepTitle(s)));
+        const node = h('li', { class: 'snode' + (miss.length ? ' waiting' : ''), 'data-step-node': pid + '/' + s.n, 'data-status': st },
+          h(miss.length ? 'div' : 'button', { class: 'sbtn', onclick: miss.length ? null : () => openFromOverall(pid, s.n, miss), 'aria-disabled': miss.length ? 'true' : null },
+            label, statusChip(st), bar(app.state.mastery[s.unit.concept]?.score)),
+          buildsOn(pre), missingNote(miss));
+        ol.append(node);
+      }
+      const dg = pathDiagnostic(app.paths[pid]);
+      if (dg) { const d = app.state.diagnostics[dg.id]; ol.append(h('li', { class: 'snode check', 'data-step-node': pid + '/check' },
+        h('button', { class: 'sbtn', onclick: () => openFromOverall(pid, 'diagnostic', []) }, h('span', { class: 'st' }, h('span', { class: 'sn opt' }, '?'), h('span', {}, 'Optional concept check')), h('span', { class: 'chip' + (d?.pre ? ' done' : '') }, d?.post ? '✓ Done (before & after)' : d?.pre ? '✓ Done (before)' : 'Optional')))); }
+      box.append(ol);
+      const mast = h('div', { class: 'tmast' }, app.paths[pid].concepts.map(c => h('span', { class: 'row small' }, shortName(c), bar(app.state.mastery[c]?.score))));
+      box.append(mast);
+      sec.append(box);
+    }
+    tree.append(sec);
+  }
+  main.append(h('h1', {}, 'Overall path'),
+    h('p', { class: 'muted' }, 'All the topics, grouped by area, with what you have done so far. Some parts build on earlier parts: a new part opens here once the parts it builds on are finished. Anything you have already started stays open.'),
+    h('p', { class: 'small muted' }, 'Mastery 0–4: ' + LEVELS.join(' · ') + '. It is a guide to your learning, never a grade.'),
+    tree);
 }
 
 function settings(main) {
@@ -371,16 +537,18 @@ function settings(main) {
     h('div', { class: 'grid2s', style: 'margin-top:12px' }, h('div', {},
       h('section', { class: 'card', id: 'save' }, h('h2', {}, 'Save or export your progress'), h('p', { class: 'muted small' }, 'Keep a copy as a file, for example on your M: drive on a University computer. The copy contains no name or personal details.'),
         h('div', { class: 'row' }, fsa ? h('button', { class: 'btn primary', id: 'savefile', onclick: async () => { try { const n = await F.saveToFile(app.state, !!st.fileSaved); say('okbox', `Saved to ${n} at ${time(new Date().toISOString())}.`); } catch (e) { if (e.name !== 'AbortError') say('err', 'The file couldn’t be saved. Use “Download a copy” instead; nothing was lost.'); } } }, 'Save to a file…') : null,
-          h('button', { class: fsa ? 'btn secondary' : 'btn primary', id: 'download', onclick: () => { F.download(app.state); say('okbox', 'A copy was downloaded. On a University computer, move it to your M: drive.'); } }, 'Download a copy')),
-        h('p', { class: 'small muted' }, '“Download a copy” always works, including when saving to a file isn’t available in your browser.'), msg),
+          h('button', { class: fsa ? 'btn secondary' : 'btn primary', id: 'download', onclick: async () => {
+            if (F.canShareFile()) { const r = await F.shareFile(app.state); if (r === 'shared') return say('okbox', 'Your progress file was shared. Choose Save to Files to keep it.'); if (r === 'cancelled') return say('note', 'Your progress file was not saved. Tap again when you are ready.'); }
+            F.download(app.state); say('okbox', 'A copy of your progress file was downloaded. On a University computer, move it to your M: drive.'); } }, F.canShareFile() ? 'Save a copy…' : 'Download a copy')),
+        h('p', { class: 'small muted' }, F.canShareFile() ? '“Save a copy…” opens the share sheet, where you can choose Save to Files.' : '“Download a copy” always works, including when saving to a file isn’t available in your browser.'), msg),
       h('section', { class: 'card', id: 'load' }, h('h2', {}, 'Load progress from a file'), h('p', { class: 'muted small' }, 'Use a copy you saved earlier, for example to carry on from another computer.'),
         h('div', { class: 'row' }, fsa ? h('button', { class: 'btn secondary', onclick: async () => { try { handleFile(await F.pickFile()); } catch {} } }, 'Load from a file…') : null, h('label', { class: 'btn secondary', for: 'uploadinput' }, 'Upload a downloaded copy'), upload), imp)),
     h('div', {},
       h('section', { class: 'card' }, h('h2', {}, 'Where your progress is kept'),
-        h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', {}, h('b', {}, 'Saved on this device'), h('br'), h('span', { class: 'small muted' }, st.lastSaved ? 'Last saved automatically at ' + time(st.lastSaved) : 'Saves automatically as you work')), h('span', { class: 'chip ' + (st.backend === 'memory' ? '' : 'done'), id: 'backend' }, { idb: '✓ Working', ls: '✓ Working (simple storage)', memory: 'Not saving – download a copy' }[st.backend])),
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', {}, h('b', {}, st.backend === 'session' ? 'Saved for this tab only' : 'Saved on this device'), h('br'), h('span', { class: 'small muted' }, st.backend === 'session' ? 'University computer: progress disappears when this tab closes. Save your progress file before you leave.' : st.lastSaved ? 'Last saved automatically at ' + time(st.lastSaved) : 'Saves automatically as you work')), h('span', { class: 'chip ' + (st.backend === 'memory' ? '' : 'done'), id: 'backend' }, { idb: '✓ Working', ls: '✓ Working (simple storage)', memory: 'Not saving – download a copy', session: '✓ This tab only (University computer)' }[st.backend])),
         h('div', { class: 'row', style: 'justify-content:space-between;margin-top:10px' }, h('span', {}, h('b', {}, 'Protected from automatic clearing'), h('br'), h('span', { class: 'small muted' }, 'Your browser can be asked to keep this app’s data')), h('span', { class: 'chip', id: 'persist' }, pers), st.persisted !== 'granted' && st.persisted !== 'unavailable' ? h('button', { class: 'btn secondary', onclick: async () => { await S.persist(true); route(); } }, 'Ask the browser') : null),
         h('p', { class: 'small muted' }, 'University computers: progress may be cleared when you log off, so save a copy to a file before you leave.')),
-      h('section', { class: 'card' }, h('h2', {}, 'University computer'), h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'unitick', checked: s.mws_hint || null, onchange: (e) => { s.mws_hint = e.target.checked; save(); } }), h('span', {}, h('b', {}, 'This is a University computer'), h('br'), h('span', { class: 'small muted' }, 'Shows the reminder to save a copy before you log off. Optional.')))),
+      h('section', { class: 'card' }, h('h2', {}, 'University computer'), h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'unitick', checked: s.mws_hint || null, onchange: async (e) => { await setUniversityMode(e.target.checked); route(); } }), h('span', {}, h('b', {}, 'This is a University computer'), h('br'), h('span', { class: 'small muted' }, 'Shows the reminder to save a copy before you log off. Progress is then kept only while this tab is open, and disappears when you close it, so save your progress file before you leave. Optional.')))),
       h('section', { class: 'card' }, h('h2', {}, 'Motion'), h('div', { class: 'row', style: 'justify-content:space-between' }, h('span', {}, h('b', {}, 'Reduce motion'), h('br'), h('span', { class: 'small muted' }, 'Follows your device setting. You can also choose here.')),
         h('div', { class: 'seg-ctl', role: 'group', 'aria-label': 'Reduce motion' }, [['device', 'Use device setting'], ['on', 'On'], ['off', 'Off']].map(([k, t]) => h('button', { 'aria-pressed': s.motion === k ? 'true' : 'false', onclick: () => { s.motion = k; applyMotion(); save(); route(); } }, t))))),
       h('section', { class: 'card' }, h('h2', {}, 'Start again'), h('p', { class: 'small muted' }, 'Removes all progress from this device. Download a copy first if you might want it back.'), h('button', { class: 'btn secondary', id: 'clear', onclick: (e) => {

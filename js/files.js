@@ -36,3 +36,16 @@ export async function parseFile(file, appVersion, known) {
   for (const [c, m] of Object.entries(s.mastery)) if (typeof m?.score !== 'number' || m.score < 0 || m.score > 4) delete s.mastery[c];
   return { state: s, dropped };
 }
+
+// iPhone / iPad: offer the native share sheet (Save to Files) for a copy of the progress file.
+export const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+export function canShareFile() {
+  try { if (!isIOS() || !navigator.share || !navigator.canShare) return false; return navigator.canShare({ files: [new File(['{}'], fileName(), { type: 'application/json' })] }); } catch { return false; }
+}
+// Returns 'shared', 'cancelled' or 'unsupported' (caller then uses the normal download).
+export async function shareFile(state) {
+  if (!canShareFile()) return 'unsupported';
+  const file = new File([serialise(state)], fileName(), { type: 'application/json' });
+  try { await navigator.share({ files: [file], title: 'Your progress file' }); return 'shared'; }
+  catch (e) { return e && e.name === 'AbortError' ? 'cancelled' : 'unsupported'; }
+}

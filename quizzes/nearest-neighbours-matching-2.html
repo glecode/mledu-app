@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lecture 3A Drag and Drop Quiz 2</title>
+    <title>Nearest neighbours and error: matching</title>
     <script type="text/x-mathjax-config">
         MathJax = {
           tex: {
@@ -15,7 +15,7 @@
           svg: { fontCache: 'global' }
         };
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script" async></script>
+    <script src="../vendor/mathjax-3.2.2/es5/tex-svg.js" id="MathJax-script" async></script>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -88,31 +88,27 @@
     </style>
 </head>
 <body>
-    <h1>Lecture 3A Drag and Drop Quiz 2</h1>
-    <p>Instructions: drag the terms from the left to their correct explanations/definitions on the right. 
-    There are three distractor terms that do not match any definition — choose carefully. 
-    Once finished, click “Check Answers”. Refresh the page to reshuffle the definitions.</p>
+    <h1>Nearest neighbours and error: matching</h1>
+    <p>Instructions: drag the terms from the left to their correct definitions on the right. Once done, click "Check Answers" to see your results. Refreshing the page will reorder the definitions.</p>
  
     <div class="quiz-container">
         <div class="draggables">
             <h2>Terms</h2>
-            <div class="draggable" draggable="true" id="ridge">Ridge Regression</div>
-            <div class="draggable" draggable="true" id="lasso">Lasso Regression</div>
-            <div class="draggable" draggable="true" id="l2">L2 Penalty</div>
-            <div class="draggable" draggable="true" id="l1">L1 Penalty</div>
-            <div class="draggable" draggable="true" id="lambda">Penalty/complexity/regularisation parameter for Ridge or Lasso estimation</div>
-            <div class="draggable" draggable="true" id="shrinkage">Shrinkage</div>
-            <div class="draggable" draggable="true" id="cv">Cross-Validation</div>
-            <div class="draggable" draggable="true" id="mspe">Mean Squared Prediction Error</div>
-            
-            <!-- Distractors -->
-            <div class="draggable" draggable="true" id="ols">Ordinary Least Squares</div>
-            <div class="draggable" draggable="true" id="stepwise">Stepwise Selection</div>
-            <div class="draggable" draggable="true" id="pcr">Principal Component Regression</div>
+            <div class="draggable" draggable="true" id="knn_k">k</div>
+            <div class="draggable" draggable="true" id="bias_term">Bias term (in KNN)</div>
+            <div class="draggable" draggable="true" id="distractor1">Polynomial degree</div>
+            <div class="draggable" draggable="true" id="variance_term">Variance term (in KNN)</div>
+            <div class="draggable" draggable="true" id="in_sample">In-sample Error</div>
+            <div class="draggable" draggable="true" id="distractor2">Lasso penalty</div>
+            <div class="draggable" draggable="true" id="optimism">Optimism</div>
+            <div class="draggable" draggable="true" id="small_k">Effect of small number of neighbours in KNN</div>
+            <div class="draggable" draggable="true" id="distractor3">Learning rate</div>
+            <div class="draggable" draggable="true" id="large_k">Effect of large number of neighbours in KNN</div>
         </div>
      
         <div class="dropzones" id="dropzones-container">
             <h2>Definitions</h2>
+            <!-- Dropzones will be inserted here dynamically -->
         </div>
     </div>
  
@@ -122,44 +118,39 @@
     <script>
         const dropzoneData = [
             { 
-                id: 'ridge-def', 
-                correct: 'ridge', 
-                content: 'A shrinkage method that adds an L2 penalty to the loss function, shrinking all coefficient estimates towards zero while retaining every variable.' 
+                id: 'knn_k-def', 
+                correct: 'knn_k', 
+                content: 'The parameter that determines how many training observations are used to form the prediction at a given point in KNN.' 
             },
             { 
-                id: 'lasso-def', 
-                correct: 'lasso', 
-                content: 'A shrinkage and selection method that adds an L1 penalty to the loss function, driving some coefficient estimates exactly to zero.' 
+                id: 'bias_term-def', 
+                correct: 'bias_term', 
+                content: 'The term \\([E\\hat{f}(x_0) - f(x_0)]^2\\) in the KNN error decomposition. It decreases as \\(k\\) gets smaller.' 
             },
             { 
-                id: 'l2-def', 
-                correct: 'l2', 
-                content: 'The penalty term \\( \\lambda \\sum_{j=1}^p \\beta_j^2 \\) added to the residual sum of squares in Ridge regression.' 
+                id: 'variance_term-def', 
+                correct: 'variance_term', 
+                content: 'The term \\(E[(\\hat{f}(x_0) - E\\hat{f}(x_0))^2]\\) in the KNN error decomposition. It equals \\(\\sigma_\\varepsilon^2 / k\\).' 
             },
             { 
-                id: 'l1-def', 
-                correct: 'l1', 
-                content: 'The penalty term \\( \\lambda \\sum_{j=1}^p |\\beta_j| \\) added to the residual sum of squares in Lasso regression.' 
+                id: 'in_sample-def', 
+                correct: 'in_sample', 
+                content: 'The expected prediction error calculated using the same x values as the training data but averaging over all possible new response values given these x values.' 
             },
             { 
-                id: 'lambda-def', 
-                correct: 'lambda', 
-                content: 'The non-negative hyperparameter \\( \\lambda \\) that controls the strength of regularisation. Its optimal value is chosen by cross-validation.' 
+                id: 'optimism-def', 
+                correct: 'optimism', 
+                content: 'The amount by which the training error underestimates the true generalisation error of the model.' 
             },
             { 
-                id: 'shrinkage-def', 
-                correct: 'shrinkage', 
-                content: 'The reduction in the absolute magnitude of the coefficient estimates caused by adding a penalty to the objective function.' 
+                id: 'small_k-def', 
+                correct: 'small_k', 
+                content: 'A more flexible (wiggly) fit with lower bias but higher variance.' 
             },
             { 
-                id: 'cv-def', 
-                correct: 'cv', 
-                content: 'The resampling technique that divides the training data into folds to select the value of \\( \\lambda \\) giving the lowest prediction error.' 
-            },
-            { 
-                id: 'mspe-def', 
-                correct: 'mspe', 
-                content: 'The performance measure \\( \\frac{1}{n} \\sum_{i=1}^n (y_i - \\hat{y}_i)^2 \\).' 
+                id: 'large_k-def', 
+                correct: 'large_k', 
+                content: 'A smoother estimate with lower variance but higher bias. In the extreme case the prediction approaches the global mean.' 
             }
         ];
 
@@ -186,7 +177,9 @@
             MathJax.typesetPromise().then(() => {
                 const dropzones = document.querySelectorAll('.dropzone');
                 dropzones.forEach(dropzone => {
-                    dropzone.addEventListener('dragover', e => e.preventDefault());
+                    dropzone.addEventListener('dragover', e => {
+                        e.preventDefault();
+                    });
                     dropzone.addEventListener('drop', e => {
                         e.preventDefault();
                         const id = e.dataTransfer.getData('text/plain');
@@ -209,7 +202,7 @@
         document.getElementById('checkBtn').addEventListener('click', () => {
             const dropzones = document.querySelectorAll('.dropzone');
             let correctCount = 0;
-            
+
             dropzones.forEach(dropzone => {
                 const draggable = dropzone.querySelector('.draggable');
                 if (draggable) {
@@ -224,9 +217,9 @@
                     }
                 }
             });
-            
+
             const feedback = document.getElementById('feedback');
-            feedback.textContent = `You got ${correctCount} out of 8 correct! Review the Lecture 3A notes on regularisation if any answers were incorrect.`;
+            feedback.textContent = `You got ${correctCount} out of 7 correct!`;
         });
     </script>
 </body>

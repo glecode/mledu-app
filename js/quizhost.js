@@ -2,7 +2,7 @@
 // Reads results from the quiz's own DOM (data-correct on each .dropzone, the id of the placed .draggable).
 import { h } from './dom.js';
 import { typeset } from './mathjax.js';
-import { confidence, save } from './main.js';
+import { confidence, save, touchHint } from './main.js';
 
 export function texOf(win, node) {
   const items = win.MathJax?.startup?.document ? Array.from(win.MathJax.startup.document.math) : [];
@@ -38,7 +38,7 @@ export function renderQuizHost(main, o) {
   const resetBtn = h('button', { class: 'btn secondary', id: 'reset' + sfx, onclick: () => reset() }, 'Reset this step');
   const checkBtn = h('button', { class: 'btn primary', id: 'hostcheck' + sfx, onclick: () => check() }, 'Check Answers');
   work.append(frame, hintBox, conf.el, h('div', { class: 'qfoot' }, hintBtn, undoBtn, resetBtn, counter, checkBtn));
-  main.append(o.head, work, res);
+  main.append(o.head, touchHint(), work, res);
 
   const doc = () => frame.contentDocument, win = () => frame.contentWindow;
   function fit() { try { frame.style.height = (doc().documentElement.scrollHeight + 4) + 'px'; } catch {} }

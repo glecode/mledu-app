@@ -4,7 +4,18 @@
   "app_version": "0.1.0",
   "default_path": "mp-sample-week",
   "quiz_files": {
-    "source/quizzes/Lecture4A_quiz1.html": "quizzes/Lecture4A_quiz1.corrected.html"
+    "source/quizzes/Lecture2A_quiz1.html": "quizzes/dimensionality-reduction-matching-1.html",
+    "source/quizzes/Lecture2A_quiz2.html": "quizzes/dimensionality-reduction-matching-2.html",
+    "source/quizzes/Lecture3A_quiz1.html": "quizzes/regularisation-matching-1.html",
+    "source/quizzes/Lecture3A_quiz2.html": "quizzes/regularisation-matching-2.html",
+    "source/quizzes/Lecture4A_quiz1.html": "quizzes/trees-ensembles-matching-1.html",
+    "source/quizzes/Lecture4A_quiz2.html": "quizzes/trees-ensembles-matching-2.html",
+    "source/quizzes/Lecture5A_quiz1.html": "quizzes/bias-variance-matching-1.html",
+    "source/quizzes/Lecture5A_quiz2.html": "quizzes/nearest-neighbours-matching-2.html",
+    "source/quizzes/Lecture6A_quiz1.html": "quizzes/post-double-lasso-matching-1.html",
+    "source/quizzes/Lecture7A_quiz1.html": "quizzes/gradient-descent-backpropagation-matching-1.html",
+    "source/quizzes/Lecture8A_quiz1.html": "quizzes/neural-network-layers-matching-1.html",
+    "source/quizzes/Lecture9A_quiz1.html": "quizzes/gradient-descent-variants-matching-1.html"
   },
   "survey": { "mock_mode": true, "form_url": null }
 }
