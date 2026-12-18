@@ -86,7 +86,7 @@ export function renderQuizHost(main, o) {
       h('div', { style: 'flex:1' }, score === n ? 'All the terms are in the right place.' : `${score} in the right place. ${n - score} worth another look.`, ' This is practice, so nothing here is marked.')),
       h('ul', { class: 'res' }, rows.map(r => h('li', { class: r.correct ? '' : 'bad' }, h('span', { class: 'ic', 'aria-hidden': 'true' }, r.correct ? '✓' : '✗'), h('span', {}, r.def), h('span', { class: 'ans' }, h('div', { class: 'lab' }, r.correct ? '✓ CORRECT' : '✗ YOUR ANSWER'), r.placed ? r.label : 'Not placed')))),
       wrong.length ? h('div', { class: 'warn' }, h('h3', {}, 'Why'), why, h('p', {}, h('b', {}, 'Where to next: '), unit ? unit.feedback.on_complete : 'Try again with the ones you missed.')) : null,
-      h('div', { class: 'qfoot' }, h('a', { class: 'btn secondary', href: o.back }, o.backText || 'Back to my path'), h('span', { class: 'grow' }), h('button', { class: 'btn secondary', id: 'tryagain' + sfx, onclick: reset }, 'Try again'), o.next)].filter(x => x != null));
+      h('div', { class: 'qfoot' }, h('a', { class: 'btn secondary', href: o.back }, o.backText || 'Back to Units'), h('span', { class: 'grow' }), h('button', { class: 'btn secondary', id: 'tryagain' + sfx, onclick: reset }, 'Try again'), o.next)].filter(x => x != null));
     typeset(res); window.scrollTo(0, 0);
   }
 }

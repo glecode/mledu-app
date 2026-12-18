@@ -57,7 +57,7 @@ export function header() {
   hd.append(h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }, '▢'), app.cfg.app_name));
   if (!app.state.settings.first_run_done) { hd.append(h('div', { class: 'status' }, 'Welcome')); return; }
   const nav = h('nav', { class: 'menu', 'aria-label': 'Main' });
-  for (const [k, t] of [['path', 'My path'], ['overall', 'Overall path'], ['progress', 'My progress'], ['help', 'Help'], ['settings', 'Settings']])
+  for (const [k, t] of [['path', 'Units'], ['overall', 'Overall path'], ['help', 'Help'], ['settings', 'Settings']])
     nav.append(h('a', { href: '#/' + k, 'aria-current': (r === k || (k === 'path' && ['step', 'survey'].includes(r))) ? 'page' : null }, t));
   hd.append(nav);
   const sess = st.backend === 'session';
@@ -80,7 +80,7 @@ function route() {
   const main = $('#main'); main.textContent = '';
   if (!app.state.settings.first_run_done && parts[0] !== 'quiz' && parts[0] !== 'quizzes') { header(); return firstRun(main); }
   header();
-  const v = { '': home, path: home, overall: overall, step: stepView, progress, help, settings, survey, quiz: quizView, quizzes: quizList }[parts[0]] || home;
+  const v = { '': home, path: home, overall: overall, step: stepView, help, settings, survey, quiz: quizView, quizzes: quizList }[parts[0]] || home;
   v(main, parts.slice(1));
   main.focus({ preventScroll: true }); window.scrollTo(0, 0);
 }
@@ -150,7 +150,7 @@ function trail(steps, cur, dg) {
       h('small', {}, `${s.n} · ${TRAIL_LABEL[s.unit.type] || s.unit.type}`), now ? h('span', { class: 'here' }, 'You are here') : null,
       h('span', { class: 'sr' }, st === 'done' ? ' (done)' : st === 'in-progress' ? ' (in progress)' : ' (not started)')));
   }
-  const box = h('nav', { class: 'trail', id: 'trail', 'aria-label': 'Where you are in this path' }, h('div', { class: 'lab' }, 'Where you are in this path'), h('div', { class: 'nodes' }, h('div', { class: 'fill', 'aria-hidden': 'true' }), nodes));
+  const box = h('nav', { class: 'trail', id: 'trail', 'aria-label': 'Where you are in this unit' }, h('div', { class: 'lab' }, 'Where you are in this unit'), h('div', { class: 'nodes' }, h('div', { class: 'fill', 'aria-hidden': 'true' }), nodes));
   // progress line runs from the first stop to the current stop (or the last stop when all are done)
   const idx = nodes.findIndex(n => n.classList.contains('now')); const target = idx >= 0 ? idx : nodes.length - 1;
   const pct = nodes.length > 1 ? (target / (nodes.length - 1)) * 100 : 0;
@@ -172,11 +172,12 @@ const STEPS_HEADING = {
 };
 function home(main) {
   const { p, steps } = pathSteps();
+  const dgr = app.state.diagnostics[pathDiagnostic(p)?.id];
   const cur = steps.find(s => stepStatus(s) !== 'done') || steps[steps.length - 1];
   const filt = sessionStorage.getItem('lp:filter') || '';
   const avail = app.index.entries.filter(e => e.type === 'path' && app.paths[e.id] && app.paths[e.id].status !== 'retired').map(e => e.id);
   const ordered = TOPIC_ORDER.filter(id => avail.includes(id)).concat(avail.filter(id => !TOPIC_ORDER.includes(id)));
-  const sel = h('select', { id: 'pathsel', 'aria-label': 'Topic path', onchange: (e) => switchPath(e.target.value) },
+  const sel = h('select', { id: 'pathsel', 'aria-label': 'Unit', onchange: (e) => switchPath(e.target.value) },
     ordered.map(id => h('option', { value: id, selected: id === p.id || null }, pathTitle(id))));
   const links = TOPIC_LINKS[p.id] || {};
   const before = links.before && app.paths[links.before] ? h('p', { class: 'small', id: 'suggested-before' }, 'Suggested before this: ', h('a', { href: '#/path', 'data-topic': links.before, onclick: (e) => { e.preventDefault(); switchPath(links.before); } }, pathTitle(links.before)), h('span', { class: 'muted' }, ' (a suggestion only; you can open any topic)')) : null;
@@ -196,8 +197,8 @@ function home(main) {
   const queued = Object.values(app.state.survey).some(s => s.queued);
   main.append(h('div', { class: 'grid2' },
     h('div', {},
-      h('h1', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Your path: ' + pathTitle(p.id) + '.'), before,
-      h('div', { class: 'row small' }, h('label', {}, 'Path ', sel), h('label', {}, 'Show ', cf), h('span', { class: 'chip' }, 'Tier: Core')),
+      h('h1', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Unit: ' + pathTitle(p.id) + '.'), before,
+      h('div', { class: 'row small' }, h('label', {}, 'Unit ', sel), h('label', {}, 'Show ', cf), h('span', { class: 'chip' }, 'Tier: Core')),
       h('div', { class: 'hero' }, h('div', {}, h('div', { class: 'k' }, 'Continue where you left off'), h('div', { class: 't' }, `Step ${cur.n} of ${steps.length} · ${stepTitle(cur)}`), h('div', { class: 'small' }, TYPE[cur.unit.type]?.[1])),
         h('a', { class: 'btn light', href: '#/step/' + cur.n, id: 'continue' }, 'Continue →')),
       trail(steps, cur, dg),
@@ -207,9 +208,11 @@ function home(main) {
     h('div', {},
       mwsReminder(),
       queued ? h('div', { class: 'note', style: 'margin:12px 0' }, 'You have feedback waiting to send. ', h('a', { href: '#/survey' }, 'Send or discard it')) : null,
-      h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', {}, 'Concepts in this path'),
+      h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', {}, 'Concepts in this unit'),
         p.concepts.map(c => h('div', { class: 'row', style: 'justify-content:space-between;margin:8px 0' }, h('span', {}, conceptTitle(c)), bar(app.state.mastery[c]?.score))),
-        h('p', { class: 'small muted' }, 'Mastery 0–4: ' + LEVELS.join(' · ') + '.')))));
+        h('p', { class: 'small muted' }, 'Mastery 0–4: ' + LEVELS.join(' · ') + '.'),
+        // Brief 008 (23:30): the optional concept check score, moved here from the removed My progress page.
+        h('p', { class: 'small muted', id: 'concept-check-score' }, dgr?.pre ? `Concept check before: ${dgr.pre.correct}/2` + (dgr.post ? `, after: ${dgr.post.correct}/2` : '') : 'Concept check not done (optional).')))));
 }
 
 // Brief 006: a step or the optional concept check opened from the Overall path panel goes back to the Overall path.
@@ -219,7 +222,7 @@ const backHref = () => fromOverall() ? '#/overall' : '#/path';
 function backLink(long) {
   const o = fromOverall();
   if (o) return h('a', { class: 'btn secondary', href: '#/overall', 'data-back': 'overall' }, long ? 'Back to Overall path' : '← Overall path');
-  return h('a', { class: 'btn secondary', href: '#/path', 'data-back': 'path' }, long ? 'Back to my path' : '← My path');
+  return h('a', { class: 'btn secondary', href: '#/path', 'data-back': 'path' }, long ? 'Back to Units' : '← Units');
 }
 function unitHead(s, total, extra, title) {
   return h('div', { class: 'unit-head' }, backLink(),
@@ -251,7 +254,7 @@ function dragmatchMulti(main, s, steps) {
     const box = h('section', { class: 'card', id: 'set-' + (i + 1), 'data-unit': u.id });
     main.append(box);
     renderQuizHost(box, { file: quizFile(u), unit: u, st, idSuffix: '-' + (i + 1),
-      head: h('h2', {}, `Set ${i + 1} of ${s.units.length}: ${u.title}`), next: i === s.units.length - 1 ? nextLink(s, steps) : null, back: backHref(), backText: fromOverall() ? 'Back to Overall path' : 'Back to my path',
+      head: h('h2', {}, `Set ${i + 1} of ${s.units.length}: ${u.title}`), next: i === s.units.length - 1 ? nextLink(s, steps) : null, back: backHref(), backText: fromOverall() ? 'Back to Overall path' : 'Back to Units',
       onCheck: (items, hint, conf, score, n) => {
         st.attempts++; st.confidence.push(conf || null); st.last_result = { score, n, at: new Date().toISOString() };
         if (score === n) st.status = 'done';
@@ -282,7 +285,7 @@ function worked(main, s, steps, st) {
 }
 function quizFile(unit) { const src = unit.content.delivery?.source_quiz || unit.source_file; return app.cfg.quiz_files[src] || 'quizzes/' + src.split('/').pop(); }
 function dragmatchStep(main, s, steps, st) {
-  renderQuizHost(main, { file: quizFile(s.unit), unit: s.unit, st, head: unitHead(s, steps.length), next: nextLink(s, steps), back: backHref(), backText: fromOverall() ? 'Back to Overall path' : 'Back to my path',
+  renderQuizHost(main, { file: quizFile(s.unit), unit: s.unit, st, head: unitHead(s, steps.length), next: nextLink(s, steps), back: backHref(), backText: fromOverall() ? 'Back to Overall path' : 'Back to Units',
     onCheck: (items, hint, conf, score, n) => {
       st.attempts++; st.confidence.push(conf || null); st.last_result = { score, n, at: new Date().toISOString() };
       if (score === n) st.status = 'done';
@@ -390,7 +393,7 @@ function survey(main) {
         sv.items.map(q), h('p', { class: 'small muted' }, sv.privacy_notice || 'Only your answers to these questions are sent. No name, ID or progress data.'),
         h('div', { class: 'row' }, link, h('a', { class: 'btn light', href: '#/path', onclick: () => { rec.skipped = new Date().toISOString(); save(); } }, 'Skip')), mock)),
       h('div', {}, mwsReminder() || h('div', { class: 'note' }, 'Your progress is saved on this device. You can save a copy in ', h('a', { href: '#/settings' }, 'Settings'), '.'),
-        nx && app.paths[nx] ? h('div', { class: 'card', id: 'related-next-end', style: 'margin-top:12px' }, h('h2', {}, 'Related next'), h('p', { class: 'small muted' }, 'A suggestion only. You can open any topic from the Path menu.'), topicLink(nx, 'Open')) : null)));
+        nx && app.paths[nx] ? h('div', { class: 'card', id: 'related-next-end', style: 'margin-top:12px' }, h('h2', {}, 'Related next'), h('p', { class: 'small muted' }, 'A suggestion only. You can open any topic from the Unit menu.'), topicLink(nx, 'Open')) : null)));
   build();
 }
 function buildUrl(sv, ans) {
@@ -398,13 +401,6 @@ function buildUrl(sv, ans) {
   const u = new URL(base); for (const k of sv.delivery.sent_fields) { const id = sv.delivery.field_ids[k]; if (id && ans[k]) u.searchParams.set(id, ans[k]); } return u.href;
 }
 
-function progress(main) {
-  const { p, steps } = pathSteps(); const dg = app.state.diagnostics[pathDiagnostic(p)?.id];
-  main.append(h('h1', {}, 'My progress'), h('p', { class: 'muted' }, 'This is for your own learning and is never marked.'),
-    h('div', { class: 'grid2s' }, h('div', { class: 'card' }, h('h2', {}, 'Concepts in this path'), p.concepts.map(c => h('div', { class: 'row', style: 'justify-content:space-between;margin:8px 0' }, h('span', {}, conceptTitle(c), h('span', { class: 'small muted' }, ' · ' + LEVELS[M.level(app.state, c)])), bar(app.state.mastery[c]?.score)))),
-      h('div', { class: 'card' }, h('h2', {}, 'Steps'), steps.map(s => h('div', { class: 'row', style: 'justify-content:space-between;margin:6px 0' }, `${s.n}. ${stepTitle(s)}`, chip(stepStatus(s)))),
-        h('p', { class: 'small muted' }, dg?.pre ? `Concept check before: ${dg.pre.correct}/2` + (dg.post ? `, after: ${dg.post.correct}/2` : '') : 'Concept check not done (optional).'))));
-}
 function help(main) {
   main.append(h('h1', {}, 'Help'), h('div', { class: 'grid2s' },
     h('div', { class: 'card' }, h('h2', {}, 'How it works'), h('p', {}, 'Each week has a short path. You can do the steps in any order.'), h('p', {}, 'Mastery goes from 0 to 4: ' + LEVELS.join(', ') + '. It moves up as you get answers right, a bit less if you used hints.'), h('p', {}, 'Before you check, you can say how sure you are. Answers you were sure about but got wrong are worth revisiting.')),
@@ -715,7 +711,7 @@ function settings(main) {
       imp.append(h('div', { class: 'warn', id: 'confirm' }, h('b', {}, 'Replace your progress?'), h('p', {}, `This replaces your progress on this device (${doneCount} steps done${st.lastSaved ? ', saved ' + time(st.lastSaved) : ''}) with the progress in the file (${n} steps done${state.saved_at ? ', saved ' + new Date(state.saved_at).toLocaleString('en-GB') : ''}).` + (dropped.length ? ` ${dropped.length} item(s) in the file are not in this version and will be skipped.` : '')),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', id: 'replace', onclick: async () => { for (const k of Object.keys(app.state)) delete app.state[k]; Object.assign(app.state, state); await S.flush(); imp.textContent = ''; imp.append(h('p', { class: 'okbox' }, 'Progress loaded from the file.')); header(); } }, 'Replace'), h('button', { class: 'btn secondary', onclick: () => { imp.textContent = ''; } }, 'Cancel'))));
     } catch (e) {
-      imp.append(h('div', { class: 'err', id: 'importerr' }, h('b', {}, 'This file couldn’t be loaded. '), (e instanceof F.ImportError ? e.message : 'Something went wrong reading the file.') + ' Nothing on this device was changed. Choose a file you saved from this app, or go back to ', h('a', { href: '#/path' }, 'My path'), '.'));
+      imp.append(h('div', { class: 'err', id: 'importerr' }, h('b', {}, 'This file couldn’t be loaded. '), (e instanceof F.ImportError ? e.message : 'Something went wrong reading the file.') + ' Nothing on this device was changed. Choose a file you saved from this app, or go back to ', h('a', { href: '#/path' }, 'Units'), '.'));
     }
   }
   const upload = h('input', { type: 'file', accept: '.json,application/json', class: 'sr', id: 'uploadinput', onchange: (e) => e.target.files[0] && handleFile(e.target.files[0]) });
