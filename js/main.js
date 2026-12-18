@@ -70,6 +70,7 @@ export function header() {
 
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
+  document.querySelector('.mlayer')?.remove(); document.body.classList.remove('panel-open'); for (const el of document.querySelectorAll('[inert]')) el.inert = false;
   const main = $('#main'); main.textContent = '';
   if (!app.state.settings.first_run_done && parts[0] !== 'quiz' && parts[0] !== 'quizzes') { header(); return firstRun(main); }
   header();
@@ -467,52 +468,189 @@ function openFromOverall(pid, n, missing) {
   location.hash = n ? '#/step/' + n : '#/path'; route();
 }
 // Overall path never shows "(proof of concept)".
-const overallTitle = (id) => neutral(app.paths[id]?.title || id);
+const overallTitle = (id) => STEPS_HEADING[id] || neutral(app.paths[id]?.title || id);
+// Brief 004: the four coloured areas of the approved bird's-eye sketch.
+const MAP_AREAS = [
+  { id: 'shrinkage', label: ['Model assessment', 'and shrinkage'], topics: ['mp-bias-variance-knn', 'mp-regularisation', 'mp-post-double-lasso'] },
+  { id: 'trees', label: ['Trees and', 'ensembles'], topics: ['mp-sample-week', 'mp-trees-ensembles-more-practice'] },
+  { id: 'dimred', label: ['Dimensionality reduction'], topics: ['mp-dimensionality-reduction'] },
+  { id: 'nn', label: ['Neural networks and optimisation'], topics: ['mp-nn-layers-losses', 'mp-gradient-descent-backprop', 'mp-sgd-variants'] }
+];
+// Positions in the sketch's 370 × 1040 map (circle centres; label placement as in the sketch).
+const MAP_POS = {
+  'mp-bias-variance-knn': { x: 92, y: 108, lab: 'below', lx: 17, ly: 154, lw: 150 },
+  'mp-regularisation': { x: 92, y: 268, lab: 'below', lx: 17, ly: 316, lw: 150 },
+  'mp-post-double-lasso': { x: 92, y: 428, lab: 'below', lx: 17, ly: 474, lw: 150 },
+  'mp-sample-week': { x: 278, y: 108, lab: 'below', lx: 203, ly: 154, lw: 150 },
+  'mp-trees-ensembles-more-practice': { x: 278, y: 278, lab: 'below', lx: 203, ly: 324, lw: 150 },
+  'mp-dimensionality-reduction': { x: 185, y: 590, lab: 'below', lx: 70, ly: 636, lw: 230 },
+  'mp-nn-layers-losses': { x: 185, y: 800, lab: 'right', lx: 228, ly: 786, lw: 130 },
+  'mp-gradient-descent-backprop': { x: 168, y: 900, lab: 'left', lx: 8, ly: 886, lw: 118 },
+  'mp-sgd-variants': { x: 200, y: 992, lab: 'right', lx: 236, ly: 972, lw: 126 }
+};
+const MAP_H = 1040, MAP_W = 370;
+const SVGNS = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+const pct = (v, of) => (v / of * 100).toFixed(3) + '%';
+const STEP_SHORT = { primer: 'Primer', workedexample: 'Worked example', dragmatch: 'Match the terms', jumbledcode: 'Put the steps in order' };
+const MAP_STATUS = { done: 'Done', 'in-progress': 'In progress', 'not-started': 'Not started', waiting: 'Waiting' };
+const joinNames = (cs) => cs.map(shortName).join(' and ');
+let mapReturn = null; // topic whose panel was open when leaving the map, so coming back returns to the same place
+
+function mapTopic(pid) {
+  const steps = stepsOf(pid); const tst = topicStatus(pid); const tpre = topicPrereqs(pid); const tmiss = missingFor(tst, tpre);
+  const done = steps.filter(s => stepStatus(s) === 'done').length;
+  const ms = tmiss.length ? 'waiting' : tst;
+  const line = tmiss.length ? 'Waiting on ' + joinNames(tmiss) : tst === 'not-started' ? 'Not started' : `${done} of ${steps.length} steps done`;
+  return { pid, steps, tst, tpre, tmiss, done, ms, line };
+}
+function mapBackground(topics) {
+  const svg = svgEl('svg', { class: 'bg', viewBox: `0 0 ${MAP_W} ${MAP_H}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' });
+  svg.append(svgEl('rect', { width: MAP_W, height: MAP_H, fill: '#e8eef1' }));
+  svg.append(svgEl('path', { d: 'M0 0 H370 V300 C280 330 200 290 120 322 C60 346 20 320 0 334 Z', fill: '#dce8d4' }));
+  svg.append(svgEl('path', { d: 'M0 500 C90 470 160 520 250 486 C310 464 345 496 370 482 V680 C280 710 190 670 110 704 C50 728 20 700 0 714 Z', fill: '#f0e7d4' }));
+  svg.append(svgEl('path', { d: 'M0 760 C80 730 170 780 250 748 C310 726 345 756 370 744 V1040 H0 Z', fill: '#e4dcf0' }));
+  const SOLID = { shrinkage: '#7eaa78', trees: '#8fb0a0', nn: '#b3a4cc' };
+  const DASH = { shrinkage: '#b7c3b4', trees: '#9bb4cc', nn: '#c3b6d8' };
+  for (const t of topics) {
+    const from = TOPIC_LINKS[t.pid]?.before; if (!from || !MAP_POS[from] || !MAP_POS[t.pid] || !topics.some(x => x.pid === from)) continue;
+    const a = MAP_POS[from], b = MAP_POS[t.pid];
+    const waiting = t.ms === 'waiting';
+    const area = MAP_AREAS.find(g => g.topics.includes(t.pid))?.id;
+    const src = topics.find(x => x.pid === from);
+    let d;
+    if (a.x === b.x) d = `M${a.x} ${a.y} C${a.x} ${a.y + 67} ${b.x} ${b.y - 63} ${b.x} ${b.y}`;
+    else { const my = (a.y + b.y) / 2; d = `M${a.x} ${a.y} C${a.x - 35} ${my - 10} ${b.x - 23} ${my - 5} ${b.x} ${b.y}`; }
+    const stroke = waiting ? DASH[area] : (src?.tst === 'done' ? SOLID[area] : SOLID[area]);
+    svg.append(svgEl('path', { d, class: 'road' + (waiting ? ' dashed' : ''), stroke, 'data-road': from + '>' + t.pid, ...(waiting ? { 'stroke-dasharray': '2 16' } : {}) }));
+  }
+  return svg;
+}
+
 function overall(main) {
   TEACH = null;
   const ids = allTopicIds();
-  const areas = (app.cat.areas || []).map(a => ({ a, topics: [] }));
-  const areaOf = (pid) => { const cs = stepsOf(pid).flatMap(stepConcepts); const counts = (app.cat.areas || []).map(a => cs.filter(c => a.concepts.includes(c)).length); const i = counts.indexOf(Math.max(...counts)); return i; };
-  for (const pid of ids) areas[areaOf(pid)]?.topics.push(pid);
-  const statusChip = (st) => st === 'done' ? h('span', { class: 'chip done' }, '✓ Done') : st === 'in-progress' ? h('span', { class: 'chip now' }, 'In progress') : h('span', { class: 'chip' }, 'Not started');
-  const tree = h('div', { class: 'tree', id: 'overall-tree' });
-  for (const { a, topics } of areas) {
-    if (!topics.length) continue; // areas with no learning material yet are left out
-    const sec = h('section', { class: 'card area', 'data-area': a.id }, h('h2', {}, a.title));
-    for (const pid of topics) {
-      const tst = topicStatus(pid); const tpre = topicPrereqs(pid); const tmiss = missingFor(tst, tpre);
-      const links = TOPIC_LINKS[pid] || {};
-      const sugg = [links.before ? 'Suggested before this: ' + overallTitle(links.before) : null, links.next ? 'Related next: ' + overallTitle(links.next) : null].filter(Boolean);
-      const steps = stepsOf(pid);
-      const done = steps.filter(s => stepStatus(s) === 'done').length;
-      const head = h(tmiss.length ? 'div' : 'button', { class: 'tnode' + (tmiss.length ? ' waiting' : ''), 'data-topic-node': pid, 'data-status': tst, onclick: tmiss.length ? null : () => openFromOverall(pid, null, tmiss), 'aria-disabled': tmiss.length ? 'true' : null },
-        h('span', { class: 'tt' }, overallTitle(pid)), statusChip(tst), h('span', { class: 'small muted' }, `${done} of ${steps.length} steps done`));
-      const box = h('div', { class: 'topic', 'data-topic': pid }, head, buildsOn(tpre), missingNote(tmiss),
-        sugg.length ? h('div', { class: 'small muted sugg', 'data-suggested': pid }, sugg.join(' · ') + ' (suggestions only)') : null);
-      const ol = h('ol', { class: 'snodes' });
-      for (const s of steps) {
-        const st = stepStatus(s); const pre = stepPrereqs(s); const miss = missingFor(st, pre);
-        const label = h('span', { class: 'st' }, h('span', { class: 'sn' }, String(s.n)), h('span', {}, stepTitle(s)));
-        const node = h('li', { class: 'snode' + (miss.length ? ' waiting' : ''), 'data-step-node': pid + '/' + s.n, 'data-status': st },
-          h(miss.length ? 'div' : 'button', { class: 'sbtn', onclick: miss.length ? null : () => openFromOverall(pid, s.n, miss), 'aria-disabled': miss.length ? 'true' : null },
-            label, statusChip(st), bar(app.state.mastery[s.unit.concept]?.score)),
-          buildsOn(pre), missingNote(miss));
-        ol.append(node);
-      }
-      const dg = pathDiagnostic(app.paths[pid]);
-      if (dg) { const d = app.state.diagnostics[dg.id]; ol.append(h('li', { class: 'snode check', 'data-step-node': pid + '/check' },
-        h('button', { class: 'sbtn', onclick: () => openFromOverall(pid, 'diagnostic', []) }, h('span', { class: 'st' }, h('span', { class: 'sn opt' }, '?'), h('span', {}, 'Optional concept check')), h('span', { class: 'chip' + (d?.pre ? ' done' : '') }, d?.post ? '✓ Done (before & after)' : d?.pre ? '✓ Done (before)' : 'Optional')))); }
-      box.append(ol);
-      const mast = h('div', { class: 'tmast' }, app.paths[pid].concepts.map(c => h('span', { class: 'row small' }, shortName(c), bar(app.state.mastery[c]?.score))));
-      box.append(mast);
-      sec.append(box);
-    }
-    tree.append(sec);
+  const known = MAP_AREAS.flatMap(g => g.topics);
+  const topics = ids.map(mapTopic);
+  const byId = Object.fromEntries(topics.map(t => [t.pid, t]));
+  const here = app.state.settings.module_path_id;
+
+  const key = h('ul', { class: 'mapkey', 'aria-label': 'Key' },
+    [['done', 'Done'], ['in-progress', 'In progress'], ['not-started', 'Not started'], ['waiting', 'Waiting']].map(([k, t]) => h('li', {}, h('i', { class: 'k-' + k, 'aria-hidden': 'true' }), t)));
+
+  const map = h('div', { class: 'omap', id: 'overall-map', role: 'group', 'aria-label': 'Map of topics' });
+  map.append(mapBackground(topics));
+  for (const g of MAP_AREAS) {
+    if (!g.topics.some(p => byId[p])) continue;
+    const first = MAP_POS[g.topics[0]];
+    const cls = 'mreg r-' + g.id;
+    const lab = h('div', { class: cls, 'aria-hidden': 'true' }, g.label.flatMap((t, i) => [i ? h('br') : null, t]));
+    if (g.id === 'trees') { lab.style.right = pct(16, MAP_W); lab.style.top = pct(12, MAP_H); }
+    else if (g.id === 'shrinkage') { lab.style.left = pct(16, MAP_W); lab.style.top = pct(12, MAP_H); }
+    else if (g.id === 'dimred') { lab.style.left = pct(16, MAP_W); lab.style.top = pct(530, MAP_H); }
+    else { lab.style.left = pct(16, MAP_W); lab.style.top = pct(730, MAP_H); }
+    map.append(lab);
   }
+  const order = MAP_AREAS.flatMap(g => g.topics).filter(p => byId[p]).concat(ids.filter(p => !known.includes(p)));
+  for (const pid of order) {
+    const t = byId[pid]; const pos = MAP_POS[pid];
+    if (!pos) continue; // topics outside the sketch are listed below the map
+    const title = overallTitle(pid); const isHere = pid === here;
+    const name = [title, MAP_STATUS[t.ms] + (t.ms === 'waiting' ? ' on ' + joinNames(t.tmiss) : ''), t.tst !== 'not-started' || t.ms === 'waiting' ? `${t.done} of ${t.steps.length} steps done` : null, isHere ? 'You are here' : null].filter(Boolean).join(', ');
+    const btn = h('button', { type: 'button', class: 'mnode s-' + t.ms + (isHere ? ' here' : ''), 'data-topic-node': pid, 'data-status': t.tst, 'data-map-status': t.ms, 'aria-label': name, 'aria-haspopup': 'dialog',
+      onclick: () => openPanel(pid, btn) },
+      isHere ? h('span', { class: 'ring', 'aria-hidden': 'true' }) : null,
+      h('span', { class: 'face', 'aria-hidden': 'true' }, t.ms === 'done' ? '✓' : ''));
+    btn.style.left = pct(pos.x, MAP_W); btn.style.top = pct(pos.y, MAP_H);
+    map.append(btn);
+    const lab = h('div', { class: 'mlab l-' + pos.lab, 'aria-hidden': 'true', 'data-label-for': pid }, title, h('small', {}, t.line));
+    lab.style.left = pct(pos.lx, MAP_W); lab.style.top = pct(pos.ly, MAP_H); lab.style.width = pct(pos.lw, MAP_W);
+    lab.addEventListener('click', () => { btn.focus({ preventScroll: true }); openPanel(pid, btn); });
+    if (isHere) {
+      const tag = h('span', { class: 'mhere', 'aria-hidden': 'true' }, 'You are here');
+      if (pos.lab === 'below' && pid !== 'mp-dimensionality-reduction') {
+        // beside the circle, on the side facing the middle of the map (as in the sketch)
+        tag.style.top = pct(pos.y - 22, MAP_H);
+        if (pos.x < MAP_W / 2) tag.style.left = pct(pos.x + 40, MAP_W); else { tag.style.right = pct(MAP_W - pos.x + 40, MAP_W); }
+      } else { tag.style.left = pct(pos.x, MAP_W); tag.style.top = pct(pos.y - 58, MAP_H); tag.classList.add('above'); }
+      map.append(tag);
+    }
+    map.append(lab);
+  }
+  const extra = ids.filter(p => !MAP_POS[p]);
   main.append(h('h1', {}, 'Overall path'),
-    h('p', { class: 'muted' }, 'All the topics, grouped by area, with what you have done so far. Some parts build on earlier parts: a new part opens here once the parts it builds on are finished. Anything you have already started stays open.'),
-    h('p', { class: 'small muted' }, 'Mastery 0–4: ' + LEVELS.join(' · ') + '. It is a guide to your learning, never a grade.'),
-    tree);
+    h('p', { class: 'muted' }, 'All the topics on one map. Tap a topic to see its steps. Some topics build on earlier ones: a new topic or step opens from here once the parts it builds on are finished. Anything you have already started stays open.'),
+    key, map);
+  if (extra.length) main.append(h('ul', { class: 'mapextra' }, extra.map(pid => h('li', {}, h('button', { type: 'button', class: 'btn secondary', onclick: (e) => openPanel(pid, e.currentTarget) }, overallTitle(pid))))));
+
+  // ---- panel ----
+  let panel = null, opener = null, savedScroll = 0, inerted = [];
+  function closePanel(restore = true) {
+    if (!panel) return;
+    panel.remove(); panel = null;
+    for (const el of inerted) el.inert = false; inerted = [];
+    document.body.classList.remove('panel-open');
+    window.scrollTo(0, savedScroll);
+    if (restore && opener?.isConnected) opener.focus({ preventScroll: true });
+    window.scrollTo(0, savedScroll);
+  }
+  function leaveTo(pid, n, missing) { mapReturn = { pid, y: savedScroll }; closePanel(false); openFromOverall(pid, n, missing); }
+  function openPanel(pid, from) {
+    if (panel) closePanel(false);
+    opener = from; savedScroll = window.scrollY;
+    const t = byId[pid]; const title = overallTitle(pid);
+    const sub = [t.tpre.length ? 'Builds on: ' + joinNames(t.tpre) : null, `${t.done} of ${t.steps.length} steps done`].filter(Boolean).join(' · ');
+    const list = h('ul', { class: 'psteps' });
+    for (const s of t.steps) {
+      const st = stepStatus(s); const pre = stepPrereqs(s); const miss = missingFor(st, pre);
+      const stTxt = st === 'done' ? 'Done' : st === 'in-progress' ? 'In progress' : 'Not started';
+      const row = h('button', { type: 'button', class: 'prow' + (miss.length ? ' waiting' : ''), 'data-step-node': pid + '/' + s.n, 'data-status': st, 'aria-disabled': miss.length ? 'true' : null,
+        'aria-label': `Step ${s.n}: ${stepTitle(s)}, ${stTxt}${miss.length ? ', waiting: opens after you finish ' + joinNames(miss) : ''}`,
+        onclick: miss.length ? null : () => leaveTo(pid, s.n, miss) },
+        h('span', { class: 'sn' + (st === 'done' ? ' d' : st === 'in-progress' ? ' n' : ''), 'aria-hidden': 'true' }, String(s.n)),
+        h('span', { class: 'x' }, h('span', { class: 'pn' }, STEP_SHORT[s.unit.type] || s.unit.type), s.units.length > 1 ? h('small', {}, s.units.length + ' sets') : null,
+          pre.length ? h('small', { class: 'builds', 'data-builds': pre.join(' ') }, 'Builds on: ' + joinNames(pre)) : null,
+          miss.length ? h('small', { class: 'missing', 'data-missing': miss.join(' ') }, 'Opens after you finish ' + joinNames(miss) + '.') : null),
+        h('span', { class: 'chip' + (st === 'done' ? ' done' : st === 'in-progress' ? ' now' : '') + (miss.length ? ' wait' : ''), 'aria-hidden': 'true' }, miss.length ? 'Waiting' : st === 'done' ? '✓ Done' : stTxt));
+      list.append(h('li', {}, row));
+    }
+    const dg = pathDiagnostic(app.paths[pid]);
+    if (dg) { const d = app.state.diagnostics[dg.id]; const dt = d?.post ? 'Done (before and after)' : d?.pre ? 'Done (before)' : 'Optional';
+      list.append(h('li', {}, h('button', { type: 'button', class: 'prow check', 'data-step-node': pid + '/check', 'aria-label': 'Optional concept check, ' + dt, onclick: () => leaveTo(pid, 'diagnostic', []) },
+        h('span', { class: 'sn opt', 'aria-hidden': 'true' }, '?'), h('span', { class: 'x' }, h('span', { class: 'pn' }, 'Optional concept check')),
+        h('span', { class: 'chip' + (d?.pre ? ' done' : ''), 'aria-hidden': 'true' }, d?.post ? '✓ Done (before & after)' : d?.pre ? '✓ Done (before)' : 'Optional')))); }
+    const closeBtn = h('button', { type: 'button', class: 'pclose', 'aria-label': 'Close', onclick: () => closePanel() }, h('span', { 'aria-hidden': 'true' }, '×'));
+    const go = t.tmiss.length
+      ? h('button', { type: 'button', class: 'pgo waiting', id: 'panel-open-topic', 'aria-disabled': 'true' }, 'Open this topic')
+      : h('button', { type: 'button', class: 'pgo', id: 'panel-open-topic', onclick: () => leaveTo(pid, null, []) }, 'Open this topic');
+    const box = h('div', { class: 'mpanel', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'panel-title', id: 'topic-panel', 'data-topic': pid, tabindex: '-1' },
+      h('div', { class: 'grab', 'aria-hidden': 'true' }), closeBtn,
+      h('h2', { id: 'panel-title' }, title),
+      h('p', { class: 'b', 'data-builds': t.tpre.join(' ') }, sub),
+      t.tmiss.length ? h('p', { class: 'missing', 'data-missing': t.tmiss.join(' ') }, 'Opens after you finish ' + joinNames(t.tmiss) + '. You can look at its steps now.') : null,
+      list, go);
+    const dim = h('div', { class: 'mdim', id: 'topic-dim' });
+    dim.addEventListener('click', () => closePanel());
+    panel = h('div', { class: 'mlayer' }, dim, box);
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...box.querySelectorAll('button:not([disabled])')]; if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === f.length - 1 || i === -1)) { e.preventDefault(); f[0].focus(); }
+    });
+    document.body.append(panel);
+    for (const el of [document.querySelector('#hdr'), document.querySelector('#main'), document.querySelector('#banners'), document.querySelector('.skip')]) if (el) { el.inert = true; inerted.push(el); }
+    document.body.classList.add('panel-open');
+    window.scrollTo(0, savedScroll);
+    closeBtn.focus({ preventScroll: true });
+  }
+  if (mapReturn) {
+    const r = mapReturn; mapReturn = null;
+    const btn = map.querySelector(`[data-topic-node="${r.pid}"]`);
+    requestAnimationFrame(() => { window.scrollTo(0, r.y); btn?.focus({ preventScroll: true }); window.scrollTo(0, r.y); });
+  }
 }
 
 function settings(main) {
