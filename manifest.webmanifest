@@ -1,6 +1,6 @@
 {
-  "name": "Learning app",
-  "short_name": "Learning",
+  "name": "MLedu",
+  "short_name": "MLedu",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -68,8 +68,14 @@ export function header() {
     app.offlineReady ? h('span', { class: 'pill', id: 'offready' }, '● Ready to use offline') : null));
 }
 
+let lastRoute = null, prevRoute = null; // routes shown now and before, so returning to the map can tell where from
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/');
+  prevRoute = lastRoute; lastRoute = parts[0] || 'path';
+  const here = parts[0] || 'path';
+  // Leaving a step for anywhere other than the Overall path ends the "opened from the Overall path" visit,
+  // except when moving on to the next step of the same topic.
+  if (here !== 'step' && here !== 'overall') sessionStorage.removeItem(FROM_OVERALL);
   document.querySelector('.mlayer')?.remove(); document.body.classList.remove('panel-open'); for (const el of document.querySelectorAll('[inert]')) el.inert = false;
   const main = $('#main'); main.textContent = '';
   if (!app.state.settings.first_run_done && parts[0] !== 'quiz' && parts[0] !== 'quizzes') { header(); return firstRun(main); }
@@ -83,7 +89,7 @@ function firstRun(main) {
   const tick = h('input', { type: 'checkbox', id: 'uni' });
   main.append(h('div', { class: 'card', style: 'max-width:640px;margin:60px auto;padding:30px' },
     h('div', { class: 'small', style: 'color:var(--blue);font-weight:700;letter-spacing:.06em' }, 'GETTING STARTED'),
-    h('h1', {}, 'Welcome to the learning app'),
+    h('h1', {}, 'Welcome to MLedu'),
     h('p', { class: 'muted' }, 'Short weekly paths: read a primer, follow a worked example, then practise with matching and ordering activities.'),
     h('div', { class: 'note' }, 'Your progress is saved only on this device, and nothing is sent anywhere.', h('br'), 'On a University computer, also save a copy to a file (for example M:) before you log off.'),
     h('label', { class: 'check', style: 'margin:14px 0' }, tick, h('span', {}, h('b', {}, 'This is a University computer'), h('br'), h('span', { class: 'small muted' }, 'Helps the app remind you to save a copy before you log off. On a University computer, progress is kept only while this tab is open. Optional.'))),
@@ -206,8 +212,17 @@ function home(main) {
         h('p', { class: 'small muted' }, 'Mastery 0–4: ' + LEVELS.join(' · ') + '.')))));
 }
 
+// Brief 006: a step or the optional concept check opened from the Overall path panel goes back to the Overall path.
+const FROM_OVERALL = 'lp:from-overall';
+const fromOverall = () => { try { const o = JSON.parse(sessionStorage.getItem(FROM_OVERALL) || 'null'); return o && o.pid === app.state.settings.module_path_id ? o : null; } catch { return null; } };
+const backHref = () => fromOverall() ? '#/overall' : '#/path';
+function backLink(long) {
+  const o = fromOverall();
+  if (o) return h('a', { class: 'btn secondary', href: '#/overall', 'data-back': 'overall' }, long ? 'Back to Overall path' : '← Overall path');
+  return h('a', { class: 'btn secondary', href: '#/path', 'data-back': 'path' }, long ? 'Back to my path' : '← My path');
+}
 function unitHead(s, total, extra, title) {
-  return h('div', { class: 'unit-head' }, h('a', { class: 'btn secondary', href: '#/path' }, '← My path'),
+  return h('div', { class: 'unit-head' }, backLink(),
     h('div', {}, h('h1', {}, title || s.unit.title), h('div', { class: 'small muted' }, `Step ${s.n} of ${total} · ${TYPE[s.unit.type]?.[1].split(' ·')[0]}${extra || ''}`)), h('span', { class: 'chip', style: 'margin-left:auto' }, 'Core'));
 }
 function nextLink(s, steps) { const nx = steps[s.n]; return nx ? h('a', { class: 'btn primary', href: '#/step/' + nx.n, id: 'next' }, 'Next: ' + nx.unit.title + ' →') : h('a', { class: 'btn primary', href: '#/survey', id: 'next' }, 'Finish this session →'); }
@@ -236,7 +251,7 @@ function dragmatchMulti(main, s, steps) {
     const box = h('section', { class: 'card', id: 'set-' + (i + 1), 'data-unit': u.id });
     main.append(box);
     renderQuizHost(box, { file: quizFile(u), unit: u, st, idSuffix: '-' + (i + 1),
-      head: h('h2', {}, `Set ${i + 1} of ${s.units.length}: ${u.title}`), next: i === s.units.length - 1 ? nextLink(s, steps) : null, back: '#/path',
+      head: h('h2', {}, `Set ${i + 1} of ${s.units.length}: ${u.title}`), next: i === s.units.length - 1 ? nextLink(s, steps) : null, back: backHref(), backText: fromOverall() ? 'Back to Overall path' : 'Back to my path',
       onCheck: (items, hint, conf, score, n) => {
         st.attempts++; st.confidence.push(conf || null); st.last_result = { score, n, at: new Date().toISOString() };
         if (score === n) st.status = 'done';
@@ -267,7 +282,7 @@ function worked(main, s, steps, st) {
 }
 function quizFile(unit) { const src = unit.content.delivery?.source_quiz || unit.source_file; return app.cfg.quiz_files[src] || 'quizzes/' + src.split('/').pop(); }
 function dragmatchStep(main, s, steps, st) {
-  renderQuizHost(main, { file: quizFile(s.unit), unit: s.unit, st, head: unitHead(s, steps.length), next: nextLink(s, steps), back: '#/path',
+  renderQuizHost(main, { file: quizFile(s.unit), unit: s.unit, st, head: unitHead(s, steps.length), next: nextLink(s, steps), back: backHref(), backText: fromOverall() ? 'Back to Overall path' : 'Back to my path',
     onCheck: (items, hint, conf, score, n) => {
       st.attempts++; st.confidence.push(conf || null); st.last_result = { score, n, at: new Date().toISOString() };
       if (score === n) st.status = 'done';
@@ -337,15 +352,15 @@ function diagnostic(main) {
   const ans = {}; const res = h('div', { 'aria-live': 'polite' });
   const body = h('div', {}, items.map((it, k) => h('fieldset', { class: 'card' }, h('legend', {}, h('b', {}, `Question ${k + 1}. `), it.stem),
     it.options.map(o => h('label', { class: 'opt' }, h('input', { type: 'radio', name: it.id, value: o.id, onchange: () => { ans[it.id] = o.id; } }), h('span', {}, o.text))))));
-  main.append(h('div', { class: 'unit-head' }, h('a', { class: 'btn secondary', href: '#/path' }, '← My path'), h('div', {}, h('h1', {}, neutral(dg.title)), h('div', { class: 'small muted' }, (form === 'pre' ? 'Before you start' : 'After the session') + ' · optional · suggests a starting tier, never a gate'))),
+  main.append(h('div', { class: 'unit-head' }, backLink(), h('div', {}, h('h1', {}, neutral(dg.title)), h('div', { class: 'small muted' }, (form === 'pre' ? 'Before you start' : 'After the session') + ' · optional · suggests a starting tier, never a gate'))),
     rec.pre && rec.post ? h('p', { class: 'okbox' }, `You have done both checks: before ${rec.pre.correct}/${items.length}, after ${rec.post.correct}/${items.length}. You can do the after check again.`) : null,
     body, h('div', { class: 'row' }, h('button', { class: 'btn primary', id: 'dgcheck', onclick: () => {
       const correct = items.filter(i => ans[i.id] === i.correct).length;
       rec[form] = { done: new Date().toISOString(), answers: ans, correct };
       rec.suggested_tier = 'core'; save(true);
-      res.textContent = ''; res.append(h('div', { class: 'card' }, h('h2', {}, `${correct} of ${items.length} correct`), items.map(i => h('p', {}, (ans[i.id] === i.correct ? '✓ ' : '✗ '), i.feedback.why)), h('p', { class: 'muted' }, 'Suggested starting tier: Core. This is a suggestion only.'), h('a', { class: 'btn secondary', href: '#/path' }, 'Back to my path')));
+      res.textContent = ''; res.append(h('div', { class: 'card' }, h('h2', {}, `${correct} of ${items.length} correct`), items.map(i => h('p', {}, (ans[i.id] === i.correct ? '✓ ' : '✗ '), i.feedback.why)), h('p', { class: 'muted' }, 'Suggested starting tier: Core. This is a suggestion only.'), backLink('long')));
       typeset(res);
-    } }, 'Check answers'), h('a', { class: 'btn light', href: '#/path' }, 'Skip')), res);
+    } }, 'Check answers'), h('a', { class: 'btn light', href: backHref() }, 'Skip')), res);
   typeset(body);
 }
 
@@ -460,6 +475,24 @@ function topicPrereqs(pid) {
   return uniq(cs.flatMap(c => catConcept(c)?.prerequisites || [])).filter(c => !teachingSteps(c).some(t => t.pid === pid));
 }
 const missingFor = (node, prereqs) => (node !== 'not-started' ? [] : prereqs.filter(c => !conceptDone(c)));
+// Brief 006: inside a topic, a step that builds on an earlier step of the same topic waits on that earlier step,
+// not on a later step of the same topic that teaches the same concept. A prerequisite taught only by later steps
+// of the same topic does not hold the step back. Prerequisites taught in other topics keep the concept rule and wording.
+// Returns the names of what is still missing: step names for earlier steps of this topic, concept names otherwise.
+const stepShort = (t) => STEP_SHORT[t.unit.type] || t.unit.type;
+function stepMissing(s) {
+  if (stepStatus(s) !== 'not-started') return [];
+  const out = [];
+  for (const c of stepPrereqs(s)) {
+    const teach = teachingSteps(c);
+    const earlier = teach.filter(t => t.pid === s.pid && t.n < s.n);
+    if (earlier.length) { for (const t of earlier) if (stepStatus(t) !== 'done') out.push(stepShort(t)); continue; }
+    const elsewhere = teach.filter(t => t.pid !== s.pid);
+    if (elsewhere.length && !elsewhere.every(t => stepStatus(t) === 'done')) out.push(shortName(c));
+  }
+  return uniq(out);
+}
+const joinList = (xs) => xs.length > 2 ? xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1] : xs.join(' and ');
 function buildsOn(prereqs) { return prereqs.length ? h('div', { class: 'builds', 'data-builds': prereqs.join(' ') }, 'Builds on: ' + prereqs.map(shortName).join(' and ')) : null; }
 function missingNote(missing) { return missing.length ? h('div', { class: 'missing', 'data-missing': missing.join(' ') }, 'Opens after you finish ' + missing.map(shortName).join(' and ') + '.') : null; }
 function openFromOverall(pid, n, missing) {
@@ -594,7 +627,12 @@ function overall(main) {
     if (restore && opener?.isConnected) opener.focus({ preventScroll: true });
     window.scrollTo(0, savedScroll);
   }
-  function leaveTo(pid, n, missing) { mapReturn = { pid, y: savedScroll }; closePanel(false); openFromOverall(pid, n, missing); }
+  function leaveTo(pid, n, missing) {
+    mapReturn = { pid, y: savedScroll }; closePanel(false);
+    if (n && !missing.length) sessionStorage.setItem(FROM_OVERALL, JSON.stringify({ pid, y: savedScroll }));
+    else sessionStorage.removeItem(FROM_OVERALL); // "Open this topic" goes to the topic's normal path
+    openFromOverall(pid, n, missing);
+  }
   function openPanel(pid, from) {
     if (panel) closePanel(false);
     opener = from; savedScroll = window.scrollY;
@@ -602,23 +640,28 @@ function overall(main) {
     const sub = [t.tpre.length ? 'Builds on: ' + joinNames(t.tpre) : null, `${t.done} of ${t.steps.length} steps done`].filter(Boolean).join(' · ');
     const list = h('ul', { class: 'psteps' });
     for (const s of t.steps) {
-      const st = stepStatus(s); const pre = stepPrereqs(s); const miss = missingFor(st, pre);
+      const st = stepStatus(s); const pre = stepPrereqs(s); const miss = stepMissing(s);
       const stTxt = st === 'done' ? 'Done' : st === 'in-progress' ? 'In progress' : 'Not started';
       const row = h('button', { type: 'button', class: 'prow' + (miss.length ? ' waiting' : ''), 'data-step-node': pid + '/' + s.n, 'data-status': st, 'aria-disabled': miss.length ? 'true' : null,
-        'aria-label': `Step ${s.n}: ${stepTitle(s)}, ${stTxt}${miss.length ? ', waiting: opens after you finish ' + joinNames(miss) : ''}`,
+        'aria-label': `Step ${s.n}: ${stepTitle(s)}, ${stTxt}${miss.length ? ', waiting: opens after you finish ' + joinList(miss) : ''}`,
         onclick: miss.length ? null : () => leaveTo(pid, s.n, miss) },
         h('span', { class: 'sn' + (st === 'done' ? ' d' : st === 'in-progress' ? ' n' : ''), 'aria-hidden': 'true' }, String(s.n)),
         h('span', { class: 'x' }, h('span', { class: 'pn' }, STEP_SHORT[s.unit.type] || s.unit.type), s.units.length > 1 ? h('small', {}, s.units.length + ' sets') : null,
           pre.length ? h('small', { class: 'builds', 'data-builds': pre.join(' ') }, 'Builds on: ' + joinNames(pre)) : null,
-          miss.length ? h('small', { class: 'missing', 'data-missing': miss.join(' ') }, 'Opens after you finish ' + joinNames(miss) + '.') : null),
+          miss.length ? h('small', { class: 'missing', 'data-missing': miss.join(' ') }, 'Opens after you finish ' + joinList(miss) + '.') : null),
         h('span', { class: 'chip' + (st === 'done' ? ' done' : st === 'in-progress' ? ' now' : '') + (miss.length ? ' wait' : ''), 'aria-hidden': 'true' }, miss.length ? 'Waiting' : st === 'done' ? '✓ Done' : stTxt));
       list.append(h('li', {}, row));
     }
     const dg = pathDiagnostic(app.paths[pid]);
     if (dg) { const d = app.state.diagnostics[dg.id]; const dt = d?.post ? 'Done (before and after)' : d?.pre ? 'Done (before)' : 'Optional';
-      list.append(h('li', {}, h('button', { type: 'button', class: 'prow check', 'data-step-node': pid + '/check', 'aria-label': 'Optional concept check, ' + dt, onclick: () => leaveTo(pid, 'diagnostic', []) },
-        h('span', { class: 'sn opt', 'aria-hidden': 'true' }, '?'), h('span', { class: 'x' }, h('span', { class: 'pn' }, 'Optional concept check')),
-        h('span', { class: 'chip' + (d?.pre ? ' done' : ''), 'aria-hidden': 'true' }, d?.post ? '✓ Done (before & after)' : d?.pre ? '✓ Done (before)' : 'Optional')))); }
+      // Brief 006: on a topic that is still waiting, the optional concept check does not open from the panel either
+      // (unless it was already started). It stays optional and ungated on the numbered topic path.
+      const cwait = t.tmiss.length > 0 && !(d?.pre || d?.post);
+      list.append(h('li', {}, h('button', { type: 'button', class: 'prow check' + (cwait ? ' waiting' : ''), 'data-step-node': pid + '/check', 'aria-disabled': cwait ? 'true' : null,
+        'aria-label': 'Optional concept check, ' + dt + (cwait ? ', waiting: opens after you finish ' + joinNames(t.tmiss) : ''), onclick: cwait ? null : () => leaveTo(pid, 'diagnostic', []) },
+        h('span', { class: 'sn opt', 'aria-hidden': 'true' }, '?'), h('span', { class: 'x' }, h('span', { class: 'pn' }, 'Optional concept check'),
+          cwait ? h('small', { class: 'missing', 'data-missing': t.tmiss.join(' ') }, 'Opens after you finish ' + joinNames(t.tmiss) + '.') : null),
+        h('span', { class: 'chip' + (d?.pre ? ' done' : '') + (cwait ? ' wait' : ''), 'aria-hidden': 'true' }, cwait ? 'Waiting' : d?.post ? '✓ Done (before & after)' : d?.pre ? '✓ Done (before)' : 'Optional')))); }
     const closeBtn = h('button', { type: 'button', class: 'pclose', 'aria-label': 'Close', onclick: () => closePanel() }, h('span', { 'aria-hidden': 'true' }, '×'));
     const go = t.tmiss.length
       ? h('button', { type: 'button', class: 'pgo waiting', id: 'panel-open-topic', 'aria-disabled': 'true' }, 'Open this topic')
@@ -646,7 +689,13 @@ function overall(main) {
     window.scrollTo(0, savedScroll);
     closeBtn.focus({ preventScroll: true });
   }
-  if (mapReturn) {
+  const back = prevRoute === 'step' ? fromOverall() : null;
+  sessionStorage.removeItem(FROM_OVERALL);
+  if (back && byId[back.pid]) {
+    mapReturn = null;
+    const btn = map.querySelector(`[data-topic-node="${back.pid}"]`);
+    requestAnimationFrame(() => { window.scrollTo(0, back.y); openPanel(back.pid, btn); window.scrollTo(0, back.y); });
+  } else if (mapReturn) {
     const r = mapReturn; mapReturn = null;
     const btn = map.querySelector(`[data-topic-node="${r.pid}"]`);
     requestAnimationFrame(() => { window.scrollTo(0, r.y); btn?.focus({ preventScroll: true }); window.scrollTo(0, r.y); });
